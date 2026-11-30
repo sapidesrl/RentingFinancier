@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=11">
+<link rel="stylesheet" href="style.css?v=12">
 </head>
 <body>
 <header class="top">
@@ -189,6 +189,20 @@
     <h3>Comparer 3, 4, 5 et 6 ans</h3>
     <p class="hint">Mêmes hypothèses pour chaque durée. Le loyer est recalculé avec le taux et l'option d'achat ci-dessus (un loyer de devis ne vaut que pour sa propre durée). La formule d'entretien est adaptée à la durée quand le fournisseur publie un prix pour cette durée.</p>
     <div class="table-wrap"><table id="t-durees" class="data"></table></div>
+    <h3 id="financement">Renting financier, leasing opérationnel, crédit ou achat comptant ?</h3>
+    <p class="hint">Même véhicule, même durée, mêmes kilomètres et mêmes frais (énergie, taxes, assurance, cotisation CO2) que ci-dessus. L'ATN du conducteur ne dépend pas de la formule de financement. Les montants sont HTVA, TVA non récupérable comprise.</p>
+    <div class="calc" id="f-params">
+      <label>Leasing opérationnel : loyer HTVA/mois (devis) <input type="number" id="f-op-loyer" step="5" placeholder="à saisir"></label>
+      <div class="fchk">Inclus dans ce loyer :<label class="inline"><input type="checkbox" id="f-op-ent" checked> entretien</label><label class="inline"><input type="checkbox" id="f-op-pneus" checked> pneus</label><span class="small">assurance comptée à part</span></div>
+      <label>Crédit : taux annuel (%) <input type="number" id="f-cr-taux" step="0.1" value="5"></label>
+      <label>Crédit : apport (€) <input type="number" id="f-cr-apport" step="500" value="0"></label>
+      <label>Amortissement de la voiture (années) <input type="number" id="f-amort" step="1" min="1" value="5"></label>
+      <label>Taux d'actualisation (% par an, coût de votre trésorerie) <input type="number" id="f-actu" step="0.5" value="3"></label>
+      <label class="inline"><input type="checkbox" id="f-int-100" checked> intérêts du crédit déductibles à 100 %</label>
+    </div>
+    <div class="table-wrap"><table id="f-table" class="data"></table></div>
+    <div id="f-synthese" class="hint"></div>
+    <p class="hint">Hypothèses : en renting financier, en fin de contrat, l'option est levée puis la voiture revendue si la valeur de revente saisie ci-dessus dépasse l'option ; sinon la voiture est restituée. En crédit et achat comptant, la société est propriétaire : la TVA non récupérable s'ajoute au prix amorti, l'amortissement est linéaire et déductible au même pourcentage que les autres frais, et la plus-value de revente est imposée dans la même proportion. Les intérêts de financement ne sont pas des « frais de voiture » à déduction limitée et sont déductibles à 100 % (<a href="https://www.ayvens.com/fr-be/leasing/fiscalite/" target="_blank" rel="noopener">Ayvens, fiscalité</a>) : décochez la case si votre comptable l'applique autrement. Ne sont pas modélisés : la TVA à reverser sur la revente, les kilomètres excédentaires d'un leasing opérationnel et l'effet sur le bilan (le crédit et l'achat inscrivent la voiture à l'actif ; le renting financier reste en général hors bilan en normes belges).</p>
     <p><button id="t-ajout" class="btn">+ Garder ce scénario pour comparer</button> <button id="t-vider" class="btn ghost">Effacer les scénarios</button> <button id="t-devis" class="btn ghost">✉ Demander un devis pour ce scénario</button>
       <button id="t-partage" class="btn ghost">🔗 Copier le lien de cette simulation</button>
       <button id="t-csv" class="btn ghost">⬇ Exporter en CSV (Excel)</button>
@@ -288,6 +302,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=14"></script>
+<script src="app.js?v=15"></script>
 </body>
 </html>

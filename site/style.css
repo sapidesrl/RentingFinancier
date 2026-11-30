@@ -21,6 +21,8 @@ h2 { font-size: 18px; margin: 28px 0 10px; }
 .filters, .sim-params, .calc { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
 .calc { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
 .calc label, .calc select, .calc input { min-width: 0; max-width: 100%; }
+.calc .fchk { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
+.calc label.inline { flex-direction: row; align-items: center; gap: 6px; }
 .calc label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
 input, select, button { font: inherit; color: inherit; }
 input, select { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }

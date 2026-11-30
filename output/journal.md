@@ -492,3 +492,9 @@ Objectif : une seule voiture par image, au format horizontal, de préférence d�
 - Sur le site, l'image est désormais affichée en entier (`object-fit: contain`) sur fond clair, dans un cadre 16/9 identique pour tous les modèles.
 - Restent des photos d'ambiance, montrant toutefois une seule voiture à l'horizontale : Mini, Lotus, MG IM5/IM6, BYD, Xpeng, Hyundai et Audi. Ces marques ne publient pas de rendu détouré accessible sans configurateur.
 - Les URL VW (rendus du configurateur) sont longues et pourraient changer à un nouveau millésime : le contrôle hebdomadaire des liens les signalera.
+
+## Audi : caractéristiques et comparateur de financement – 30/11/2026
+
+- **Audi** : les 32 lignes du classeur sont complétées depuis le configurateur belge (fiches motorisation et panneau « Données techniques », une motorisation à la fois) : puissance, recharge max. AC/HPC, temps 10-80 %, 0-100 et consommation. Pour les e-tron GT, la puissance retenue est la « puissance moteur électrique max. », hors mode launch control.
+- Couverture des caractéristiques : puissance 328, consommation 323, 0-100 323, DC 213, temps 10-80 % 208 lignes sur 424.
+- **Comparateur des formules de financement** (onglet TCO) : renting financier, leasing opérationnel (loyer de devis ou offre publiée), crédit et achat comptant, sur la même base de frais. Les intérêts de crédit sont déductibles à 100 % (hors frais de voiture limités), selon Ayvens (https://www.ayvens.com/fr-be/leasing/fiscalite/).

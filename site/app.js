@@ -667,6 +667,8 @@ function preremplirTco(nouveau) {
     if (o) { $("#t-mode").value = "loyer"; $("#t-loyer").value = o.loyer_htva; $("#t-acompte").value = o.acompte_htva || 0; if (o.oa_pct) $("#t-oa").value = o.oa_pct; if (o.duree_mois && [36, 48, 60, 72].includes(o.duree_mois)) $("#t-duree").value = o.duree_mois; S.tcoOffre = o; }
     else { $("#t-mode").value = "taux"; $("#t-loyer").value = ""; $("#t-acompte").value = 0; S.tcoOffre = null; }
     $("#t-catval").value = Math.round(v.prix_tvac || v.prix_htva * TVA);
+    const op = offreOperationnelle(v); S.opOffre = op;
+    if ($("#f-op-loyer")) { $("#f-op-loyer").value = op ? op.loyer_htva : ""; $("#f-op-loyer").title = op ? `offre publiée : ${op.organisme || op.marque} – ${op.version_offre || op.version || ""} (${op.duree_mois || "?"} mois)` : "aucune offre de leasing opérationnel publiée pour ce modèle"; }
     $("#t-conso").value = v.conso_kwh_100km || 17;
     $("#t-conso").title = v.conso_kwh_100km ? "consommation WLTP officielle" : "consommation non publiée : 17 kWh/100 km (hypothèse)";
   }
@@ -801,6 +803,100 @@ function rendreTco() {
     ligne("TCO1 par km", d => d.R.T.tco1 / (P.km * d.n / 12), x => eur(x, 3)) +
     ligne("TCO1 total", d => d.R.T.tco1) + `<tr><th>Option d'achat en fin de contrat</th>${D.map(d => `<td class="n">${eur(d.R.oa)}</td>`).join("")}</tr>` +
     ligne("ATN total du conducteur", d => d.R.T.atn) + ligne("Impôt estimé du conducteur", d => d.R.T.impotConducteur);
+  rendreFinancement(c);
+}
+
+/* ---------------- Comparaison des formules de financement ---------------- */
+function offreOperationnelle(v) {
+  return S.offres.filter(o => o.type_contrat === "leasing_operationnel" && o.loyer_htva && o.marque === v.marque && o.modele === v.modele)
+    .sort((a, b) => (a.ligne === v.ligne ? -1 : 0) - (b.ligne === v.ligne ? -1 : 0) || a.loyer_htva - b.loyer_htva)[0] || null;
+}
+function comparerFinancements(c) {
+  const P = c.P, R = c.R, n = c.n, T = R.T;
+  const val = id => $(id).value === "" ? null : +$(id).value;
+  const vnr = 0.21 * (1 - P.rec), fiscOk = R.fiscOk, isoc = fiscOk ? P.isoc : 0, deduc = P.deduc ?? 1;
+  const dM = (1 + (val("#f-actu") || 0) / 100) ** (1 / 12) - 1;
+  const rev = P.revente, prix = P.v.prix_htva;
+  const tvaServ = (T.ent + T.pneus + T.ePub + T.eBur) * vnr;
+  const commun = T.ent + T.pneus + T.assur + T.taxes + T.energie + T.co2 + tvaServ;
+  const mk = (cle, nom) => ({ cle, nom, cash: Array(n + 1).fill(0), ded: Array(n + 1).fill(0), fin: 0, autres: 0, fin_lbl: "", fin_mt: null, impotFin: 0, sansRevente: false, ok: true });
+  const frais = (f, exclu = 0) => { // frais communs, répartis sur la durée ; la cotisation CO2 est déductible à 100 %
+    const tot = commun - exclu; f.autres = tot;
+    for (let t = 1; t <= n; t++) { f.cash[t] += tot / n; f.ded[t] += ((tot - T.co2) * deduc + T.co2) / n; }
+  };
+  const revente = (f, base) => { // fin de période pour une voiture détenue (base = valeur comptable ou option payée)
+    if (rev == null) return;
+    f.cash[n] -= rev; const pv = rev - base; f.impotFin = isoc * pv * deduc; f.cash[n] += f.impotFin;
+  };
+  const F = [];
+  // 1. Renting financier
+  const rf = mk("rf", "Renting financier");
+  rf.cash[0] += P.ac * (1 + vnr); rf.ded[0] += P.ac * (1 + vnr) * deduc;
+  for (let t = 1; t <= n; t++) { rf.cash[t] += R.loyer * (1 + vnr); rf.ded[t] += R.loyer * (1 + vnr) * deduc; }
+  rf.fin = (P.ac + R.loyer * n) * (1 + vnr); frais(rf);
+  if (rev == null) { rf.fin_lbl = `option d'achat ${eur(R.oa)} : lever ou restituer`; rf.sansRevente = true; }
+  else if (rev > R.oa) { rf.cash[n] += R.oa; revente(rf, R.oa); rf.fin_lbl = `option levée (${eur(R.oa)}) puis revente ${eur(rev)}`; rf.fin_mt = R.oa - rev; }
+  else { rf.fin_lbl = "restitution (revente estimée inférieure à l'option)"; rf.fin_mt = 0; }
+  F.push(rf);
+  // 2. Leasing opérationnel
+  const lo = mk("lo", "Leasing opérationnel"), lop = val("#f-op-loyer");
+  if (lop == null) { lo.ok = false; lo.fin_lbl = "saisissez le loyer d'un devis"; }
+  else {
+    const incE = $("#f-op-ent").checked, incP = $("#f-op-pneus").checked;
+    const exclu = (incE ? T.ent : 0) + (incP ? T.pneus : 0); const exclTva = exclu * vnr;
+    for (let t = 1; t <= n; t++) { lo.cash[t] += lop * (1 + vnr); lo.ded[t] += lop * (1 + vnr) * deduc; }
+    lo.fin = lop * n * (1 + vnr); frais(lo, exclu + exclTva); lo.fin_lbl = "restitution de la voiture"; lo.fin_mt = 0;
+  }
+  F.push(lo);
+  // 3 et 4. Crédit et achat comptant : la société est propriétaire
+  const base = prix * (1 + vnr), amM = Math.max(1, val("#f-amort") || 5) * 12, dep = base / amM, depN = dep * Math.min(n, amM), vc = Math.max(0, base - depN);
+  const proprio = (f) => {
+    for (let t = 1; t <= Math.min(n, amM); t++) f.ded[t] += dep * deduc;
+    frais(f);
+    if (rev == null) { f.sansRevente = true; f.fin_lbl = `voiture conservée, valeur comptable ${eur(vc)}`; }
+    else { revente(f, vc); f.fin_lbl = `revente ${eur(rev)} (valeur comptable ${eur(vc)})`; f.fin_mt = -rev; }
+  };
+  const cr = mk("cr", "Crédit"), apport = Math.min(base, val("#f-cr-apport") || 0), L = base - apport;
+  const r = (1 + (val("#f-cr-taux") || 0) / 100) ** (1 / 12) - 1, pay = r ? L * r / (1 - (1 + r) ** -n) : L / n;
+  let bal = L, interets = 0; const int100 = $("#f-int-100").checked;
+  cr.cash[0] += apport;
+  for (let t = 1; t <= n; t++) { const it = bal * r; bal -= pay - it; interets += it; cr.cash[t] += pay; cr.ded[t] += it * (int100 ? 1 : deduc); }
+  cr.fin = apport + pay * n; cr.interets = interets; cr.mensualite = pay; proprio(cr); F.push(cr);
+  const ac = mk("ac", "Achat comptant"); ac.cash[0] += base; ac.fin = base; proprio(ac); F.push(ac);
+  // Synthèse par formule
+  for (const f of F) {
+    if (!f.ok) continue;
+    f.decaisse = f.cash.reduce((a, b) => a + b, 0);
+    f.ecoImpot = isoc * f.ded.reduce((a, b) => a + b, 0);
+    f.net = f.decaisse - f.ecoImpot;
+    f.va = f.cash.reduce((a, x, t) => a + (x - isoc * f.ded[t]) / (1 + dM) ** t, 0);
+    f.pm = f.net / n;
+  }
+  return { F, n, fiscOk, rev, vc, base, dep, amM };
+}
+function rendreFinancement(c) {
+  if (!$("#f-table")) return;
+  const X = comparerFinancements(c), F = X.F, ok = F.filter(f => f.ok);
+  const compar = ok.filter(f => !f.sansRevente);
+  const best = k => compar.length > 1 ? Math.min(...compar.map(f => f[k])) : null;
+  const cell = (f, k, fmt = x => eur(x)) => `<td class="n ${f.ok && !f.sansRevente && f[k] === best(k) ? "best" : ""}">${f.ok && f[k] != null ? fmt(f[k]) : "—"}</td>`;
+  const row = (lbl, k, fmt) => `<tr><th>${lbl}</th>${F.map(f => cell(f, k, fmt)).join("")}</tr>`;
+  $("#f-table").innerHTML = `<tr><th>Sur ${X.n} mois</th>${F.map(f => `<th class="n">${f.nom}</th>`).join("")}</tr>` +
+    `<tr><th>Financement (TVA non récupérable comprise)</th>${F.map(f => `<td class="n">${f.ok ? eur(f.fin) : "—"}${f.cle === "cr" ? `<br><span class="small">${eur(f.mensualite)}/mois, dont intérêts ${eur(f.interets)}</span>` : ""}${f.cle === "ac" ? `<br><span class="small">payé à la commande</span>` : ""}</td>`).join("")}</tr>` +
+    `<tr><th>Autres frais (énergie, taxes, assurance, CO2, entretien et pneus s'ils ne sont pas inclus)</th>${F.map(f => `<td class="n">${f.ok ? eur(f.autres) : "—"}</td>`).join("")}</tr>` +
+    `<tr><th>Fin de période</th>${F.map(f => `<td class="n small">${esc(f.fin_lbl)}</td>`).join("")}</tr>` +
+    row("Total décaissé (après revente éventuelle)", "decaisse") +
+    (X.fiscOk ? row("Économie d'impôt des sociétés", "ecoImpot") : "") +
+    row(X.fiscOk ? "<b>Coût net après impôt</b>" : "<b>Coût net</b> (avant impôt)", "net") +
+    row(`Coût net actualisé (${nb(+$("#f-actu").value || 0)} %/an)`, "va") +
+    row("Soit par mois (coût net)", "pm");
+  const libres = F.filter(f => f.ok && f.sansRevente).map(f => f.nom);
+  const b = compar.length > 1 ? compar.reduce((a, f) => f.va < a.va ? f : a) : null;
+  $("#f-synthese").innerHTML = (b ? `<p>Avec ces hypothèses, la formule la moins chère en coût net actualisé est <b>${b.nom}</b>${compar.length > 1 ? ` (${eur(b.va)}, soit ${eur(Math.min(...compar.filter(f => f !== b).map(f => f.va)) - b.va)} de moins que la suivante)` : ""}.</p>` : "") +
+    (X.rev == null ? `<p class="small">Saisissez une <a href="#t-revente">valeur de revente</a> pour comparer le crédit, l'achat comptant et la levée d'option : sans elle, la valeur de la voiture que vous gardez n'est pas comptée${libres.length ? ` (${libres.join(", ")})` : ""}.</p>` : "") +
+    (F.find(f => f.cle === "lo" && !f.ok) ? `<p class="small">Leasing opérationnel : aucun loyer publié pour ce modèle ; saisissez celui d'un devis (bouton « ✉ Demander un devis » ci-dessous, type « leasing opérationnel »).</p>` : "") +
+    (X.fiscOk ? "" : `<p class="small">Renseignez la déductibilité et le taux d'ISOC ci-dessus pour obtenir le coût après impôt.</p>`) +
+    `<p class="small">Crédit et achat comptant : prix ${eur(X.base)} (HTVA + TVA non récupérable), amortissement ${eur(X.dep * 12)}/an sur ${X.amM / 12} ans.</p>`;
 }
 function rendreRegions() {
   const R = S.regions || [];
