@@ -251,6 +251,31 @@
     </div>
     <div id="b-resultat" class="kpis"></div>
 
+
+    <h2 id="solaire">Panneaux solaires : recharge à domicile remboursée par l'employeur</h2>
+    <p>Le conducteur recharge la voiture de société chez lui, sur une borne qui mesure les kWh et les transmet à l'employeur (souvent via une carte ou une application). L'employeur lui rembourse ces kWh <b>au forfait trimestriel par kWh</b> de sa région, sans impôt ni cotisation, même si une partie de l'électricité vient de ses panneaux solaires.</p>
+    <ul class="criteres small">
+      <li><b>Conditions</b> (circulaire 2024/C/77, rendue permanente par 2025/C/38) : voiture de société électrique ; borne avec un « système de communication spécifique qui transmet à l'employeur la quantité d'électricité consommée » ; remboursement prévu par la car policy ; uniquement l'électricité de la voiture de société. Compteur de classe de précision B pour tout système acquis depuis le 01/01/2025 <span data-fsrc="creg_tarif_kwh_tvac_fla"></span>.</li>
+      <li><b>Montant maximal</b> au T4 2026 : Flandre <span data-f="creg_tarif_kwh_tvac_fla"></span> €, Wallonie <span data-f="creg_tarif_kwh_tvac_wal"></span> €, Bruxelles <span data-f="creg_tarif_kwh_tvac_bru"></span> € par kWh TVAC ; annoncé pour le T1 2027 : <span data-f="creg_tarif_kwh_tvac_t1_2027"></span> (Fl. | Wal. | Brux.), pas encore confirmé par circulaire. L'employeur peut aussi appliquer le taux régional le plus bas à tous, pour l'année civile.</li>
+      <li><b>Panneaux solaires</b> : la circulaire cite l'« électricité via des panneaux solaires, batterie domestique, tarif capacitaire » parmi les raisons de recourir au forfait ; aucun texte officiel n'exclut le forfait en cas d'autoproduction. Un remboursement <b>au-delà</b> du forfait, non justifié par des frais réels, serait en principe imposable.</li>
+      <li><b>Sécurité sociale</b> : l'ONSS accepte les forfaits CREG « temporairement uniquement jusque fin 2026 » ; sa position pour 2027 n'est pas encore publiée. <b>Dirigeants d'entreprise</b> : le régime fiscal s'applique « mutatis mutandis ».</li>
+      <li><b>La borne</b> : installée par l'employeur, elle ne crée pas d'ATN (ce n'est pas une option de la voiture) et l'employeur la déduit ; la céder gratuitement au travailleur crée en principe un ATN.</li>
+      <li><b>Services de remboursement</b> qui appliquent automatiquement le forfait CREG (pages officielles, abonnements rarement publiés) : D'Ieteren Energy, Q8, Tap Electric, Smappee, Ohme (sauf Home Pro 7). Les solutions qui ne lisent que les données de la voiture ne répondent probablement pas à l'exigence de compteur de classe B.</li>
+    </ul>
+    <div class="calc" id="sol">
+      <label>Région du domicile <select id="sol-reg"><option value="fla">Flandre</option><option value="wal">Wallonie</option><option value="bru">Bruxelles</option></select></label>
+      <label>Kilomètres par an <input type="number" id="sol-km" value="20000" step="1000"></label>
+      <label>Consommation (kWh/100 km) <input type="number" id="sol-conso" value="17" step="0.1"></label>
+      <label>Part des recharges faites à domicile (%) <input type="number" id="sol-dom" value="70" step="5"></label>
+      <label>Part de la recharge à domicile couverte par le solaire (%) <input type="number" id="sol-pv" value="40" step="5"></label>
+      <label>Prix de l'électricité réseau du ménage (€/kWh TVAC, votre contrat) <input type="number" id="sol-reseau" value="0.33" step="0.01"></label>
+      <label>Valeur d'un kWh solaire non injecté (€/kWh) <select id="sol-regime"><option value="inj">sans compensation : prix d'injection</option><option value="zero">compensation (Wallonie avant 2024) avec surplus annuel : 0 €</option><option value="reseau">compensation sans surplus : prix réseau</option></select></label>
+      <label>Prix d'injection de votre fournisseur (€/kWh) <input type="number" id="sol-inj" value="0.03" step="0.005"></label>
+      <label>Abonnement du service de remboursement (€/mois, payé par l'employeur) <input type="number" id="sol-abo" value="0" step="1"></label>
+    </div>
+    <div class="table-wrap"><table class="data" id="sol-table"></table></div>
+    <p class="small">Prix d'injection publiés en 2026 : environ 0,01 à 0,05 €/kWh selon le fournisseur (Test-Achats, mai 2026) ; il n'existe pas d'estimation officielle de la part de recharge couverte par le solaire (de l'ordre de 30 % sans batterie ni recharge en journée, davantage avec). Les valeurs par défaut sont des exemples à remplacer par les vôtres. Pour l'entreprise, le remboursement est un frais de voiture déductible au même pourcentage que la voiture ; la TVA comprise dans le forfait n'est pas récupérable.</p>
+
     <h2>Offres de bornes relevées</h2>
     <div class="table-wrap"><table id="t-bornes" class="data"></table></div>
 
@@ -404,6 +429,21 @@
       <dt>Le forfait domicile-travail de 0,15 €/km dans ma déclaration ?</dt>
       <dd>Il ne s'applique plus aux voitures dont les frais ne sont pas déductibles, c'est-à-dire en pratique aux voitures thermiques acquises depuis 2026 (loi du 18/12/2025).</dd>
     </dl>
+
+    <h3 id="g-dir-calc">Voiture de société ou rémunération : le calcul pour un dirigeant indépendant</h3>
+    <p class="small">Compare, sur un an, (A) la voiture de société électrique (coût pour la société + impôt et cotisations du dirigeant sur l'ATN) et (B) une hausse de rémunération brute qui permet au dirigeant de payer lui-même la même voiture (TVAC, sans déduction), diminuée des indemnités kilométriques pour ses déplacements professionnels.</p>
+    <div class="calc" id="gd">
+      <label>Rémunération brute annuelle actuelle (hors ATN) <input type="number" id="gd-brut" value="60000" step="1000"></label>
+      <label>Valeur catalogue TVAC de la voiture <input type="number" id="gd-cat" value="48000" step="1000"></label>
+      <label>Coût annuel HTVA pour la société (loyers, frais, TVA non récupérable) <input type="number" id="gd-cout" value="9000" step="500"></label>
+      <label>Coût annuel de la même voiture pour un particulier (TVAC) <input type="number" id="gd-priv" value="10900" step="500"></label>
+      <label>Km professionnels par an (indemnisés) <input type="number" id="gd-km" value="8000" step="1000"></label>
+      <label>Centimes additionnels de votre commune (%) <input type="number" id="gd-comm" value="7" step="0.1"></label>
+      <label>Taux ISOC de la société (%) <select id="gd-isoc"><option value="20">20 % (taux réduit PME)</option><option value="25">25 %</option></select></label>
+    </div>
+    <div class="table-wrap"><table class="data" id="gd-table"></table></div>
+    <p class="small" id="gd-note"></p>
+    <p class="small">Barèmes : IPP revenus 2026 (tranches <span data-f="ipp_tranches_2026"></span> €, quotité exemptée <span data-f="quotite_exemptee_2026"></span> €, frais forfaitaires 3 % plafonnés à <span data-f="forfait_dirigeant_max_2026"></span> €), cotisations INASTI 2026 (20,5 % puis 14,16 %, seuils <span data-f="inasti_seuils_2026"></span> €, minimum <span data-f="inasti_min_trim_2026"></span> €/trimestre, frais de gestion <span data-f="inasti_frais_gestion_pct"></span> %) <span data-fsrc="inasti_taux"></span>. Simplifications : cotisations calculées sur le revenu de l'année (et non de l'année N-3), pas de réductions d'impôt personnelles, voiture électrique commandée en 2026 (100 % déductible), 17 % de l'ATN en dépenses non admises, indemnités kilométriques supposées déductibles pour la société (non confirmé pour une voiture privée thermique acquise en 2026). Vérifiez avec votre comptable ; l'outil officiel Tax-Calc du SPF Finances ne couvre pas encore les revenus 2026.</p>
 
     <h2 id="g-thermique">13. Électrique ou thermique : l'écart fiscal</h2>
     <p>Pour une voiture <b>commandée en 2026</b>, les règles sont très différentes : la voiture électrique est déductible à <span data-f="deductibilite_ev_2026_pct"></span> %, la thermique à <span data-f="deductibilite_thermique_2026_pct"></span> % ; l'ATN de la thermique dépend de son CO2 (référence 2026 : <span data-f="atn_ref_co2_essence_2026"></span> g essence, <span data-f="atn_ref_co2_diesel_2026"></span> g diesel) ; la cotisation CO2 de la thermique est multipliée par <span data-f="co2_multiplicateur_2026"></span> en 2026 et <span data-f="co2_multiplicateur_2027"></span> dès 2027 <span data-fsrc="co2_multiplicateur_2026"></span>.</p>
@@ -588,6 +628,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=21"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>

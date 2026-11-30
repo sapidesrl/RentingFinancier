@@ -1136,7 +1136,9 @@ function remplirGuide() {
   ["#g-rc-conso", "#g-rc-reg", "#g-rc-bur", "#g-rc-pub"].forEach(id => $(id)?.addEventListener("input", rendreRechargeGuide));
   ["#g-th-ev-cat", "#g-th-ev-cout", "#g-th-th-cat", "#g-th-th-cout", "#g-th-co2", "#g-th-carb", "#g-th-marg", "#g-th-carbu"].forEach(id => $(id)?.addEventListener("input", rendreThermiqueGuide));
   $$("[data-fper]").forEach(e => { const f = F[e.dataset.fper]; e.textContent = f ? f.periode : ""; });
-  rendreRechargeGuide(); rendreThermiqueGuide(); exempleGuide();
+  ["#gd-brut", "#gd-cat", "#gd-cout", "#gd-priv", "#gd-km", "#gd-comm", "#gd-isoc"].forEach(id => $(id)?.addEventListener("input", rendreDirigeant));
+  ["#sol-reg", "#sol-km", "#sol-conso", "#sol-dom", "#sol-pv", "#sol-reseau", "#sol-regime", "#sol-inj", "#sol-abo"].forEach(id => $(id)?.addEventListener("input", rendreSolaire));
+  rendreRechargeGuide(); rendreThermiqueGuide(); rendreDirigeant(); rendreSolaire(); exempleGuide();
   $$(".sommaire a").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView(); }));
 }
 
@@ -1171,6 +1173,73 @@ function rendreThermiqueGuide() {
     L("Cotisation CO2 (employeur)", "co2Ev", "co2Th") + L("Économie d'impôt sur le coût de la voiture", "ecoEv", "ecoTh") + L("Impôt sur la part rejetée de l'ATN", "dnaEv", "dnaTh") +
     `<tr class="total"><th>Coût net pour la société (coût + CO2 − économie + impôt ATN)</th><td class="n">${eur(A[0].netEv)}</td><td class="n">${eur(A[0].netTh)}</td><td class="n">${eur(sum("netEv"))}</td><td class="n">${eur(sum("netTh"))}</td></tr>` +
     `<tr><th>Écart sur 4 ans (thermique − électrique)</th><td></td><td></td><td colspan="2" class="n"><b>société ${eur(sum("netTh") - sum("netEv"))} · conducteur ${eur(sum("impTh") - sum("impEv"))}</b></td></tr>`;
+}
+// Panneaux solaires et recharge remboursée par l'employeur (fonction pure, testée)
+function calculSolaire(q) {
+  const forfait = fisc(`creg_tarif_kwh_tvac_${q.reg}`, 0), isoc = fisc("isoc_taux_pct", 25) / 100, ded = fisc("deductibilite_ev_2026_pct", 100) / 100;
+  const kwh = q.km * q.conso / 100 * q.dom, kPv = kwh * q.pv, kRes = kwh - kPv;
+  const valPv = q.regime === "zero" ? 0 : q.regime === "reseau" ? q.reseau : q.inj;
+  const rembourse = kwh * forfait, coutReel = kRes * q.reseau + kPv * valPv;
+  const coutEntreprise = rembourse + q.abo * 12, netEntreprise = coutEntreprise * (1 - isoc * ded);
+  return { forfait, kwh, kPv, kRes, valPv, rembourse, coutReel, gain: rembourse - coutReel, gainSansPv: kwh * (forfait - q.reseau), coutEntreprise, netEntreprise };
+}
+function rendreSolaire() {
+  if (!$("#sol-table")) return;
+  const q = { reg: $("#sol-reg").value, km: +$("#sol-km").value || 0, conso: +$("#sol-conso").value || 0, dom: (+$("#sol-dom").value || 0) / 100, pv: (+$("#sol-pv").value || 0) / 100,
+    reseau: +$("#sol-reseau").value || 0, regime: $("#sol-regime").value, inj: +$("#sol-inj").value || 0, abo: +$("#sol-abo").value || 0 };
+  const X = calculSolaire(q);
+  $("#sol-table").innerHTML = `<tr><th>Par an</th><th class="n">Montant</th><th>Détail</th></tr>` +
+    `<tr><th>kWh rechargés à domicile</th><td class="n">${nb(X.kwh)} kWh</td><td class="small">dont ${nb(X.kPv)} kWh solaires et ${nb(X.kRes)} kWh du réseau</td></tr>` +
+    `<tr><th>Remboursement versé par l'employeur (exonéré)</th><td class="n">${eur(X.rembourse)}</td><td class="small">${nb(X.kwh)} kWh × ${nb(X.forfait, 4)} €/kWh (forfait maximal de la région)</td></tr>` +
+    `<tr><th>Coût réel de cette électricité pour le ménage</th><td class="n">${eur(X.coutReel)}</td><td class="small">réseau ${nb(X.kRes)} × ${nb(q.reseau, 3)} € + solaire ${nb(X.kPv)} × ${nb(X.valPv, 3)} € (valeur du kWh non injecté)</td></tr>` +
+    `<tr class="total"><th>Gain net du conducteur</th><td class="n">${eur(X.gain)}</td><td class="small">dont ${eur(X.gain - X.gainSansPv)} grâce aux panneaux (sans solaire : ${eur(X.gainSansPv)})</td></tr>` +
+    `<tr><th>Coût pour l'entreprise</th><td class="n">${eur(X.coutEntreprise)}</td><td class="small">remboursement + abonnement ; après impôt des sociétés : ${eur(X.netEntreprise)}</td></tr>` +
+    `<tr><th>Soit pour 100 km</th><td class="n">${eur(X.coutEntreprise / (q.km * q.dom) * 100, 2)}</td><td class="small">coût entreprise des km parcourus avec l'électricité du domicile</td></tr>`;
+}
+// Dirigeant indépendant : net après IPP et cotisations sociales (fonction pure, testée)
+function netDirigeant(brut, comm = 0.07) {
+  const tr = String(fiscValeur("ipp_tranches_2026", "16720|29510|51070")).split("|").map(Number), tx = String(fiscValeur("ipp_taux", "25|40|45|50")).split("|").map(x => +x / 100);
+  const qe = fisc("quotite_exemptee_2026", 11550), fmax = fisc("forfait_dirigeant_max_2026", 3200), fpct = fisc("forfait_dirigeant_pct", 3) / 100;
+  const [s1, s2] = String(fiscValeur("inasti_seuils_2026", "75024.54|110562.42")).split("|").map(Number), [t1, t2] = String(fiscValeur("inasti_taux", "20.5|14.16")).split("|").map(x => +x / 100);
+  const mini = fisc("inasti_min_trim_2026", 890.42) * 4, gest = 1 + fisc("inasti_frais_gestion_pct", 3.05) / 100;
+  const forfait = Math.min(fmax, brut * fpct);
+  const cotis = R => Math.max(mini, t1 * Math.min(R, s1) + t2 * Math.max(0, Math.min(R, s2) - s1)) * gest;
+  let c = 0; for (let i = 0; i < 60; i++) c = cotis(Math.max(0, brut - forfait - c));
+  const imposable = Math.max(0, brut - forfait - c);
+  const bareme = x => { let imp = 0, bas = 0; [...tr, Infinity].forEach((haut, i) => { if (x > bas) imp += (Math.min(x, haut) - bas) * tx[i]; bas = haut; }); return imp; };
+  const ipp = Math.max(0, bareme(imposable) - bareme(qe)) * (1 + comm);
+  return { brut, forfait, cotisations: c, imposable, ipp, net: brut - c - ipp };
+}
+const fiscValeur = (k, def) => (S.fiscalite[k] ? S.fiscalite[k].valeur : def);
+function comparerDirigeant(q) {
+  const isoc = q.isoc, ded = fisc("deductibilite_ev_2026_pct", 100) / 100, km = fiscAn("indemnite_km_annuelle", 0) || fisc("indemnite_km_annuelle", 0.4761);
+  const atn = Math.max(fiscAn("atn_min_an", 0), q.cat * 6 / 7 * fisc("atn_pct_ev", 4) / 100);
+  const base = netDirigeant(q.brut, q.comm), avecAtn = netDirigeant(q.brut + atn, q.comm);
+  const impotsAtn = (base.ipp + base.cotisations) - 0 - ((avecAtn.ipp + avecAtn.cotisations) - 0) ; // négatif : surcoût
+  const surcoutDir = -impotsAtn;
+  const A = { societe: q.cout * (1 - isoc * ded) + isoc * 0.17 * atn, dirigeant: surcoutDir };
+  const indemn = q.km * km, besoin = Math.max(0, q.priv - indemn);
+  let lo = 0, hi = besoin * 4 + 1000;
+  for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; (netDirigeant(q.brut + m, q.comm).net - base.net < besoin ? lo = m : hi = m); }
+  const G = hi;
+  const B = { societe: (G + indemn) * (1 - isoc), brutSupp: G, indemn, dirigeant: 0 };
+  return { atn, A, B, totalA: A.societe + A.dirigeant, totalB: B.societe, ratioAtn: atn / (q.brut + atn), base, avecAtn };
+}
+function rendreDirigeant() {
+  if (!$("#gd-table")) return;
+  const q = { brut: +$("#gd-brut").value || 0, cat: +$("#gd-cat").value || 0, cout: +$("#gd-cout").value || 0, priv: +$("#gd-priv").value || 0, km: +$("#gd-km").value || 0,
+    comm: (+$("#gd-comm").value || 0) / 100, isoc: (+$("#gd-isoc").value || 25) / 100 };
+  const X = comparerDirigeant(q);
+  $("#gd-table").innerHTML = `<tr><th>Par an</th><th class="n">A. Voiture de société</th><th class="n">B. Rémunération + voiture privée</th></tr>` +
+    `<tr><th>ATN du dirigeant</th><td class="n">${eur(X.atn)}</td><td class="n">—</td></tr>` +
+    `<tr><th>Coût pour la société, après ISOC</th><td class="n">${eur(X.A.societe)}</td><td class="n">${eur(X.B.societe)}</td></tr>` +
+    `<tr><th>&nbsp;&nbsp;dont rémunération brute supplémentaire</th><td class="n">—</td><td class="n">${eur(X.B.brutSupp)}</td></tr>` +
+    `<tr><th>&nbsp;&nbsp;dont indemnités kilométriques exonérées</th><td class="n">—</td><td class="n">${eur(X.B.indemn)}</td></tr>` +
+    `<tr><th>Impôt et cotisations du dirigeant sur l'ATN</th><td class="n">${eur(X.A.dirigeant)}</td><td class="n">— (le net supplémentaire paie la voiture)</td></tr>` +
+    `<tr class="total"><th>Coût total (société + dirigeant)</th><td class="n ${X.totalA <= X.totalB ? "best" : ""}">${eur(X.totalA)}</td><td class="n ${X.totalB < X.totalA ? "best" : ""}">${eur(X.totalB)}</td></tr>`;
+  $("#gd-note").innerHTML = `Écart : ${eur(Math.abs(X.totalB - X.totalA))} par an en faveur de <b>${X.totalA <= X.totalB ? "la voiture de société" : "la rémunération"}</b>. ` +
+    (q.isoc === 0.2 && X.ratioAtn > 0.2 ? `<span class="badge relance">attention</span> L'ATN représente ${nb(X.ratioAtn * 100, 1)} % de la rémunération imposable totale : au-delà de 20 %, la société perd le taux réduit de 20 % (règle applicable dès l'exercice 2027, secondaire). ` : "") +
+    (q.isoc === 0.2 && q.brut + X.atn < 50000 ? `<span class="badge relance">attention</span> Le taux réduit exige aussi une rémunération du dirigeant d'environ 50 000 € au moins (ou égale au bénéfice). ` : "");
 }
 function rendreRechargeGuide() {
   if (!$("#g-rc-table")) return;

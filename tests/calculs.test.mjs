@@ -28,7 +28,7 @@ const ctx = vm.createContext({
   btoa: s => Buffer.from(s, "binary").toString("base64"), atob: s => Buffer.from(s, "base64").toString("binary"),
   unescape, escape, encodeURIComponent, decodeURIComponent, alert() {}, prompt() {}, navigator: {},
 });
-vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite, comparerThermique };", ctx);
+vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite, comparerThermique, netDirigeant, calculSolaire, comparerDirigeant };", ctx);
 const T = ctx.__T;
 T.S.fiscalite = fiscalite;
 T.S.entretien = [];
@@ -148,4 +148,30 @@ test("thermique : % ATN = 5,5 + (CO2 − référence) × 0,1 et cotisation CO2 O
 test("thermique : le % ATN reste entre 4 % et 18 %", () => {
   assert.equal(T.comparerThermique({ evCat: 1, evCout: 0, thCat: 1, thCout: 0, co2: 400, carb: "diesel", marg: 0, carbuPrive: false }).pctTh, 18);
   assert.equal(T.comparerThermique({ evCat: 1, evCout: 0, thCat: 1, thCout: 0, co2: 10, carb: "essence", marg: 0, carbuPrive: false }).pctTh, 4);
+});
+
+test("dirigeant : net après cotisations INASTI et IPP, vérifié à la main (60 000 € brut, 7 % communaux)", () => {
+  const r = T.netDirigeant(60000, 0.07);
+  // frais forfaitaires 1 800 € ; cotisations c = 20,5 % × 1,0305 × (58 200 − c) → c = 10 150,58 €
+  proche(r.forfait, 1800);
+  proche(r.cotisations, 0.205 * 1.0305 * 58200 / (1 + 0.205 * 1.0305), 0.05);
+  const imp = 58200 - r.cotisations;
+  const bareme = 16720 * 0.25 + (29510 - 16720) * 0.40 + (imp - 29510) * 0.45;
+  proche(r.ipp, (bareme - 11550 * 0.25) * 1.07, 0.05);
+  proche(r.net, 60000 - r.cotisations - r.ipp);
+});
+
+test("dirigeant : la rémunération supplémentaire trouvée donne exactement le net visé", () => {
+  const X = T.comparerDirigeant({ brut: 60000, cat: 48000, cout: 9000, priv: 10900, km: 8000, comm: 0.07, isoc: 0.2 });
+  const net = T.netDirigeant(60000 + X.B.brutSupp, 0.07).net - T.netDirigeant(60000, 0.07).net;
+  proche(net, 10900 - X.B.indemn, 0.5);
+  proche(X.atn, Math.max(1690, 48000 * 6 / 7 * 0.04));
+});
+
+test("solaire : remboursement au forfait et coût réel du ménage", () => {
+  const X = T.calculSolaire({ reg: "fla", km: 20000, conso: 17, dom: 0.7, pv: 0.4, reseau: 0.33, regime: "inj", inj: 0.03, abo: 0 });
+  proche(X.kwh, 20000 * 0.17 * 0.7);                       // 2 380 kWh
+  proche(X.rembourse, 2380 * 0.3225);
+  proche(X.coutReel, 2380 * 0.6 * 0.33 + 2380 * 0.4 * 0.03);
+  proche(X.gain, X.rembourse - X.coutReel);
 });
