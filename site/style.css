@@ -108,3 +108,19 @@ table.data tr.total td, table.data tr.total th { font-weight: 650; border-top: 2
   a { color: #000; text-decoration: none; }
 }
 .badge.relance { background: color-mix(in srgb, var(--warn) 20%, transparent); color: var(--warn); }
+
+/* Guide */
+.guide { max-width: 920px; line-height: 1.6; }
+.guide .lead { font-size: 16px; }
+.guide h2 { margin-top: 34px; }
+.guide .parcours li { margin: 4px 0; }
+.guide .sommaire { font-size: 13px; color: var(--muted); margin: 12px 0 4px; line-height: 1.9; }
+.guide .formule { background: var(--accent-soft); border-left: 3px solid var(--accent); padding: 10px 14px; border-radius: 6px; font-weight: 600; }
+.guide .checklist { list-style: none; padding-left: 0; }
+.guide .checklist li { margin: 6px 0; padding-left: 26px; position: relative; }
+.guide .checklist li::before { content: "☐"; position: absolute; left: 0; color: var(--accent); }
+.guide .glossaire { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; }
+.guide .glossaire dt { font-weight: 650; }
+.guide .glossaire dd { margin: 0; color: var(--muted); }
+.guide-table td, .guide-table th { font-size: 13px; vertical-align: top; }
+@media (max-width: 700px) { .guide .glossaire { grid-template-columns: 1fr; } .guide .glossaire dd { margin-bottom: 6px; } }

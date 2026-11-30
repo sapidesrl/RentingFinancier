@@ -32,7 +32,7 @@ async function charger() {
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initVoitures(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); majComparateur(); restaurerPartage();
+  initVoitures(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
 }
 
 /* ---------------- Onglets ---------------- */
@@ -969,7 +969,32 @@ function rendreBornes() {
     }).join("");
 }
 
+/* ---------------- Guide ---------------- */
+function remplirGuide() {
+  const F = S.fiscalite || {};
+  $$("[data-f]").forEach(e => { const f = F[e.dataset.f]; e.textContent = f ? (typeof f.valeur === "number" ? nb(f.valeur, f.valeur % 1 ? 2 : 0) : f.valeur) : "?"; if (f) e.title = `${f.libelle} (${f.periode})`; });
+  $$("[data-fsrc]").forEach(e => { const f = F[e.dataset.fsrc]; e.innerHTML = f && f.url ? `(${lien(f.url, "source")})` : ""; });
+  $$("[data-frem]").forEach(e => { const f = F[e.dataset.frem]; e.textContent = f ? (f.remarque || "").split(";").slice(0, 1).join("") : ""; });
+  const pct = fisc("atn_pct_ev", 4) / 100, mini = fiscAn("atn_min_an", 0), coefs = COEF_AGE();
+  if ($("#g-seuil")) $("#g-seuil").textContent = eur(mini / (6 / 7 * pct));
+  const ex = [35000, 45000, 55000, 70000, 90000];
+  const atn = (v, y) => Math.max(mini, v * 6 / 7 * pct * coefs[Math.min(y - 1, coefs.length - 1)] / 100);
+  if ($("#g-atn-ex")) $("#g-atn-ex").innerHTML = `<tr><th>Valeur catalogue TVAC</th>${ex.map(v => `<th class="n">${eur(v)}</th>`).join("")}</tr>` +
+    `<tr><th>ATN 1<sup>re</sup> année (par an)</th>${ex.map(v => `<td class="n">${eur(atn(v, 1))}${atn(v, 1) === mini ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}</tr>` +
+    `<tr><th>soit par mois</th>${ex.map(v => `<td class="n">${eur(atn(v, 1) / 12)}</td>`).join("")}</tr>` +
+    `<tr><th>ATN 5<sup>e</sup> année (par an)</th>${ex.map(v => `<td class="n">${eur(atn(v, 5))}${atn(v, 5) === mini ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}</tr>`;
+  $$("[data-goto]").forEach(a => a.addEventListener("click", ev => {
+    ev.preventDefault(); onglet(a.dataset.goto);
+    const id = (a.getAttribute("href") || "").slice(1);
+    const cible = id && !["voitures", "renting", "tco", "bornes", "guide"].includes(id) ? document.getElementById(id) : null;
+    (cible || document.getElementById("tab-" + a.dataset.goto)).scrollIntoView();
+  }));
+  $$(".sommaire a").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView(); }));
+}
+
 /* ---------------- Démarrage ---------------- */
 const h = location.hash.slice(1);
-if (["voitures", "renting", "tco", "bornes", "infos"].includes(h)) onglet(h);
+if (["guide", "voitures", "renting", "tco", "bornes", "infos"].includes(h)) onglet(h);
+else if (!h && !localStorage.getItem("guide_vu")) onglet("guide");
+localStorage.setItem("guide_vu", "1");
 charger().catch(e => { $("#meta").textContent = "Erreur de chargement des données : " + e.message; console.error(e); });

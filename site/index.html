@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=12">
+<link rel="stylesheet" href="style.css?v=13">
 </head>
 <body>
 <header class="top">
@@ -13,6 +13,7 @@
     <h1>Voitures électriques · renting financier · Belgique</h1>
     <p class="sub" id="meta">Chargement des données…</p>
     <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="guide" aria-selected="false">Guide</button>
       <button role="tab" data-tab="voitures" aria-selected="true">Voitures</button>
       <button role="tab" data-tab="renting" aria-selected="false">Renting &amp; organismes</button>
       <button role="tab" data-tab="tco" aria-selected="false">TCO &amp; entretien</button>
@@ -262,6 +263,133 @@
     </ul>
   </section>
 
+  <!-- ========== GUIDE ========== -->
+  <section id="tab-guide" class="tab" hidden>
+   <div class="guide">
+    <h2>Financer une voiture de société électrique en Belgique : le guide</h2>
+    <p class="lead">Ce site compare les voitures 100 % électriques vendues en Belgique, les offres de loyer publiées par les marques, et le coût réel d'une voiture pour une société, impôts compris. Ce guide explique les notions utilisées : formules de financement, avantages fiscaux, TCO, ATN, et comment faire baisser le prix et la mensualité.</p>
+    <ol class="parcours">
+      <li><b>Choisir</b> une voiture : <a href="#voitures" data-goto="voitures">onglet Voitures</a> (prix belges, autonomie, recharge).</li>
+      <li><b>Comparer</b> les offres publiées et <b>demander des devis</b> : <a href="#renting" data-goto="renting">onglet Renting &amp; organismes</a>.</li>
+      <li><b>Calculer</b> le coût réel sur 3 à 6 ans et comparer les formules de financement : <a href="#tco" data-goto="tco">onglet TCO &amp; entretien</a>.</li>
+      <li><b>Prévoir</b> la recharge à domicile : <a href="#bornes" data-goto="bornes">onglet Bornes de recharge</a>.</li>
+    </ol>
+    <nav class="sommaire">Sommaire :
+      <a href="#g-formules">Les formules</a> · <a href="#g-renting">Pourquoi le renting financier</a> · <a href="#g-fiscal">Avantages fiscaux</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">ATN</a> · <a href="#g-optim">Optimiser prix et mensualité</a> · <a href="#g-offre">Lire une offre</a> · <a href="#g-check">Avant de signer</a> · <a href="#g-fin">Fin de contrat</a> · <a href="#g-glossaire">Glossaire</a>
+    </nav>
+
+    <h2 id="g-formules">1. Les façons de financer une voiture de société</h2>
+    <div class="table-wrap"><table class="data guide-table">
+      <tr><th></th><th>Achat comptant</th><th>Crédit (prêt)</th><th>Leasing financier</th><th>Renting financier</th><th>Leasing opérationnel</th></tr>
+      <tr><th>Propriétaire pendant le contrat</th><td>la société</td><td>la société</td><td>le bailleur (la société l'inscrit à son actif)</td><td>le bailleur</td><td>le bailleur</td></tr>
+      <tr><th>Au bilan de la société</th><td>oui, amortie</td><td>oui, amortie ; dette au passif</td><td>oui (option d'achat de 15 % au plus)</td><td>non : les loyers sont des charges (option d'achat de plus de 15 %)</td><td>non</td></tr>
+      <tr><th>Ce que vous payez</th><td>tout le prix à la commande</td><td>un apport éventuel puis des mensualités (capital + intérêts)</td><td>des loyers puis une petite option d'achat</td><td>des loyers (avec ou sans 1<sup>er</sup> loyer majoré) puis l'option d'achat</td><td>un loyer « tout compris » (services inclus)</td></tr>
+      <tr><th>Entretien, pneus, assistance</th><td>à votre charge</td><td>à votre charge</td><td>à votre charge</td><td>à votre charge, ou en option</td><td>inclus selon le contrat</td></tr>
+      <tr><th>Fin de contrat</th><td>vous gardez ou revendez</td><td>vous gardez ou revendez</td><td>vous levez l'option : la voiture est à vous</td><td>vous levez l'option, ou vous restituez la voiture (selon le contrat)</td><td>vous restituez la voiture</td></tr>
+      <tr><th>Pour qui ?</th><td>trésorerie abondante</td><td>vous voulez être propriétaire en étalant le paiement</td><td>vous voulez garder la voiture longtemps</td><td>vous voulez des loyers bas, hors bilan, et garder le choix à la fin</td><td>vous voulez un budget fixe sans vous occuper de rien</td></tr>
+    </table></div>
+    <p class="small">Seuil de 15 % : avec une option d'achat de 15 % au plus, le contrat est un leasing financier inscrit à l'actif ; au-delà, c'est un renting financier dont les loyers sont des charges (<a href="https://www.bnpparibasfortis.be/fr/public/entrepreneurs/emprunter/prets-professionnels/vehicules/leasing-financier" target="_blank" rel="noopener">BNP Paribas Fortis</a>, <a href="https://www.kbcbrussels.be/entreprendre/fr/produits/credits/leasing-financier.html" target="_blank" rel="noopener">KBC</a>). Les particuliers ont d'autres formules (LOA, prêt à tempérament) qui ne sont pas traitées ici.</p>
+
+    <h2 id="g-renting">2. Pourquoi choisir le renting financier ?</h2>
+    <ul class="criteres">
+      <li><b>Pas d'achat à financer</b> : pas de capital immobilisé ; un 1<sup>er</sup> loyer majoré est possible mais pas obligatoire.</li>
+      <li><b>Hors bilan</b> : les loyers sont des charges ; la voiture n'alourdit ni l'actif ni l'endettement de la société.</li>
+      <li><b>Loyers déductibles</b> au même pourcentage que les autres frais de la voiture (voir ci-dessous), et <b>TVA récupérable</b> sur les loyers selon l'usage professionnel (au maximum <span data-f="tva_max_pct"></span> %).</li>
+      <li><b>Mensualité plus basse</b> qu'un crédit sur la même durée, parce qu'une partie du prix (l'option d'achat) n'est payée qu'à la fin, si vous la levez.</li>
+      <li><b>Liberté en fin de contrat</b> : lever l'option et garder ou revendre la voiture si elle vaut plus que l'option, ou la restituer si le contrat le prévoit.</li>
+      <li><b>Liberté pour l'entretien</b> : vous choisissez la formule (contrat constructeur, garage, à la demande), au lieu d'un forfait imposé comme en leasing opérationnel.</li>
+    </ul>
+    <p><b>Points d'attention</b> : l'option d'achat reste à payer si vous voulez garder la voiture ; l'entretien, les pneus et l'assurance s'ajoutent au loyer ; lisez les conditions de fin de contrat (restitution possible ou non, qui supporte la perte si la voiture vaut moins que l'option). Le leasing opérationnel peut être plus intéressant si vous roulez beaucoup ou ne voulez gérer aucun frais. Le <a href="#financement" data-goto="tco">comparateur des formules</a> chiffre les quatre options pour votre cas.</p>
+
+    <h2 id="g-fiscal">3. Les avantages fiscaux d'une voiture de société électrique</h2>
+    <ul class="criteres">
+      <li><b>Déductibilité à l'impôt des sociétés selon l'année de commande</b> : <span data-f="deductibilite_ev_2026_pct"></span> % pour une voiture zéro émission commandée en 2026, <span data-f="deductibilite_ev_2027_pct"></span> % en 2027, <span data-f="deductibilite_ev_2028_pct"></span> % en 2028, puis en baisse (<span data-frem="deductibilite_ev_2026_pct"></span>). Le pourcentage est fixé par la <b>date de commande</b> et reste acquis pendant toute la détention : commander avant le 1<sup>er</sup> janvier garde le taux de l'année. <span data-fsrc="deductibilite_ev_2026_pct"></span> Les voitures thermiques commandées depuis 2026 ne sont plus déductibles (<a href="https://www.bnpparibasfortis.be/fr/public/article/deductibilite-fiscale-voiture-societe-changements" target="_blank" rel="noopener">BNP Paribas Fortis</a>).</li>
+      <li><b>TVA</b> : récupérable selon l'usage professionnel, au maximum <span data-f="tva_max_pct"></span> % pour une voiture <span data-fsrc="tva_max_pct"></span>. Le reste de la TVA est un coût, compté dans le TCO.</li>
+      <li><b>Cotisation de solidarité CO2</b> (payée par l'employeur à l'ONSS) : le minimum, <span data-f="co2_solidarite_min_mois_2026"></span> € par mois en 2026, s'applique aux voitures électriques <span data-fsrc="co2_solidarite_min_mois_2026"></span>.</li>
+      <li><b>Taxes régionales</b> : taxe de circulation annuelle réduite au minimum et taxe de mise en circulation faible ou nulle selon la région (Bruxelles <span data-f="taxe_circulation_ev_bru_an"></span> €/an, Wallonie <span data-f="taxe_circulation_ev_wal_an"></span> €/an, Flandre <span data-f="taxe_circulation_ev_fla_an"></span> €/an). Détail dans le tableau <a href="#tco" data-goto="tco">Fiscalité par région</a>.</li>
+      <li><b>Recharge à domicile</b> : l'employeur peut rembourser l'électricité au forfait par kWh publié chaque trimestre (Flandre <span data-f="creg_tarif_kwh_tvac_fla"></span> €, Wallonie <span data-f="creg_tarif_kwh_tvac_wal"></span> €, Bruxelles <span data-f="creg_tarif_kwh_tvac_bru"></span> € par kWh TVAC), avec une borne qui mesure la consommation <span data-fsrc="creg_tarif_kwh_tvac_fla"></span>.</li>
+      <li><b>ATN réduit</b> : 4 % de la valeur catalogue pour le conducteur, contre plus pour une voiture thermique (voir la section ATN).</li>
+      <li><b>Budget mobilité</b> : un travailleur peut échanger sa voiture de société contre un budget (minimum <span data-f="budget_mobilite_min_2026"></span> €, maximum <span data-f="budget_mobilite_max_2026"></span> € par an en 2026) <span data-fsrc="budget_mobilite_min_2026"></span>.</li>
+    </ul>
+
+    <h2 id="g-tco">4. Comprendre les TCO (coût total de détention)</h2>
+    <p>Comparer des loyers ne suffit pas : deux voitures au même loyer peuvent coûter très différemment à la société. Le TCO additionne tout ce que la voiture coûte, mois par mois. On distingue trois niveaux :</p>
+    <ul class="criteres">
+      <li><b>TCO1 – coût d'utilisation</b> : loyer (ou financement), entretien, pneus, assurance, taxes, énergie, TVA non récupérable et cotisation CO2. C'est ce que vous payez.</li>
+      <li><b>TCO2</b> = TCO1 + l'impôt dû sur la part non déductible des frais + l'impôt sur la part de l'ATN rejetée. C'est le coût, en tenant compte de ce que le fisc refuse.</li>
+      <li><b>TCO3</b> = TCO2 − l'économie d'impôt sur tout ce qui est déductible. C'est le <b>coût net réel pour la société</b>, celui qu'il faut comparer.</li>
+    </ul>
+    <p>Exemple d'interprétation : avec un impôt des sociétés de <span data-f="isoc_taux_pct"></span> % et une déductibilité de 100 %, un TCO1 de 800 €/mois correspond à un coût net (TCO3) d'environ 600 €/mois, avant l'impôt sur la part rejetée de l'ATN. Le <a href="#tco" data-goto="tco">calculateur TCO</a> fait ce calcul année par année, pour 3, 4, 5 ou 6 ans, et l'exprime aussi par kilomètre.</p>
+
+    <h2 id="g-atn">5. L'avantage de toute nature (ATN)</h2>
+    <p>Quand un travailleur ou un dirigeant peut utiliser la voiture de société à titre privé (y compris domicile-travail), cet usage est un avantage imposable : l'<b>ATN</b>. Il est ajouté à sa rémunération imposable.</p>
+    <p class="formule">ATN annuel = valeur catalogue × 6/7 × <span data-f="atn_pct_ev"></span> % × coefficient d'âge, avec un minimum de <span data-f="atn_min_an_2026"></span> € par an (2026) <span data-fsrc="atn_min_an_2026"></span></p>
+    <ul class="criteres">
+      <li><b>Valeur catalogue</b> : le prix TVAC de la voiture <b>avec ses options, sans déduire les remises</b>. Une remise baisse votre loyer, pas l'ATN ; chaque option l'augmente.</li>
+      <li><b>Coefficient d'âge</b> : l'ATN baisse avec l'âge de la voiture (100 % la 1<sup>re</sup> année, puis 94, 88, 82, 76 et 70 %).</li>
+      <li><b>Minimum</b> : en dessous d'une valeur catalogue d'environ <b><span id="g-seuil"></span></b> TVAC, c'est le minimum légal qui s'applique : une voiture moins chère ne réduit plus l'ATN.</li>
+      <li><b>Contribution personnelle</b> : ce que le conducteur paie lui-même pour l'usage privé est déduit de l'ATN.</li>
+      <li><b>Côté employeur</b> : une partie de l'ATN est une dépense non admise, <span data-f="atn_rejete_pct"></span> % si l'employeur paie le carburant privé, 17 % sinon <span data-fsrc="atn_rejete_pct"></span>. Elle est comptée dans le TCO2.</li>
+    </ul>
+    <div class="table-wrap"><table class="data" id="g-atn-ex"></table></div>
+    <p class="small">L'impôt réellement dû par le conducteur dépend de son taux marginal ; le calculateur TCO l'estime avec le taux que vous saisissez.</p>
+
+    <h2 id="g-optim">6. Optimiser le prix d'achat et la mensualité</h2>
+    <ol class="criteres">
+      <li><b>Commandez au bon moment</b> : la déductibilité dépend de l'année de commande (<span data-f="deductibilite_ev_2026_pct"></span> % en 2026, <span data-f="deductibilite_ev_2027_pct"></span> % en 2027). Gardez une preuve datée de la commande.</li>
+      <li><b>Négociez le prix HTVA</b>, pas la mensualité : le loyer est calculé sur le prix remisé. Profitez des promotions du mois et des voitures en stock (les offres des marques changent généralement le 1<sup>er</sup> du mois).</li>
+      <li><b>Choisissez les options avec soin</b> : elles augmentent le loyer <i>et</i> l'ATN. Gardez celles qui vous servent vraiment, et vérifiez leur effet sur l'ATN dans le calculateur.</li>
+      <li><b>Réglez l'option d'achat</b> : une option plus élevée baisse le loyer, mais le montant à payer à la fin augmente. En renting financier, elle doit dépasser 15 %.</li>
+      <li><b>1<sup>er</sup> loyer majoré</b> : il baisse les mensualités suivantes mais pas le coût total ; il immobilise de la trésorerie dès le départ.</li>
+      <li><b>Durée</b> : un contrat plus long baisse la mensualité, mais pas forcément le coût par an ; comparez 3, 4, 5 et 6 ans dans le calculateur.</li>
+      <li><b>Kilométrage</b> : annoncez votre kilométrage réel ; trop bas, vous paierez des kilomètres excédentaires (leasing opérationnel) ou une voiture plus usée à la revente.</li>
+      <li><b>Mettez en concurrence</b> au moins trois organismes (captive de la marque, banque, société de leasing) avec le <a href="#devis-demande" data-goto="renting">générateur de demande de devis</a>, puis comparez-les en <b>coût actualisé</b> et non sur la seule mensualité.</li>
+      <li><b>Entretien</b> : comparez le contrat d'entretien du constructeur au paiement à la demande ; une voiture électrique demande peu d'entretien.</li>
+      <li><b>Recharge</b> : rechargez surtout à domicile ou au bureau ; les bornes publiques coûtent bien plus cher par kWh.</li>
+    </ol>
+
+    <h2 id="g-offre">7. Lire une offre de renting</h2>
+    <ul class="criteres">
+      <li><b>HTVA ou TVAC ?</b> Les offres professionnelles sont en HTVA ; la TVA s'ajoute et n'est récupérable qu'en partie.</li>
+      <li><b>« À partir de »</b> : la version annoncée est souvent la moins chère, avec un 1<sup>er</sup> loyer majoré et un kilométrage bas. Comparez à version, acompte, durée et kilométrage identiques.</li>
+      <li><b>Option d'achat</b> : son montant (ou son pourcentage du prix HTVA) et ce qui se passe si vous ne la levez pas.</li>
+      <li><b>Prix de référence</b> : vérifiez sur quel prix (remise déduite ?) le loyer est calculé, et les frais de dossier.</li>
+      <li><b>Validité</b> : la plupart des offres ne valent qu'un mois. Le site signale les offres expirées.</li>
+    </ul>
+
+    <h2 id="g-check">8. Avant de signer : la check-list</h2>
+    <ul class="checklist">
+      <li>Type de contrat (renting financier, leasing financier ou opérationnel) écrit noir sur blanc.</li>
+      <li>Prix HTVA de la voiture et remise, frais de dossier, taux appliqué.</li>
+      <li>Loyer HTVA, payable d'avance ou à terme échu ; 1<sup>er</sup> loyer majoré.</li>
+      <li>Option d'achat : montant, conditions de levée, possibilité de restitution.</li>
+      <li>Kilométrage prévu et prix du kilomètre excédentaire (ou non utilisé).</li>
+      <li>Ce qui est inclus (entretien, pneus, assistance, voiture de remplacement) et ce qui ne l'est pas (assurance).</li>
+      <li>Date de commande (déductibilité) et délai de livraison.</li>
+      <li>Conditions de résiliation anticipée et état de restitution attendu.</li>
+    </ul>
+
+    <h2 id="g-fin">9. En fin de contrat : lever l'option ou restituer ?</h2>
+    <p>Comparez l'option d'achat à la valeur de marché de la voiture à ce moment (offre de reprise d'un garage, cote du marché). Si la voiture vaut plus que l'option, la lever puis la garder ou la revendre crée une valeur pour la société ; sinon, restituez-la si le contrat le permet. Saisissez votre estimation dans le champ « valeur de revente » du calculateur : il chiffre le gain ou la perte.</p>
+
+    <h2 id="g-glossaire">10. Glossaire</h2>
+    <dl class="glossaire">
+      <dt>HTVA / TVAC</dt><dd>Hors TVA / TVA comprise (21 %).</dd>
+      <dt>Valeur catalogue</dt><dd>Prix officiel TVAC avec options, sans remise ; sert au calcul de l'ATN.</dd>
+      <dt>Option d'achat (OA)</dt><dd>Montant à payer en fin de contrat pour devenir propriétaire.</dd>
+      <dt>1<sup>er</sup> loyer majoré</dt><dd>Acompte payé avec le premier loyer, qui baisse les suivants.</dd>
+      <dt>Coût actualisé</dt><dd>Somme des paiements ramenés à leur valeur d'aujourd'hui : un euro payé dans cinq ans pèse moins qu'un euro payé maintenant.</dd>
+      <dt>ISOC</dt><dd>Impôt des sociétés.</dd>
+      <dt>Dépense non admise (DNA)</dt><dd>Frais que le fisc ne laisse pas déduire, donc soumis à l'impôt.</dd>
+      <dt>Captive</dt><dd>Société de financement d'une marque (ex. D'Ieteren Lease, Stellantis Financial Services).</dd>
+      <dt>WLTP</dt><dd>Norme européenne de mesure de l'autonomie et de la consommation.</dd>
+      <dt>AC / DC</dt><dd>Recharge en courant alternatif (domicile, 7 à 22 kW) / en courant continu (borne rapide).</dd>
+      <dt>TMC / BIV</dt><dd>Taxe de mise en circulation (Bruxelles, Wallonie) / belasting op de inverkeerstelling (Flandre), payée une fois.</dd>
+    </dl>
+    <p class="small">Ce guide vulgarise des règles fiscales qui changent régulièrement ; les montants viennent des sources citées et sont mis à jour avec le site. Il ne remplace pas l'avis de votre comptable ou de votre conseiller fiscal.</p>
+   </div>
+  </section>
+
   <!-- ========== INFOS ========== -->
   <section id="tab-infos" class="tab" hidden>
     <h2>Méthode et limites</h2>
@@ -302,6 +430,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=16"></script>
+<script src="app.js?v=17"></script>
 </body>
 </html>
