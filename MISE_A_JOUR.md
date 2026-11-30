@@ -108,3 +108,9 @@ Le site prend automatiquement, pour chaque paramètre annuel, la clé `…_AAAA`
   - le flux Atom `site/flux.xml` (https://sapidesrl.github.io/RentingFinancier/flux.xml), à ajouter dans un lecteur de flux ou dans Outlook pour être averti des changements de prix et d'offres.
 - **Modèles suivis** : bouton « ☆ Suivre ce modèle » dans la fiche ; les changements depuis la dernière visite s'affichent en haut de l'onglet Voitures (mémorisé dans le navigateur).
 - **Vue flotte** : dans l'onglet TCO, chaque scénario gardé a un nombre de véhicules ; le tableau donne le total mensuel et annuel de la flotte.
+
+## 12. Nouvelles listes de prix : détection
+
+- `python3 scripts/surveiller_listes.py` lit l'en-tête (date de modification, taille) de chaque PDF de prix cité comme source et le compare à `data/listes_prix_etat.json`. Résultat dans `output/listes.md` ; chaque lundi, le workflow « Contrôles » ouvre une issue « Nouvelle liste de prix détectée » s'il y a du nouveau.
+- La plupart des sites de marques (Mercedes, Peugeot, Citroën, Jeep, Alfa Romeo, Ford) bloquent les robots : depuis GitHub, seules les listes Nissan sont vérifiables. Pour les autres, demander à Claude Code « vérifie les listes de prix » : il ouvre la page d'accueil de chaque marque dans Chrome, lit l'en-tête des PDF du même site (`fetch(url, {method: "HEAD"})`), écrit un fichier `url <TAB> statut <TAB> Last-Modified <TAB> taille`, puis lance `python3 scripts/surveiller_listes.py --importer fichier.tsv`. Le script signale les fichiers modifiés depuis la dernière collecte (`_collecte`).
+- Après la mise à jour mensuelle : `python3 scripts/surveiller_listes.py --maj` mémorise le nouvel état et la date de collecte.

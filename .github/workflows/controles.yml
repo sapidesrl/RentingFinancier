@@ -22,6 +22,8 @@ jobs:
         run: python scripts/maj_prix.py etat
       - name: Vérification des liens
         run: python scripts/verifier_liens.py
+      - name: Listes de prix PDF (nouvelles versions)
+        run: python scripts/surveiller_listes.py
       - name: Rapport en issue GitHub
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,11 +39,15 @@ jobs:
               cat output/a_verifier.md
               echo ""
               cat output/liens.md
+              echo ""
+              cat output/listes.md
             } > rapport.md
           else
-            TITRE="Liens à vérifier – semaine du $(date +%d/%m/%Y)"
-            cp output/liens.md rapport.md
-            # pas d'issue s'il n'y a aucun lien en erreur
-            grep -q "## Liens en erreur" rapport.md || exit 0
+            TITRE="Contrôle hebdomadaire – semaine du $(date +%d/%m/%Y)"
+            : > rapport.md
+            if grep -q "^\*\*Du nouveau\*\*" output/listes.md; then TITRE="Nouvelle liste de prix détectée – semaine du $(date +%d/%m/%Y)"; cat output/listes.md >> rapport.md; echo "" >> rapport.md; fi
+            if grep -q "## Liens en erreur" output/liens.md; then cat output/liens.md >> rapport.md; fi
+            # pas d'issue si rien à signaler
+            [ -s rapport.md ] || exit 0
           fi
           gh issue create --title "$TITRE" --body-file rapport.md

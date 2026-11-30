@@ -469,6 +469,7 @@ function initPartage() {
   $("#t-partage").addEventListener("click", () => copier(lienPartage({ t: etatTco() }), "#t-msg"));
   $("#s-partage").addEventListener("click", () => copier(lienPartage({ d: DEVIS }), "#s-msg"));
   $("#t-print").addEventListener("click", () => { onglet("tco"); setTimeout(() => window.print(), 100); });
+  $("#t-dossier").addEventListener("click", ouvrirDossier);
   $("#t-csv").addEventListener("click", () => {
     const c = calculTco(); if (!c) return;
     const L = [[`Simulation TCO – ${c.v.marque} ${c.v.modele} ${c.v.motorisation} ${c.v.finition || ""}`], [`${c.n} mois ; ${c.km} km/an ; générée le ${dateFr(AUJ)}`], [],
@@ -681,13 +682,27 @@ function entretienMensuelHtva(e, duree) {
   let m = e.periodicite === "an" ? e.prix / 12 : e.periodicite === "total" ? e.prix / (e.duree_mois || duree || 60) : e.prix;
   return e.base_prix === "TVAC" ? m / TVA : m;
 }
+function mailEntretien(e) {
+  const v = S.versions[+($("#t-version")?.value)] || null;
+  const veh = v && (!e.marque || e.marque === "*" || e.marque === v.marque) ? `${v.marque} ${v.modele} – ${v.motorisation}${v.finition ? " – " + v.finition : ""}` : `${e.marque || ""} (modèle à préciser)`;
+  const km = +($("#t-km")?.value) || 15000, n = +($("#t-duree")?.value) || 60;
+  const nl = document.documentElement.lang === "nl";
+  const objet = nl ? `Prijsaanvraag onderhoudsformule ${e.produit} – ${veh}` : `Demande de prix – formule d'entretien ${e.produit} – ${veh}`;
+  const corps = nl ? [`Geachte mevrouw, geachte heer,`, ``, `Voor een bedrijfswagen ${veh} wensen wij de prijs van uw formule "${e.produit}" te kennen:`,
+      `- kilometrage: ${km.toLocaleString("nl-BE")} km per jaar (graag ook voor 10.000, 15.000, 20.000 en 25.000 km);`, `- looptijd: ${n} maanden (graag ook 36, 48 en 72 maanden);`,
+      `- maandprijs excl. btw en wat inbegrepen is (onderhoud, slijtageonderdelen, banden, pechhulp, vervangwagen).`, ``, `Met vriendelijke groeten,`]
+    : [`Madame, Monsieur,`, ``, `Pour une voiture de société ${veh}, nous souhaitons connaître le prix de votre formule « ${e.produit} » :`,
+      `- kilométrage : ${km.toLocaleString("fr-BE")} km par an (si possible aussi pour 10 000, 15 000, 20 000 et 25 000 km) ;`, `- durée : ${n} mois (si possible aussi 36, 48 et 72 mois) ;`,
+      `- prix mensuel HTVA et contenu (entretien, pièces d'usure, pneus, assistance, véhicule de remplacement).`, ``, `Avec nos remerciements,`];
+  return `mailto:?subject=${encodeURIComponent(objet)}&body=${encodeURIComponent(corps.join("\n"))}`;
+}
 function tableEntretien(liste, compact = false) {
   if (!liste.length) return `<p class="hint">Aucune formule d'entretien publiée relevée${compact ? " pour cette marque" : ""}. Demandez-la avec le devis de renting (voir « Organismes »).</p>`;
   return `<div class="table-wrap"><table class="data"><tr><th>Fournisseur</th><th>Formule</th><th>Marque / modèles</th><th class="n">km/an</th><th class="n">Durée</th><th class="n">Prix publié</th><th class="n">≈ €/mois HTVA</th><th>Inclus</th><th>Source</th></tr>` +
     [...liste].sort((a, b) => (a.km_an || 0) - (b.km_an || 0)).map(e => `<tr><td><b>${esc(e.fournisseur)}</b><br><span class="small">${esc(TYPES_F[e.type_fournisseur] || e.type_fournisseur)}</span></td>
       <td>${esc(e.produit)}</td><td>${esc(e.marque || "toutes")}${e.modeles && e.modeles !== "*" ? `<br><span class="small">${esc(e.modeles.replace(/\|/g, ", "))}</span>` : ""}</td>
       <td class="n">${e.km_an ? nb(e.km_an) : "—"}</td><td class="n">${e.duree_mois ? nb(e.duree_mois) + " mois" : "—"}</td>
-      <td class="n">${e.prix != null ? eur(e.prix, 2) + " " + esc(e.base_prix) + " / " + esc(e.periodicite) : '<span class="badge">non publié</span>'}</td>
+      <td class="n">${e.prix != null ? eur(e.prix, 2) + " " + esc(e.base_prix) + " / " + esc(e.periodicite) : `<span class="badge">non publié</span><br><a class="small" href="${mailEntretien(e)}">✉ demander le prix</a>`}</td>
       <td class="n">${eur(entretienMensuelHtva(e), 2)}</td><td class="small">${esc(e.inclus)}</td>
       <td class="small">${lien(e.url, "source")}<br>${dateFr(e.date_releve)}${e.remarque ? `<br><span title="${esc(e.remarque)}">ⓘ ${esc(e.remarque).slice(0, 70)}</span>` : ""}</td></tr>`).join("") + `</table></div>`;
 }
@@ -1040,6 +1055,57 @@ function rendreBornes() {
         <td class="small">${esc(b.remboursement_employeur)}</td>
         <td class="small">${lien(b.url, "source")}<br>${dateFr(b.date_releve)}<br><span title="${esc(b.remarque)}">ⓘ ${esc(b.remarque).slice(0, 60)}</span></td></tr>`;
     }).join("");
+}
+
+/* ---------------- Dossier de décision (document imprimable) ---------------- */
+function ouvrirDossier() {
+  const c = calculTco(); if (!c) return;
+  rendreTco();
+  const v = c.v, P = c.P, R = c.R, n = c.n;
+  const tab = sel => { const e = $(sel); return e && e.innerHTML.trim() ? `<table class="data">${e.innerHTML}</table>` : ""; };
+  const kpis = sel => { const e = $(sel); return e ? `<div class="kpis">${e.innerHTML}</div>` : ""; };
+  const reg = { bru: "Bruxelles", wal: "Wallonie", fla: "Flandre" }[$("#t-region").value] || "";
+  const ent = $("#t-entretien").selectedOptions[0]?.textContent || "";
+  const hyp = [
+    ["Véhicule", `${v.marque} ${v.modele} – ${v.motorisation}${v.finition ? " – " + v.finition : ""}`],
+    ["Prix catalogue", `${eur(v.prix_tvac)} TVAC · ${eur(v.prix_htva)} HTVA · valeur catalogue ATN ${eur(P.catval)}`],
+    ["Source du prix", `${SRC[v.type_source] || v.type_source || ""} ${v.date_tarif ? "du " + dateFr(v.date_tarif) : ""} ${v.url_source || ""}`],
+    ["Durée et kilométrage", `${n} mois · ${nb(P.km)} km/an`],
+    ["Financement", R.calc ? `loyer calculé à ${nb(P.taux, 1)} % (hypothèse) : ${eur(R.loyer)}/mois HTVA` : `loyer de l'offre ou du devis : ${eur(R.loyer)}/mois HTVA${S.tcoOffre ? ` (${S.tcoOffre.organisme || S.tcoOffre.marque}, ${S.tcoOffre.url_source || ""})` : ""}`],
+    ["Acompte et option d'achat", `${eur(P.ac)} · option ${nb(P.oaPct, 1)} % = ${eur(R.oa)} HTVA`],
+    ["Entretien", P.entManuel != null ? `${eur(P.entManuel, 2)}/mois (saisi)` : ent],
+    ["Pneus, assurance, taxes", `${eur(P.pneus)}/an · ${eur(P.assur)}/an · ${eur(P.taxes)}/an + TMC/BIV ${eur(P.tmc)} (${reg})`],
+    ["Énergie", `${nb(P.conso, 1)} kWh/100 km · domicile ${nb(P.pdom * 100)} % au forfait ${nb(P.creg, 4)} €/kWh · public ${nb(P.ppub * 100)} % à ${nb(P.kwhpub, 2)} €/kWh · bureau à ${nb(P.kwh, 2)} €/kWh`],
+    ["Fiscalité", `TVA récupérée ${nb(P.rec * 100)} % · déductibilité ${P.deduc == null ? "—" : nb(P.deduc * 100, 1) + " %"} · ISOC ${P.isoc == null ? "—" : nb(P.isoc * 100) + " %"} · ATN rejeté ${nb(P.atnRej * 100)} % · cotisation CO2 ${eur(P.co2, 2)}/mois · taux marginal du conducteur ${nb(P.marginal * 100)} %`],
+    ["Valeur de revente estimée", P.revente != null ? eur(P.revente) + " HTVA" : "non saisie"],
+  ];
+  const devis = (typeof DEVIS !== "undefined" ? DEVIS : []).filter(d => +d.loyer);
+  const tDevis = devis.length ? `<table class="data"><tr><th>Organisme</th><th>Véhicule</th><th>Statut</th><th class="n">Durée</th><th class="n">Acompte</th><th class="n">Loyer HTVA</th><th class="n">Option d'achat</th><th class="n">Entretien/mois</th><th class="n">Coût actualisé</th><th>Validité</th></tr>${devis.map(d => { const r = calculDevis(d); return `<tr><td>${esc(d.organisme)}</td><td>${esc(d.vehicule)}</td><td>${esc(d.statut)}</td><td class="n">${esc(d.duree)} mois</td><td class="n">${eur(+d.acompte)}</td><td class="n">${eur(+d.loyer)}</td><td class="n">${eur(r.oa)}</td><td class="n">${eur(+d.entretien || 0)}</td><td class="n">${eur(r.va)}</td><td>${esc(d.validite || "")}</td></tr>`; }).join("")}</table>` : "<p class='small'>Aucun devis saisi dans le simulateur.</p>";
+  const lienSim = lienPartage({ t: etatTco() });
+  const css = new URL($("link[rel=stylesheet]").getAttribute("href"), location.href).href;
+  const html = `<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dossier de décision – ${esc(v.marque)} ${esc(v.modele)}</title><link rel="stylesheet" href="${css}">
+<style>body{background:#fff;color:#1c2330;padding:24px;max-width:1100px;margin:auto;font-size:13px}.dossier h1{font-size:22px;margin:0 0 4px}.dossier h2{font-size:16px;margin:22px 0 6px;border-bottom:1px solid #ccd;padding-bottom:3px}
+.dossier table.data{width:100%;border-collapse:collapse;margin:4px 0}.dossier table.data th,.dossier table.data td{border-bottom:1px solid #e2e6ec;padding:3px 6px;text-align:left}.dossier .n{text-align:right}
+.dossier .kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}.dossier .kpi{border:1px solid #e2e6ec;border-radius:8px;padding:8px}.dossier .kpi .v{font-size:18px;font-weight:700}
+.dossier .hyp th{width:220px;vertical-align:top}.noprint{margin-bottom:12px}@media print{.noprint{display:none}body{padding:0}}</style></head>
+<body class="dossier"><div class="noprint"><button onclick="print()">🖨 Imprimer / enregistrer en PDF</button></div>
+<h1>Dossier de décision – ${esc(v.marque)} ${esc(v.modele)}</h1>
+<p class="small">Établi le ${dateFr(AUJ)} avec le comparatif « Voitures électriques · renting financier · Belgique ». Rouvrir et modifier cette simulation : <a href="${esc(lienSim)}">lien</a>.</p>
+<h2>1. Synthèse</h2>${kpis("#t-resultat")}
+<h2>2. Hypothèses</h2><table class="data hyp">${hyp.map(([a, b]) => `<tr><th>${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table>
+<h2>3. Coût année par année</h2>${tab("#t-annees")}
+<h2>4. Comparaison des durées</h2>${tab("#t-durees")}
+<h2>5. Renting, leasing opérationnel, crédit ou achat comptant</h2>${tab("#f-table")}<div>${$("#f-synthese")?.innerHTML || ""}</div>
+<h2>6. Fin de contrat et budget mobilité</h2>${kpis("#t-fin")}
+<h2>7. Avantage de toute nature du conducteur</h2>${tab("#t-atn")}<p class="small">${$("#t-atn-note")?.innerHTML || ""}</p>
+<h2>8. Devis reçus et demandés</h2>${tDevis}
+<h2>9. Paramètres fiscaux et sources</h2><div class="small">${$("#t-fisc-src")?.innerHTML || ""}</div>
+<p class="small" style="margin-top:20px">Document d'aide à la décision : les prix et offres viennent des sites officiels belges des marques à la date indiquée ; les paramètres fiscaux des sources citées. Il ne constitue ni une offre ni un conseil fiscal ; à valider avec votre comptable.</p>
+</body></html>`;
+  const w = window.open("", "_blank");
+  if (!w) { alerte("Autorisez les fenêtres pop-up pour ouvrir le dossier."); return; }
+  w.document.open(); w.document.write(html); w.document.close();
 }
 
 /* ---------------- Guide ---------------- */
