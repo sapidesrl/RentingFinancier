@@ -844,6 +844,7 @@ function comparerFinancements(c) {
   else {
     const incE = $("#f-op-ent").checked, incP = $("#f-op-pneus").checked;
     const exclu = (incE ? T.ent : 0) + (incP ? T.pneus : 0); const exclTva = exclu * vnr;
+    lo.manque = [incE && !T.ent ? "l'entretien" : "", incP && !T.pneus ? "les pneus" : ""].filter(Boolean);
     for (let t = 1; t <= n; t++) { lo.cash[t] += lop * (1 + vnr); lo.ded[t] += lop * (1 + vnr) * deduc; }
     lo.fin = lop * n * (1 + vnr); frais(lo, exclu + exclTva); lo.fin_lbl = "restitution de la voiture"; lo.fin_mt = 0;
   }
@@ -880,13 +881,13 @@ function rendreFinancement(c) {
   const compar = ok.filter(f => !f.sansRevente);
   const best = k => compar.length > 1 ? Math.min(...compar.map(f => f[k])) : null;
   const cell = (f, k, fmt = x => eur(x)) => `<td class="n ${f.ok && !f.sansRevente && f[k] === best(k) ? "best" : ""}">${f.ok && f[k] != null ? fmt(f[k]) : "—"}</td>`;
-  const row = (lbl, k, fmt) => `<tr><th>${lbl}</th>${F.map(f => cell(f, k, fmt)).join("")}</tr>`;
+  const row = (lbl, k, fmt, surligner = true) => `<tr><th>${lbl}</th>${F.map(f => surligner ? cell(f, k, fmt) : `<td class="n">${f.ok && f[k] != null ? (fmt || eur)(f[k]) : "—"}</td>`).join("")}</tr>`;
   $("#f-table").innerHTML = `<tr><th>Sur ${X.n} mois</th>${F.map(f => `<th class="n">${f.nom}</th>`).join("")}</tr>` +
     `<tr><th>Financement (TVA non récupérable comprise)</th>${F.map(f => `<td class="n">${f.ok ? eur(f.fin) : "—"}${f.cle === "cr" ? `<br><span class="small">${eur(f.mensualite)}/mois, dont intérêts ${eur(f.interets)}</span>` : ""}${f.cle === "ac" ? `<br><span class="small">payé à la commande</span>` : ""}</td>`).join("")}</tr>` +
     `<tr><th>Autres frais (énergie, taxes, assurance, CO2, entretien et pneus s'ils ne sont pas inclus)</th>${F.map(f => `<td class="n">${f.ok ? eur(f.autres) : "—"}</td>`).join("")}</tr>` +
     `<tr><th>Fin de période</th>${F.map(f => `<td class="n small">${esc(f.fin_lbl)}</td>`).join("")}</tr>` +
     row("Total décaissé (après revente éventuelle)", "decaisse") +
-    (X.fiscOk ? row("Économie d'impôt des sociétés", "ecoImpot") : "") +
+    (X.fiscOk ? row("Économie d'impôt des sociétés", "ecoImpot", null, false) : "") +
     row(X.fiscOk ? "<b>Coût net après impôt</b>" : "<b>Coût net</b> (avant impôt)", "net") +
     row(`Coût net actualisé (${nb(+$("#f-actu").value || 0)} %/an)`, "va") +
     row("Soit par mois (coût net)", "pm");
@@ -895,6 +896,7 @@ function rendreFinancement(c) {
   $("#f-synthese").innerHTML = (b ? `<p>Avec ces hypothèses, la formule la moins chère en coût net actualisé est <b>${b.nom}</b>${compar.length > 1 ? ` (${eur(b.va)}, soit ${eur(Math.min(...compar.filter(f => f !== b).map(f => f.va)) - b.va)} de moins que la suivante)` : ""}.</p>` : "") +
     (X.rev == null ? `<p class="small">Saisissez une <a href="#t-revente">valeur de revente</a> pour comparer le crédit, l'achat comptant et la levée d'option : sans elle, la valeur de la voiture que vous gardez n'est pas comptée${libres.length ? ` (${libres.join(", ")})` : ""}.</p>` : "") +
     (F.find(f => f.cle === "lo" && !f.ok) ? `<p class="small">Leasing opérationnel : aucun loyer publié pour ce modèle ; saisissez celui d'un devis (bouton « ✉ Demander un devis » ci-dessous, type « leasing opérationnel »).</p>` : "") +
+    (F.find(f => f.cle === "lo" && f.manque && f.manque.length) ? `<p><span class="badge relance">attention</span> Le loyer opérationnel inclut ${F.find(f => f.cle === "lo").manque.join(" et ")}, mais ${F.find(f => f.cle === "lo").manque.length > 1 ? "ces frais ne sont" : "ce frais n'est"} pas chiffré${F.find(f => f.cle === "lo").manque.length > 1 ? "s" : ""} pour les autres formules (0 € dans le calculateur ci-dessus). Saisissez une formule d'entretien et un budget pneus, sinon la comparaison avantage le renting, le crédit et l'achat.</p>` : "") +
     (X.fiscOk ? "" : `<p class="small">Renseignez la déductibilité et le taux d'ISOC ci-dessus pour obtenir le coût après impôt.</p>`) +
     `<p class="small">Crédit et achat comptant : prix ${eur(X.base)} (HTVA + TVA non récupérable), amortissement ${eur(X.dep * 12)}/an sur ${X.amM / 12} ans.</p>`;
 }
