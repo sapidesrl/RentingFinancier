@@ -102,7 +102,7 @@ Le site prend automatiquement, pour chaque paramètre annuel, la clé `…_AAAA`
 ## 11. Tests, historique et alertes
 
 - **Tests des calculs** : `node --test tests/*.test.mjs` (TCO, ATN, loyers, comparaison des financements, paramètres fiscaux annuels). Ils tournent à chaque publication : si un test échoue, le site n'est pas mis à jour (onglet Actions de GitHub).
-- **Tests dans Chrome** : `node tests/navigateur.mjs` ouvre le site dans Chrome sans interface (mobile 390 px et ordinateur 1 366 px, français et néerlandais) : erreurs JavaScript, débordement horizontal, contenus clés, profil fiscal, accessibilité de base (images, champs, boutons), poids de la page et rechargement hors ligne. Rapport `output/navigateur.md`, captures `output/captures/`. Ils tournent aussi à chaque publication et la bloquent en cas d'échec.
+- **Tests dans Chrome** : `node tests/navigateur.mjs` ouvre le site dans Chrome sans interface (mobile 390 px et ordinateur 1 366 px, français et néerlandais) : erreurs JavaScript, débordement horizontal, contenus clés, profil fiscal, accessibilité de base (images, champs, boutons), poids de la page, contrastes de couleur WCAG AA (thème sombre sur mobile, clair sur ordinateur), pages fixes des modèles, lien `#modele=` et rechargement hors ligne. Rapport `output/navigateur.md`, captures `output/captures/`. Ils tournent aussi à chaque publication et la bloquent en cas d'échec.
 - **Historique** : `python3 scripts/maj_prix.py archiver` *avant* la collecte du mois garde l'état précédent dans `output/historique/AAAA-MM-JJ/`. `scripts/evolution.py` (appelé par `build_site.py`) en tire :
   - les courbes « prix d'entrée » et « renting le moins cher » dans la fiche de chaque modèle ;
   - l'encadré « Nouveautés du relevé » (onglet Voitures) ;

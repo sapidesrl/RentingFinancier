@@ -71,6 +71,8 @@ async function ouvrir(nom, { largeur, hauteur, mobile }, url, profilFiscal, atte
   await cdp("Runtime.enable", {}, s); await cdp("Page.enable", {}, s);
   await cdp("Fetch.enable", { patterns: [{ urlPattern: "*" }] }, s);
   await cdp("Emulation.setDeviceMetricsOverride", { width: largeur, height: hauteur, deviceScaleFactor: 1, mobile }, s);
+  // thème : sombre sur mobile, clair sur ordinateur (les deux palettes sont ainsi contrôlées)
+  await cdp("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: mobile ? "dark" : "light" }] }, s);
   const js = async expr => { const r = await cdp("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }, s); if (r.exceptionDetails) throw new Error(`${nom} : ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`); return r.result.value; };
   if (profilFiscal) { await cdp("Page.navigate", { url: BASE }, s); await dormir(300); await js(`localStorage.setItem("profil", ${JSON.stringify(JSON.stringify(profilFiscal))}); 1`); }
   await cdp("Page.navigate", { url }, s);
@@ -111,6 +113,30 @@ for (const [vue, dim] of Object.entries(VUES)) for (const langue of ["fr", "nl"]
     const boutons = visibles("button, a[href]").filter(b => !(b.textContent.trim() || b.getAttribute("aria-label") || b.getAttribute("title"))).length;
     return { imgs, champs, boutons, lang: document.documentElement.lang, titre: !!document.title, h1: document.querySelectorAll("h1").length };
   })()`);
+  // contrastes (WCAG AA) : texte visible de l'onglet courant et de l'en-tête
+  for (const o of ["voitures", "renting", "guide"]) {
+    await P.js(`onglet("${o}"); window.scrollTo(0, 0); 1`); await dormir(200);
+    const c = await P.js(`(() => {
+      const rgb = s => { const m = (s.match(/[\\d.]+/g) || ["0", "0", "0", "0"]).map(Number); return s.startsWith("color(") ? [m[0] * 255, m[1] * 255, m[2] * 255, m[3] ?? 1] : m; };
+      const lum = ([r, g, b]) => { const f = x => { x /= 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
+      const fond = el => { for (let e = el; e; e = e.parentElement) { const c = rgb(getComputedStyle(e).backgroundColor); if ((c[3] ?? 1) > 0.5) return c; } return rgb(getComputedStyle(document.body).backgroundColor); };
+      const mauvais = []; let n = 0, min = 99;
+      for (const el of document.querySelectorAll("body *")) {
+        if (!el.childNodes.length || ![...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim().length > 1)) continue;
+        const r = el.getBoundingClientRect(); if (!r.width || !r.height || r.bottom < 0 || r.top > innerHeight * 3) continue;
+        const cs = getComputedStyle(el); if (cs.visibility === "hidden" || +cs.opacity < 0.5 || el.closest("[hidden], dialog:not([open]), [aria-hidden=true], :disabled")) continue;
+        const c1 = rgb(cs.color), c2 = fond(el); const a = c1[3] ?? 1; const mix = c1.slice(0, 3).map((x, i) => x * a + c2[i] * (1 - a));
+        const L1 = lum(mix), L2 = lum(c2), ratio = (Math.max(L1, L2) + 0.05) / (Math.min(L1, L2) + 0.05);
+        n++; min = Math.min(min, ratio);
+        const grand = parseFloat(cs.fontSize) >= 24 || (parseFloat(cs.fontSize) >= 18.66 && +cs.fontWeight >= 700);
+        if (ratio < (grand ? 3 : 4.5)) mauvais.push(el.tagName.toLowerCase() + (el.className && typeof el.className === "string" ? "." + el.className.split(" ")[0] : "") + " " + ratio.toFixed(2) + " « " + el.textContent.trim().slice(0, 30) + " »");
+      }
+      return { m: [...new Set(mauvais)].slice(0, 12), n, min: +min.toFixed(2) };
+    })()`);
+    (res.contraste ||= {})[o] = { n: c.n, min: c.min };
+    verif(c.n > 20, `${nom} / ${o} : contrôle des contrastes inopérant (${c.n} éléments)`);
+    verif(c.m.length === 0, `${nom} / ${o} : contraste insuffisant (WCAG AA) : ${c.m.join(" ; ")}`);
+  }
   res.a11y = a11y;
   verif(a11y.imgs === 0, `${nom} : ${a11y.imgs} image(s) sans texte alternatif`);
   verif(a11y.champs.length === 0, `${nom} : champs sans étiquette : ${a11y.champs.join(", ")}`);
