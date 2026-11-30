@@ -184,6 +184,13 @@
       <label>Verkoopwaarde aan het einde van het contract (€ excl. btw, uw schatting of overnameaanbod) <input type="number" id="t-revente" step="500" placeholder="in te vullen"></label>
     </div>
     <div id="t-resultat" class="kpis"></div>
+    <details class="hint repères"><summary>Gepubliceerde referenties voor de hypothesen (verzekering, banden, openbaar laden)</summary>
+      <ul class="criteres small">
+        <li><b>Verzekering</b> : geen gepubliceerde premie in België voor een bedrijfswagen; de programma's van de merken publiceren hun formules en vrijstellingen zonder prijs (<a href="https://insuremycar.qover.com/en-be" target="_blank" rel="noopener">InsureMyTesla</a>, <a href="https://www.volkswagen-insurance.be/fr" target="_blank" rel="noopener">Volkswagen Insurance (VW, Audi, Škoda, Cupra)</a>, <a href="https://www.hyundai.com/be/fr/financement-leasing/pourquoi-hyundai/assurances.html" target="_blank" rel="noopener">Hyundai Insurance</a>). Taksen op de premie: <span data-f="taxe_assurance_pct"></span> % taks op de verzekeringsverrichtingen (sinds 01/07/2026) + <span data-f="cotisation_inami_assurance_auto_pct"></span> % RIZIV-bijdrage. Vraag een premie aan uw makelaar en voer ze in.</li>
+        <li><b>Banden</b> : geen enkele leasingmaatschappij publiceert een maandprijs. Voorbeelden van winterpakketten (velgen en banden, montage inbegrepen): Tesla Model 3 van 1 700 tot 4 000 €, Model Y van 1 500 tot 3 900 € incl. btw (<a href="https://shop.tesla.com/fr_be/category/accessoires-pour-les-vehicules/model-y#model-y.jantes-et-pneumatiques" target="_blank" rel="noopener">Tesla-webshop België</a>); BMW van 3 440 tot 6 720 € incl. btw zonder montage (<a href="https://www.bmw.be/fr/shop/ls/cp/physical-goods/BF_ACCESSORY/PWR" target="_blank" rel="noopener">BMW-webshop</a>).</li>
+        <li><b>Openbare laadpalen</b> (gepubliceerde prijzen incl. btw, 30/11/2026): Eneco van 0,32 €/kWh (Eneco-netwerk) tot 0,78 €/kWh (andere snelladers), kaart 3 €/maand (<a href="https://www.eneco-emobility.com/be-nl/laadtarieven" target="_blank" rel="noopener">Eneco</a>); Shell Recharge 0,58–0,68 €/kWh in AC, 0,69 tot 0,89 €/kWh snelladen, 0,35 €/sessie (<a href="https://www.shell.be/fr_be/electric-charging/tarifs-de-shell-recharge.html" target="_blank" rel="noopener">Shell</a>); TotalEnergies + 0,60 €/sessie; Allego Plus 9,99 €/maand; Kia Charge en Mobilize Charge Pass van 0 tot 4,99 €/maand.</li>
+      </ul>
+    </details>
     <h3>Simulatie jaar per jaar</h3>
     <div class="table-wrap"><table id="t-annees" class="data"></table></div>
     <h3>Voordeel van alle aard (VAA) jaar per jaar</h3>
@@ -520,6 +527,6 @@
 <footer class="wrap foot">
   Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=23"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

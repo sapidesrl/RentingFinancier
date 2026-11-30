@@ -1081,7 +1081,7 @@ function rendreBornes() {
       const ttc = b.prix == null ? null : b.base_prix === "HTVA" ? b.prix * tva : b.prix;
       const lim = b.puissance_max_kw && b.puissance_max_kw > pRacc ? ` <span class="small">(limitée à ${nb(pRacc, 1)} kW ici)</span>` : "";
       return `<tr><td><b>${esc(b.fournisseur)}</b></td><td>${esc(b.offre)}<br><span class="small">${esc(b.borne)}</span></td>
-        <td>${{ marque: "Marque", energeticien: "Énergéticien", installateur: "Installateur" }[b.categorie] || esc(b.categorie)}</td>
+        <td>${{ marque: "Marque", energeticien: "Énergéticien", installateur: "Installateur", leasing: "Société de leasing" }[b.categorie] || esc(b.categorie)}</td>
         <td class="n">${b.puissance_max_kw ? nb(b.puissance_max_kw) + " kW" + lim : "—"}</td>
         <td class="n">${b.prix != null ? eur(b.prix) + " " + esc(b.base_prix) : '<span class="badge">sur devis</span>'}</td>
         <td class="n">${eur(ttc)}</td><td>${esc(b.installation_incluse)}</td><td class="small">${esc(b.inclus)}</td>

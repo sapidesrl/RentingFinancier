@@ -832,7 +832,27 @@
   "✉ Devis": "✉ Offerte",
   "✉ demander le prix": "✉ prijs aanvragen",
   "🖨 Imprimer / enregistrer en PDF": "🖨 Afdrukken / als pdf bewaren",
-  "Nederlandstalige versie": "Nederlandstalige versie"
+  "Nederlandstalige versie": "Nederlandstalige versie",
+  "% de cotisation INAMI. Demandez une prime à votre courtier et saisissez-la.": "% RIZIV-bijdrage. Vraag een premie aan uw makelaar en voer ze in.",
+  "% de taxe sur les opérations d'assurance (depuis le 01/07/2026) +": "% taks op de verzekeringsverrichtingen (sinds 01/07/2026) +",
+  "(prix TVAC publiés, 30/11/2026) : Eneco de 0,32 €/kWh (réseau Eneco) à 0,78 €/kWh (autres bornes rapides), carte 3 €/mois (": "(gepubliceerde prijzen incl. btw, 30/11/2026): Eneco van 0,32 €/kWh (Eneco-netwerk) tot 0,78 €/kWh (andere snelladers), kaart 3 €/maand (",
+  ") ; BMW de 3 440 à 6 720 € TVAC sans montage (": "); BMW van 3 440 tot 6 720 € incl. btw zonder montage (",
+  ") ; Shell Recharge 0,58–0,68 €/kWh en AC, 0,69 à 0,89 €/kWh en rapide, 0,35 €/session (": "); Shell Recharge 0,58–0,68 €/kWh in AC, 0,69 tot 0,89 €/kWh snelladen, 0,35 €/sessie (",
+  ") ; TotalEnergies + 0,60 €/session ; Allego Plus 9,99 €/mois ; Kia Charge et Mobilize Charge Pass de 0 à 4,99 €/mois.": "); TotalEnergies + 0,60 €/sessie; Allego Plus 9,99 €/maand; Kia Charge en Mobilize Charge Pass van 0 tot 4,99 €/maand.",
+  "). Taxes sur la prime :": "). Taksen op de premie:",
+  ": aucune prime publiée en Belgique pour une voiture de société ; les programmes des marques publient leurs formules et franchises sans prix (": ": geen gepubliceerde premie in België voor een bedrijfswagen; de programma's van de merken publiceren hun formules en vrijstellingen zonder prijs (",
+  ": aucune société de leasing ne publie de prix mensuel. Exemples de packs hiver (jantes et pneus, montage compris) : Tesla Model 3 de 1 700 à 4 000 €, Model Y de 1 500 à 3 900 € TVAC (": ": geen enkele leasingmaatschappij publiceert een maandprijs. Voorbeelden van winterpakketten (velgen en banden, montage inbegrepen): Tesla Model 3 van 1 700 tot 4 000 €, Model Y van 1 500 tot 3 900 € incl. btw (",
+  "Assurance": "Verzekering",
+  "Bornes publiques": "Openbare laadpalen",
+  "Eneco": "Eneco",
+  "Hyundai Insurance": "Hyundai Insurance",
+  "InsureMyTesla": "InsureMyTesla",
+  "Pneus": "Banden",
+  "Repères publiés pour les hypothèses (assurance, pneus, recharge publique)": "Gepubliceerde referenties voor de hypothesen (verzekering, banden, openbaar laden)",
+  "Shell": "Shell",
+  "Volkswagen Insurance (VW, Audi, Škoda, Cupra)": "Volkswagen Insurance (VW, Audi, Škoda, Cupra)",
+  "boutique BMW": "BMW-webshop",
+  "boutique Tesla Belgique": "Tesla-webshop België"
  },
  "regles": [
   [
