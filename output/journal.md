@@ -249,3 +249,139 @@
 - 17 finitions 100 % électriques : Dolphin Surf (Active, Boost, Comfort), Dolphin (Comfort, Design), Atto 2 (Comfort), Atto 3 EVO (Design RWD 230 kW, Excellence AWD 330 kW), Seal (Comfort 170 kW, Design 230 kW, Excellence AWD 390 kW), Seal U (Comfort, Design), Sealion 7 (Comfort RWD, Design et Excellence AWD), Tang (AWD 380 kW, 7 places). Hybrides DM-i exclus.
 - Caractéristiques : autonomie WLTP, puissance, 0→100, recharge DC selon ce que montre chaque carte de finition. Capacité de batterie non publiée sur le site belge (brochure derrière un formulaire, non utilisée).
 - 6 offres de **renting financier** (Alpha Credit s.a., 60 mois, OA 30–35 %, du 01/11 au 30/11/2026 ; la page indique « 31/11/2026 ») : Dolphin Surf Active 149 €, Atto 2 249 €, Atto 3 EVO 309 €, Seal 289 €, Seal U 320 €, Sealion 7 339 € HTVA/mois, avec acompte (5 259 à 11 700 €). L'offre Dolphin (229 €/mois) de la page modèle date de septembre 2026 : non retenue.
+
+# Marques ajoutées hors classeur – 30/11/2026
+
+Toutes ces versions ont `ligne_classeur` vide (« version absente du classeur – à ajouter »). Les sources, limites et absences sont détaillées par marque ci-dessous.
+
+## MG – relevé du 30/11/2026 (marque hors classeur)
+
+- Source : configurateur belge https://www.mgmotor.be/fr/configurator/<modèle> (« Prix catalogue conseillé » par finition ; fiche « Comparer les finitions » pour batterie, puissance, autonomie WLTP, recharge). Cookies non essentiels refusés.
+- 19 finitions 100 % électriques : MG4 EV Urban, MG4 EV, MGS5 EV, MGS6 EV, IM5, IM6, Cyberster. MGS5 Comfort Long Range = Comfort + option moteur Long Range (+3 500 €).
+- Offres : aucune offre de renting financier publiée. La page Business renvoie vers un guide à demander par formulaire (non utilisé). Les promotions (MG4 329 €/mois, MGS5 289 €/mois) sont des prêts à tempérament TVAC pour particuliers, valables jusqu'au 30/11/2026 : non repris.
+
+## Mini – relevé du 30/11/2026 (marque hors classeur)
+
+- Source : pages « Modèles & Prix » de mini.be (Cooper Electric, Aceman, Countryman Electric) : prix « À partir de » par finition et caractéristiques (puissance, 0→100, gamme WLTP, batterie, consommation). Pas de liste de prix PDF trouvée. type_source = page_modele.
+- 33 finitions électriques (E, SE, John Cooper Works électriques, Countryman SE ALL4).
+- 4 offres de **renting financier** (BMW Financial Services Belgium, 60 mois, 75 000 km, acompte et valeur résiduelle publiés, du 01/11 au 30/11/2026) : Cooper E 260 €, Aceman E 285 €, Aceman SE 310 €, Countryman E 335 € HTVA/mois. Calculées sur un « prix d'action » remisé ; OA = valeur résiduelle / prix d'action.
+
+## Ford – relevé du 30/11/2026 (marque hors classeur)
+
+- Sources : listes de prix PDF datées (page « Brochures & listes de prix ») : Puma Gen-E (FR, B26-P20, publication 16/07/2026) et Capri (NL, B26-P37, publication 14/10/2026). date_tarif = date de publication ; la « gate release » est notée en remarque.
+- 14 finitions : Puma Gen-E (Self, Premium, Black Edition, BlueCruise Edition) ; Capri (Style, Select, Business Edition, Premium, Collection × 58 kWh RWD / 79 kWh RWD / 77 kWh AWD).
+- Capri : autonomies WLTP « en cours d'homologation, indicatives » selon Ford ; Business Edition et Collection « TBC ».
+- **Explorer électrique et Mustang Mach-E : prix non relevés.** Chrome a bloqué les téléchargements automatiques suivants sur ford.be (après le premier), et le terminal est freiné par la protection anti-robot du site. Le visualiseur PDF de Chrome n'est pas lisible par l'extension. Les configurateurs n'affichent que des « prix nets » promotionnels. À reprendre en autorisant les téléchargements automatiques pour fr.ford.be / nl.ford.be dans Chrome.
+- 5 offres de **renting financier** (Ford Lease / Axus, 60 mois, OA 20 %, acompte HTVA publié) : Puma Gen-E 239 €, Explorer Collection 305 €, Capri Premium 309 €, Mach-E Base 395 €, Mach-E Premium 439 € HTVA/mois. Validité affichée « jusqu'au 31/10/2026 » (offres encore en ligne au 30/11/2026, donc marquées expirées).
+
+## Opel – relevé du 30/11/2026 (marque hors classeur)
+
+- Pas de liste de prix PDF publiée sur opel.be. Source : configurateur (`/fr/omni/configurateur/`, filtre carburant « Électrique ») : prix « À partir de » TVAC par finition. Ces prix sont valables jusqu'à fin de mois et peuvent intégrer des remises : il n'existe pas de « prix catalogue » distinct publié (signalé en remarque). La prime de reprise de 2 000 € n'est pas déduite.
+- 22 lignes : Corsa Electric (Edition 136/156 ch, YES, GS, Ultimate, GSe), Frontera Electric (44 / 54 kWh), Mokka Electric (Edition, GS, Ultimate, GSe), Astra et Astra Sports Tourer Electric (Edition, GS, Ultimate), Grandland Electric (73 kWh GS, Business Ultimate ; 97 kWh Long Range). Quand la finition ne précise pas le moteur, motorisation = « Electric (à partir de) ».
+- Caractéristiques : autonomie et consommation WLTP des cartes Moteur. Batterie affichée seulement pour certaines motorisations. Autonomie du Grandland 73 kWh non affichée.
+- 5 offres de **renting financier** (Stellantis Financial Services, 60 mois, 100 000 km, 1er loyer majoré optionnel, option d'achat publiée, du 01/11 au 30/11/2026) : Corsa 279 €, Frontera 239 €, Astra 349 €, Astra ST 359 €, Grandland 399 € HTVA/mois. La page « Mokka électrique » affiche une offre thermique : non reprise.
+- Le configurateur s'ouvre dans un nouvel onglet hors du groupe de travail : un onglet Opel peut rester ouvert dans Chrome (je n'ai pas pu le fermer).
+
+## Citroën – relevé du 30/11/2026 (marque hors classeur)
+
+- ë-C3 : liste de prix PDF datée (tarif Belgique AM40 du 01/09/2026, `sources/citroen_e-c3_2026-09-01.pdf`), TVAC et HTVA.
+- ë-C3 Aircross, ë-C4, ë-C4 X, ë-C5 Aircross : les tarifs PDF existent (ë-C3 Aircross 01/09/2026, C5 Aircross 19/10/2026) mais Chrome n'autorise qu'un téléchargement automatique par site (le serveur refuse curl : 403). Prix relevés dans le configurateur (filtre Électrique), « À partir de » par finition. Ils concordent avec le tarif PDF quand je pouvais comparer (ë-C3 Aircross YOU 26 690 €).
+- 26 lignes de prix. Pour plusieurs finitions, seul le moteur le moins cher est affiché.
+- 4 offres de **renting financier** (Stellantis Financial Services, 60 mois, 100 000 km, du 01/11 au 30/11/2026) : ë-C3 Outdoor 259 €, ë-C3 Aircross Outdoor 279 €, ë-C5 Aircross YOU 299 €, ë-C5 Aircross Emeraude 379 € HTVA/mois.
+
+## Fiat – relevé du 30/11/2026 (marque hors classeur)
+
+- Pas de liste de prix PDF. Source : configurateur (`/fr/omni/configurateur/`) : prix « À partir de » TVAC par finition. Grande Panda Électrique (POP, ICON, LA PRIMA ; 318 ou 392 km) et 600e (POP, ICON, BUSINESS, LA PRIMA, SPORT ; 156 ch, 405 km).
+- 500e : le configurateur renvoie une page d'erreur. Seul le prix « À partir de 23.890 € sans options » de la page modèle est repris. Autonomie non relevée. Topolino (quadricycle) exclu.
+- 2 offres de **renting financier** (Stellantis Financial Services Belux, 60 mois, 100 000 km, du 01/11 au 30/11/2026) : Grande Panda-e La Prima 239 €, 500e La Prima 299 € HTVA/mois.
+
+## Jeep – relevé du 30/11/2026 (marque hors classeur)
+
+- Compass Full Electric : liste de prix PDF « valables à partir du 01/07/2026 » (`sources/jeep_compass_2026-07.pdf`), 213 ch, Long Range 231 ch, 4xe 375 ch AWD, avec l'autonomie WLTP. Les colonnes de prix de la 4xe ne sont pas toutes remplies : lues comme Upland 52 650 € et Overland 56 150 €.
+- Avenger Electric : configurateur (prix « À partir de » par finition). La liste PDF Avenger existe (juillet 2026) mais Chrome n'autorise qu'un téléchargement par site, et le serveur refuse curl (403).
+- 3 offres de **renting financier** (Stellantis Financial Services, 60 mois, 100 000 km, du 01/11 au 30/11/2026) : Avenger Longitude 309 €, Compass First Edition 379 €, Compass 4xe Overland 479 € HTVA/mois.
+
+## Alfa Romeo – relevé du 30/11/2026 (marque hors classeur)
+
+- Junior Elettrica : configurateur (prix « À partir de » par finition : Junior, Sprint, Ti, Luna Rossa, Veloce ; 156 ch, 411 km WLTP). La liste PDF officielle (`/content/dam/alfa/be/fr/pricelists/junior/Junior.pdf`) existe, mais Chrome n'enregistre plus aucun téléchargement automatique et le serveur refuse curl. Veloce : motorisation et autonomie non détaillées.
+- 1 offre de **renting financier** (Stellantis Financial Services) : Junior Elettrica 156 ch 54 kWh, 309 € HTVA/mois, 60 mois, 100 000 km, du 01/11 au 30/11/2026.
+- Pas d'image officielle reprise (pas d'og:image).
+
+## DS Automobiles – relevé du 30/11/2026 (marque hors classeur)
+
+- Source : configurateur (`/fr/omni/configurateur/`, filtre Électrique) : prix « À partir de » par finition. DS 3 E-Tense (397 km), DS N°4 E-Tense 215 (450 km), DS N°7 E-Tense FWD 230 (autonomie non lue), DS N°8 FWD 230 (556 km) et Long Range 245 (757 km).
+- 5 offres de **renting financier** (Stellantis Financial Services, 60 mois, 100 000 km, du 01/11 au 30/11/2026) : DS 3 E-Tense 389 €, N°4 E-Tense 369 €, N°7 E-Tense 339 / 359 / 459 € HTVA/mois.
+- Pas d'image officielle reprise.
+
+## Nissan – relevé du 30/11/2026 (marque hors classeur)
+
+- Sources : fiches techniques PDF officielles (CDN Nissan, téléchargées dans `sources/`), qui contiennent le tableau « Prix conseillé » TVAc / hTVA : Leaf (novembre 2026), Ariya (avril 2026), Micra (janvier 2026). date_tarif = 1er du mois indiqué.
+- 20 lignes : Leaf 52 / 75 kWh × Engage, Engage Plus, Advance, Evolve ; Ariya 63 / 87 kWh × Engage, Advance, Evolve, plus e-4ORCE Evolve+ ; Micra 40 kWh (Engage, Advance) et 52 kWh (Advance, Evolve).
+- Ariya e-4ORCE Evolve+ : 57 900 € TVAc, moins cher que l'Evolve 87 kWh dans le PDF ; puissance 290 kW dans le tableau de prix mais 225 kW dans la fiche (Nismo 320 kW non tarifé). Repris tel quel, avec une remarque.
+- 2 offres de **renting financier** (60 mois, du 01/11 au 30/11/2026) : Leaf Engage 52 kWh 219 € (OA 30 %, acompte 38 %) et Micra Engage 40 kWh 159 € (OA 35 %, acompte 32 %) HTVA/mois. L'organisme et le kilométrage ne sont pas précisés.
+
+## Toyota – relevé du 30/11/2026 (marque hors classeur)
+
+- Le site redirige vers nl.toyota.be. Les brochures et listes de prix sont « à demander » (formulaire) : non utilisées.
+- Source : pages modèles, bloc « Vergelijk uitvoeringen en prijzen » (deux prix TVAC par finition : promotion puis catalogue ; je retiens le second comme prix catalogue et note la promotion en remarque). type_source = page_modele. Le moteur indiqué est celui proposé par défaut pour la finition.
+- 14 finitions : bZ4X (Pure, Business, Executive, Style, Solar), bZ4X Touring (Business 2WD, Executive AWD), Urban Cruiser (49 / 61 kWh), C-HR+ (Dynamic, Business, Style AWD, Style Black AWD).
+- Offres : aucune offre de renting financier publiée pour les modèles électriques. Les mentions « Financiële Renting » des pages concernent les utilitaires et le Land Cruiser.
+
+## Lexus – relevé du 30/11/2026 (marque hors classeur)
+
+- Le site redirige vers nl.lexus.be. Les modèles 100 % électriques sont RZ, ES et TZ.
+- Relevé sommaire : prix « à partir de » par modèle, depuis le menu officiel (le 2e prix affiché, plus élevé, est retenu comme prix catalogue ; la promotion est en remarque). Le configurateur (Executive Line, etc.) demande trop d'étapes par finition dans le temps imparti : les finitions et l'autonomie par version (RZ jusqu'à 559 km) restent à compléter.
+- Aucune offre de renting financier publiée relevée.
+
+## Dacia – relevé du 30/11/2026 (marque hors classeur)
+
+- Spring (seul modèle 100 % électrique) : configurateur (Expression 17 890 €, Journey 19 390 € TVAC ; electric 80, 27,5 kWh, 246 / 251 km). HTVA = « prix catalogue du véhicule » de l'offre pro (14 785 / 16 025 €), cohérent avec le TVAC.
+- 2 offres de **renting financier** (offres.dacia.be/professionnels, 60 mois, OA 35 %, acompte optionnel 29 % / 26 %, du 01/11 au 30/11/2026) : Expression 129 €, Journey 149 € HTVA/mois.
+
+## Alpine – relevé du 30/11/2026 (marque hors classeur)
+
+- Site officiel belge fr.alpinecars.be (alpine-cars.com/fr-be ne répond pas). Configurateur de type Renault : « prix total » TVAC par finition et fiche moteur (puissance, 0→100, autonomie, batterie).
+- A290 : GT, GT Collection (180 ch, 382–383 km), GT Performance, GT Performance Collection, GTS (220 ch, 365–367 km). A390 : GT (400 ch, 549 km), GTS (470 ch, 502 km), transmission intégrale.
+- Offres : uniquement « demande d'offre pro » par formulaire (non utilisé). Aucune offre de renting financier publiée.
+
+## Smart – relevé du 30/11/2026 (marque hors classeur)
+
+- Relevé sommaire depuis be.smart.com : prix « À partir de » par modèle (#1 35 995 €, #3 40 155 €, #5 52 210 €). Les prix par finition (Pro, Pro+, Premium, Pulse, BRABUS) ne sont que dans le configurateur, non parcouru dans le temps imparti. #2 exclu (en cours d'homologation).
+- Autonomie WLTP par ligne de finition (mentions légales) : #1 310 (Pro) / 420 (Pro+) / 440 (Premium) / 400 km (BRABUS, Pulse) ; #3 325 / 435 / 455 / 415 km. Seule la ligne d'entrée est reliée au prix. #5 : les mentions affichées reprennent celles du #1, donc non retenues.
+- Aucune offre de renting financier publiée relevée (pages « for business » sans loyer).
+
+## Porsche – relevé du 30/11/2026 (marque hors classeur)
+
+- porsche.com/belgium n'affiche aucun prix sur les pages modèles. Prix relevés dans le configurateur officiel (configurator.porsche.com/fr-BE) : « Prix de base » TVAC (21 %), hors options, pour chaque variante électrique.
+- 33 variantes : Taycan (berline, Sport Turismo, Cross Turismo), Macan Electric (5), Cayenne Electric et Cayenne Coupé Electric (3 + 3).
+- Caractéristiques (puissance max., autonomie WLTP min–max, consommation, 0→100) relevées sur les pages « Modèles et configurateur » pour les berlines Taycan, Macan et Cayenne. Les Taycan Sport Turismo / Cross Turismo n'étaient pas affichées dans la liste (filtre), donc non reprises.
+- Aucune offre de renting financier publiée.
+
+## Zeekr – relevé du 30/11/2026 (marque hors classeur)
+
+- Configurateur officiel shop.zeekr.eu/fr-BE : prix TVAC par version. 001 (Long Range RWD, Performance, Privilege, Sport Edition), 7X MY27 (Core, Long Range, Privilege), 7GT (Core, Long Range, Long Range Business Edition, Privilege), X (Long Range RWD, Privilege AWD). Le 9X est un « Super Hybrid » (hybride rechargeable), donc exclu ; l'ancien 7X n'est pas repris.
+- L'autonomie n'est affichée que pour la version par défaut de chaque modèle (001 620 km, 7X 482 km, 7GT 519 km, X 405 km). Je l'ai rattachée à la version de base, avec une remarque.
+- Offre « 7X Business Edition dès 539 €/mois pour professionnels » vue sur la page modèle : type de contrat et conditions non publiés sur la page, donc non reprise.
+
+## Xpeng – relevé du 30/11/2026 (marque hors classeur)
+
+- Configurateur officiel store.xpeng.com/be/nl-BE : prix TVAC et « Belangrijkste specificaties » par version (autonomie WLTP, puissance, batterie brute, consommation, 0→100, recharge DC).
+- 11 versions : G6 (Standard Range, Long Range, AWD Performance), P7+ (RWD Long Range, AWD Performance), L03 (Standard, Long Range, AWD Performance, Performance Ultra), G9L 7 places (RWD Long Range Ultra, AWD Performance Ultra).
+- G9 : le lien du configurateur renvoie vers la page d'accueil, donc non relevé. Aucune offre de renting financier publiée.
+
+## Leapmotor – relevé du 30/11/2026 (marque hors classeur)
+
+- Site officiel leapmotor.net/fr-be (distribution Stellantis). Pas de liste de prix publiée. Source : page « Offres pour les professionnels » (15 offres, dont 11 électriques). Pour chaque version : autonomie WLTP, prix TTC de l'offre (promotionnel, du 01/11 au 31/12/2026) et loyer HTVA en renting financier. type_source = page_offre.
+- 11 versions : T03 ; B03X Life / Design ; B05 Life / Design ; B10 Life / Design ; C10 Life / Design (430, 460, 510 km).
+- 11 offres de **renting financier** (159 à 369 € HTVA/mois). La durée, l'acompte, l'option d'achat et l'organisme ne figurent pas sur la page (mention générale « renting financier, usage professionnel, du 01/11 au 31/12/2026 »).
+
+## Lynk & Co – relevé du 30/11/2026 (marque hors classeur)
+
+- Seul modèle 100 % électrique : la 02 (les 01 et 08 sont hybrides rechargeables). Page modèle lynkco.com/fr-be : Core 37 495 € (435 km) et More 41 495 € (445 km). Prix barrés = offre d'automne, notée en remarque.
+- Page « Business » sans loyer publié : aucune offre de renting relevée.
+
+## Lotus – relevé du 30/11/2026 (marque hors classeur)
+
+- Configurateur lotuscars.com/fr-BE : prix « À partir de » TVAC. Eletre électrique (600, 600 GT, 600 GT SE, 600 Sport SE, 900 Sport, 900 Sport Carbon ; les H550 / H1000 hybrides rechargeables sont exclues) et Emeya (600 GT à 900 Sport Carbon). Plusieurs prix de l'Eletre sont identiques à ceux de l'Emeya : repris tels qu'affichés, avec une remarque.
+- Autonomie non affichée dans le configurateur. Transmission intégrale (bimoteur) pour toutes les versions.
+- L'exemple de financement affiché est une « location avec option d'achat » pour particuliers : non repris (ce n'est pas un renting financier professionnel).
