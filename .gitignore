@@ -1,0 +1,7 @@
+# Listes de prix des constructeurs (droits d'auteur) : gardées en local, non publiées
+sources/*.pdf
+sources/*.txt
+__pycache__/
+.venv/
+.DS_Store
+.claude/settings.local.json

@@ -1,0 +1,235 @@
+# Journal de collecte
+
+<!-- Une section par marque : sources consultées, ce qui a été trouvé, ce qui manque et pourquoi. -->
+
+## 1. Volkswagen (relevé le 30/11/2026)
+
+**Sources**
+- Pas de liste de prix PDF publiée sur volkswagen.be (aucun lien « liste de prix / tarifs » ; URL usuelles testées en 404 ; recherche limitée au site sans résultat). Source utilisée : **configurateur belge** https://www.volkswagen.be/fr/configurateur.html (étape « Moteur », champ « Prix incl. TVA » de chaque motorisation, par finition). HTVA calculé (÷ 1,21).
+- ID. Buzz : configurateur du site Utilitaires D'Ieteren https://www.volkswagen-commercial-vehicles.be/fr/configurateur.html/__app/id-buzz.app (HTVA et TVAC affichés sur les cartes de finition ; HTVA seul à l'étape Moteur pour les variantes 4MOTION → TVAC calculé).
+- Offres : https://www.volkswagen.be/app/offers/fr/professionnel (onglets « Renting Financier » et « Location Long Terme ») + page détail de chaque offre (mentions légales).
+
+**Trouvé**
+- 76 lignes de prix (toutes les finitions configurables) : ID. Polo (Trend, Life, Corporate, Style, Corporate Plus, GTI, Edition One Life/Style en stock), ID. Cross, ID.3 Neo, ID. Tiguan (Trend, Life, Corporate, Style, Corporate Plus), ID.7 et ID.7 Tourer (finitions Corporate, Corporate Plus, Corporate S, Corporate Plus GTX), ID. Buzz (Pure, Pro, Corporate, GTX, en court et long), ID.4 Pro Business Sport (stock).
+- 27 des 30 lignes « prix_be » VW couvertes (+ lignes 2 et 6 recoupées).
+- 40 offres : 20 renting financier + 20 location long terme (D'Ieteren Lease SA), valables du 01/11/2026 au 30/11/2026, 60 mois, RF « 20.000 kilomètres » avec acompte, LLT 15.000 km/an sans acompte.
+
+**Manque / remarques**
+- Lignes 14 (ID.4 Pro 4MOTION) et 15 (ID.4 GTX) : l'ID.4 n'est plus configurable (« ID.4 (stock only) », une seule finition Pro Business Sport 77 kWh RWD). Pas de prix catalogue publié.
+- Ligne 12 (ID.4 Pure 58 kWh) : prix issu de la page d'offre pro uniquement (« Prix catalogue conseillé 35.479 € HTVA »), type_source `page_offre`.
+- Ligne 18 (ID. Tiguan Pro 4MOTION) : pas de version 4MOTION dans le configurateur belge (uniquement 58 et 77 kWh propulsion).
+- ID.7 / ID.7 Tourer : seules les finitions « Corporate » sont proposées en Belgique (pas de Pro/Pure en nom de finition) ; correspondance faite par batterie (59/77/86 kWh) et GTX.
+- ID. Buzz 4MOTION (lignes 29 et 32) : la batterie n'est pas affichée pour la variante 4MOTION ; rattachée à 79 kWh (court) / 86 kWh (long) comme le GTX du même empattement.
+- Le configurateur affiche en bas un « total » parfois inférieur au prix de la motorisation (avantage/prime déduit). On a retenu le prix de la motorisation = prix catalogue (concorde avec le « Prix catalogue conseillé » HTVA des pages d'offres pro, ex. ID. Cross Trend 23.083 € HTVA = 27.930 € TVAC).
+- Offres : **OA (option d'achat) jamais publiée** pour le renting financier VW → `oa_pct` vide. Le kilométrage RF est écrit « 20.000 kilomètres » sans « par an ». Les mentions disent « Prix net HTVA … (incl. remise de X €) » alors que ce prix net égale le prix catalogue : reporté tel quel en remarque.
+- ID. Buzz Pure : loyer 320 €/mois affiché, mais les mentions légales de la page reprennent une offre Caddy → conditions non vérifiables. ID. Polo Edition One Style : 315 €/mois sur la liste, page détail retirée. ID.5 Ultimate Black : mentions d'une ancienne offre, non retenue.
+- ID.5 (Pro Business, Ultimate 79 kWh) : présent dans les offres pro mais absent du classeur et du configurateur → lignes sans `ligne_classeur`, à ajouter si utile.
+- Les offres sont valables jusqu'au 30/11/2026 (jour du relevé) : à revérifier en décembre.
+
+## 2. Audi (relevé le 30/11/2026)
+
+**Sources**
+- Pas de liste de prix PDF sur audi.be (aucun lien ; recherche limitée au site sans résultat). Source : **configurateur belge** (étape 1 « Finitions et motorisation », prix par finition × motorisation), ex. https://www.audi.be/fr/modeles/q6-e-tron/q6-suv-e-tron/configurateur/
+- Le configurateur affiche « Prix catalogue recommandé » sans mention de TVA ; considéré TVAC (site grand public ; les promos du même configurateur sont exprimées en TVAC ; le prix total ajoute 60 € de contribution environnementale). HTVA calculé.
+- Offres : https://www.audi.be/fr/fleet/corporate-editions/electriques/ et https://www.audi.be/fr/conditions-salon/professionnels/
+
+**Trouvé**
+- 118 lignes de prix : A2 e-tron (Advanced, Entry, S line, Corporate, Entry Plus, Design, Corporate S × 4 motorisations), Q4 et Q4 Sportback (Urban Edition, advanced, S line, Corporate, Corporate S × 4), Q6 et Q6 Sportback (Corporate, Advanced, S line, Corporate S × 3) + SQ6/SQ6 Sportback, A6 Sportback et Avant (Advanced, S line, Corporate, Corporate S × 3) + S6, e-tron GT quattro / S / RS / RS performance.
+- **32 / 32 lignes Audi couvertes.**
+- 5 offres de loyer « Location Long Terme » (leasing opérationnel, entretiens et réparations inclus) : Q4 Corporate 539 €, Q6 Corporate 609 €, A6 Avant Corporate 635 €, A6 Sportback Corporate 629 €, e-tron GT quattro Corporate 1 215 € /mois HTVA.
+
+**Manque / remarques**
+- **Aucune offre de renting financier chiffrée** publiée par Audi Belgique (la page Entreprises décrit le produit sans exemple de loyer).
+- Les loyers LLT renvoient à une note « * » dont le texte n'est pas publié sur la page : durée, kilométrage, acompte, validité inconnus → laissés vides. Motorisation non précisée (« à partir de ») → rattachés à l'entrée de gamme de chaque modèle.
+- A2 e-tron : batterie non affichée dans le configurateur ; rattachement aux lignes par puissance (125/140/170/240 kW). La finition « Entry » est affichée à 38 450,01 € (sic).
+- Prix promo pro (Conditions Salon) non retenus comme prix catalogue : A2 Corporate Edition dès 27 990 € HTVA (offre du 08/09 au 31/10/2026, expirée), Q4 SUV Corporate Edition 36 785 € HTVA, Q6 SUV 43 635 € HTVA, A6 Avant 46 199 € HTVA, A6 Sportback 45 050 € HTVA (conditions Salon du 17/11/2026 au 01/02/2027).
+- e-tron GT : packs offerts / bonus de vente affichés en promo, notés en remarque.
+
+## 3. BMW (relevé le 30/11/2026)
+
+**Sources**
+- Pas de liste de prix PDF : le lien « Catalogue et liste de prix » (https://www.bmw.be/forms/rfi/catalog.fr.html) redirige vers la page des modèles. Source : **configurateur belge** https://configure.bmw.be/fr_BE/configure/<série>/<code> — pour chaque motorisation, prix « A partir de » de chaque « Version de modèle » (Version de base, xLine, Kit M Sport, M Sport Pack Pro…), « Prix total (TVAc) » → TVAC, HTVA calculé.
+- Offres : https://www.bmw.be/fr/Shop-Online/bmw-offers/2026.html (« Offres Exclusives », mentions légales complètes) et https://www.bmw.be/fr/campaigns/bmw-for-business.html
+
+**Trouvé**
+- 61 lignes de prix : iX1, iX2, i5 Berline et Touring (dont M60), iX3, iX4, i3 (Neue Klasse), iX (dont M70), i7 (dont M70, finitions Individual Premiere Collection), + iX5 60 xDrive (absent du classeur).
+- **23 / 27 lignes BMW couvertes.**
+- 18 offres de **renting financier** BMW Financial Services Belgium, valables du 01/09/2026 au 30/11/2026 : 60 mois, 75.000 km max, acompte et valeur résiduelle publiés (OA calculée = VR / prix d'action HTVA, 29 à 42 %). Prix d'action (remisé) noté en remarque.
+
+**Manque / remarques**
+- **Lignes 70 à 73 (i4 Gran Coupé)** : l'i4 n'est plus dans le configurateur belge (la série G26 n'y propose que les thermiques) ; la page i4 indique « Voitures disponible directement » (stock). Pas de prix catalogue publié.
+- Éditions « M Edition », « Pure Edition », « Business Edition », « First Edition » : le configurateur les affiche au même « A partir de » que la version de base ; leur prix catalogue réel n'est pas affiché → non relevées comme finitions. Les offres de renting portent souvent sur ces éditions (prix d'action en remarque).
+- iX4 : annoncé « Bientôt disponible » mais déjà chiffré dans le configurateur (pas de version de base, Kit M Sport de série).
+- Pour les M60/M70, la version « BMW M » correspond à la motorisation M ; le « BMW M » affiché sur les i3 (M350 thermique) et iX5 (X5 M60e hybride) n'a pas été retenu.
+- Offres iX3 40 et i3 50 xDrive First Edition : « entretien et réparations compris » — c'est bien un **renting financier** avec valeur résiduelle (contrat nommé ainsi), complété d'un service d'entretien ; pas d'assurance → gardé en `renting_financier` avec remarque.
+- i7 eDrive50 M Edition : loyer 955 € affiché sans mention légale → conditions vides. Les mentions d'anciennes offres (01/06–31/08/2026) encore présentes dans la page n'ont pas été retenues.
+- Offres valables jusqu'au 30/11/2026 (jour du relevé).
+
+## 4. Mercedes-Benz (relevé le 30/11/2026)
+
+**Sources**
+- **Listes de prix PDF datées** (page https://www.mercedes-benz.be/fr/passengercars/buy/pricelist.html), téléchargées dans `sources/` : CLA électrique berline + Shooting Brake (14/07/2026), GLA électrique (26/11/2026), GLB avec EQ technologie X244 (14/07/2026), GLC électrique (09/06/2026), Classe C électrique (16/09/2026), EQS (06/10/2026), AMG GT Coupé 4 portes C590 (13/08/2026), AMG GT SUV X591 (20/10/2026), Classe G électrique (01/10/2026). Prix HTVA et TVAC lus dans les PDF.
+- Le serveur refuse le téléchargement direct (curl : « Access Denied ») : PDF téléchargés via Chrome puis déplacés dans `sources/`. Les tableaux sont en pages pivotées : extraction faite avec PyMuPDF (positions des mots) en plus de `scripts/pdf_texte.py`.
+- VLE : pas de liste PDF ; configurateur https://www.mercedes-benz.be/fr/passengercars/mercedes-benz-cars/car-configurator.html/motorization/CCci/BE/fr/tc/E449
+- Offres : https://www.mercedes-benz.be/fr/passengercars/campaigns/star-days.html
+
+**Trouvé**
+- 74 lignes de prix : Version de base / Business Line / AMG Line pour CLA, CLA SB, GLA, GLB, GLC, Classe C ; Version de base / AMG Line pour l'EQS ; AMG GT 53/55/63 4 portes, AMG GT 53 SUV, G 580, VLE 400 4MATIC.
+- **30 / 32 lignes Mercedes couvertes.**
+- 9 offres de renting financier (Mercedes-Benz Financial Services BeLux) : 60 mois, loyer prépayé 25 % + TVA, offre d'achat 35 % + TVA.
+
+**Manque / remarques**
+- Lignes 158 et 163 (CLA / CLA Shooting Brake AMG 45 4MATIC+) : absentes de la liste de prix CLA électrique (pas encore tarifées en Belgique).
+- CLA 350 4MATIC, GLA 350 4MATIC, GLB 350 4MATIC : pas de « Version de base » (seulement Business Line et AMG Line).
+- CLA Shooting Brake : colonne HTVA illisible dans le PDF (« ##### ») → HTVA calculé. La CLA 250 SB AMG Line est affichée au même prix que la 250+ SB AMG Line (62 315 €) : probable erreur de la liste, signalée en remarque.
+- **Offres Star Days expirées** : valables du 14/09 au 31/10/2026, toujours affichées le 30/11/2026. Relevées quand même pour information, avec la remarque. Montant du loyer prépayé (25 %) et kilométrage non publiés.
+- Versions hors classeur : GLA 250 electric (3 finitions), VLE 300 L1, offres EQE 300 et EQS SUV 450+.
+- Listes plus anciennes présentes sur la page (Tarif-CLA janvier 2026, EQA, EQB, EQE…) non utilisées : modèles hors classeur ou remplacés.
+
+## 5. Škoda (relevé le 30/11/2026)
+
+**Sources**
+- Les pages « liste des prix » de fr.skoda.be (ex. https://fr.skoda.be/modeles/epiq/epiq/epiq-liste-des-prix) affichent des prix « après déduction des remises commerciales » ; leur lien « Download in PDF » (en-master-v2.skoda-auto.com/_doc/…) renvoie une erreur 401 (document non public) → **pas de PDF exploitable**. Pas de page liste de prix pour Elroq (404).
+- Source retenue : **configurateur belge** https://cc.skoda-auto.com/bel/fr-BE/ (étape « Motorisation », « Prix à partir de » par finition). Ces prix sont des prix catalogue : l'Epiq Active 40 y est à 27 490 €, valeur que Škoda appelle « prix catalogue conseillé » (avant la remise promo de 1 500 €). HTVA calculé.
+- Offres : mentions légales de la page d'accueil https://fr.skoda.be/ ; le site des offres pro https://promo.skoda.be/fr/business/professional-overview répondait « 502 Bad Gateway » (2 essais).
+
+**Trouvé**
+- 57 lignes de prix : Epiq (Active, Selection, Clever, Sportline), Elroq (Selection, Sportline, Clever, Corporate, RS), Enyaq et Enyaq Coupé (Selection, Clever, Corporate, Sportline, RS), Peaq (Selection, Corporate, Sportline).
+- **18 / 20 lignes Škoda couvertes.**
+- 1 offre de renting financier : New Peaq Corporate 60, 395 €/mois HTVA, 60 mois, acompte 9 335 € HTVA, valable du 01/11 au 30/11/2026.
+
+**Manque / remarques**
+- Lignes 191 et 196 (Elroq / Enyaq « 85 (84 kWh) ») : aucune batterie 84 kWh dans le configurateur belge (seulement 61 et 82 kWh bruts).
+- Le configurateur donne la capacité brute (61 / 82 / 63 / 91 kWh) ; rattachement aux lignes 60 / 85 / 85x / RS / 90 / 90x par puissance et transmission.
+- valider.py signale l'Enyaq 60 Sportline (59 250 € contre 43 490 € pour le proxy DE) : correspondance vérifiée, la page modèle Enyaq Sportline annonce aussi 59 250 €. L'écart vient du proxy DE de l'Enyaq de base.
+- Autres offres de renting Škoda (Elroq, Enyaq, Epiq) non relevées : le site des offres pro était en erreur 502. **À refaire.**
+- Peaq Corporate 60 : l'offre indique un prix net de 37 340 € HTVA, remise de 6 015 € comprise ; elle ne recoupe pas directement le configurateur (47 490 € TVAC). Le loyer est noté tel que publié.
+
+## 6. Cupra (relevé le 30/11/2026)
+
+**Sources**
+- Pas de liste de prix PDF trouvée sur cupra.be (www.cupraofficial.be redirige vers https://www.cupra.be/fr). Source : **configurateur belge**, liste « Modifier la motorisation / version » (« Total incl. TVA » ; prix barré = catalogue, second prix = promo en cours), ex. https://www.cupra.be/fr/configurateur/personnalisation/born
+- Offres : https://www.cupra.be/fr/professionnel/modeles et pages modèle professionnelles (mentions légales).
+
+**Trouvé**
+- 25 lignes de prix : Raval (Core, sans nom, Corporate Light, Corporate, Corporate Plus, Endurance…, VZ), Born (sans nom, Corporate, Corporate Plus, Endurance…, VZ), Tavascan (Corporate Light, Corporate, Endurance Corporate Light/Corporate/Extreme/Corporate Plus, VZ Adrenaline, VZ Extreme). Prix promo en remarque.
+- **9 / 10 lignes Cupra couvertes.**
+- 3 offres de renting financier (CUPRA Financial Services / D'Ieteren Lease) : Raval 236,55 €, Born 359,05 €, Tavascan 396,27 € HTVA/mois. 60 mois, « 10000 kilomètres », premier loyer majoré (acompte) publié, **option d'achat 30 %**, prix au 30/10/2026, valables jusqu'au 07/12/2026.
+
+**Manque / remarques**
+- Ligne 206 (Raval 85 kW – 37 kWh) : pas de motorisation 85 kW en Belgique ; la Raval la moins chère (Core) fait 99 kW.
+- Raval et Born ont une finition sans nom (« 135ch (99kW) 1v 37 kWh », « 190ch (140kW) 1v 58 kWh ») : notée « (sans nom de finition) ».
+- Offres Born et Tavascan : la version n'est pas précisée (« à partir de ») → rattachées à l'entrée de gamme. Le « prix total » HTVA des offres pro (Born 32.183,60 €, Tavascan 35.506,12 €) est inférieur au prix catalogue : remise pro incluse.
+
+## 7. Peugeot (relevé le 30/11/2026)
+
+**Sources**
+- **Listes de prix PDF « Tarif applicable au 1/11/2026 »** (page https://www.peugeot.be/fr/tools/catalogues.html), téléchargées dans `sources/` : 208, E-208 GTi, 2008, 308 & 308 SW, 408, 3008, 5008. 208 et 2008 : tableaux texte avec TVAC et HTVA. Les autres : tableau de prix en image dans le PDF, lu sur la page rendue du PDF, TVAC seul → HTVA calculé.
+- Offres : https://www.peugeot.be/fr/acheter/offres-vehicules-societe.html (mentions légales complètes).
+
+**Trouvé**
+- 36 lignes de prix, toutes les finitions électriques : e-208 (Style, Business, Allure Plus, GT Plus), e-208 GTi, e-2008, e-308 / e-308 SW / e-408 (Allure Plus, GT Plus, GT Exclusive), e-3008 / e-5008 73 kWh, 97 kWh Long Range, Dual Motor AWD.
+- **13 / 13 lignes Peugeot couvertes.**
+- 8 offres de **renting financier** (Stellantis Financial Services Belux), valables du 01/11 au 30/11/2026 : 60 mois, 100.000 km, 1er loyer majoré optionnel et option d'achat publiés (OA = 30 % du prix de vente remisé).
+
+**Manque / remarques**
+- Offre E-308 : libellé « 75kWh 136 ch » incohérent avec la liste de prix (e-308 = 156 ch, 55 kWh) ; loyer noté tel que publié.
+- Offres utilitaires électriques (e-Rifter, e-Traveller, e-Expert) non relevées : hors comparatif voitures.
+- Pas d'offre publiée pour l'e-3008 / e-5008 Long Range ou Dual Motor.
+
+## 8. Renault (relevé le 30/11/2026)
+
+**Sources**
+- Pas de liste de prix PDF en accès libre : la page « téléchargez une brochure » ne donne que des brochures, pas de tarif. Source : **configurateur belge** (ex. https://fr.renault.be/vehicules-electriques/r5-e-tech-electric/configurateur.html). Pour chaque combinaison version × moteur, il affiche « Prix catalogue : … € TVAc » dans l'exemple de financement.
+- Offres : https://offres.renault.be/vehicules-de-societe et pages par modèle. Leur « prix catalogue conseillé hTVA » concorde avec le configurateur (ex. R5 evolution 120 hp : 23.388 € HTVA = 28.300 € TVAC).
+
+**Trouvé**
+- 21 lignes de prix : Twingo (evolution, techno), R5 (evolution, techno, iconic cinq, Roland Garros), R4 150 hp (6 versions dont « Plein Sud »), Mégane (esprit Alpine, techno+, esprit Alpine+), Scénic comfort range (techno) et long range (techno, esprit Alpine, iconic).
+- **7 / 10 lignes Renault couvertes.**
+- 9 offres de **renting financier**, valables du 03/11 au 30/11/2026 : 60 mois, acompte de 20 à 29 %, option d'achat de 29 à 40 %. Prix catalogue HTVA en remarque.
+
+**Manque / remarques**
+- Ligne 230 (R5 37 kWh 110 ch) et lignes 233-234 (R4 37 kWh et 40 kWh) : motorisations absentes du configurateur belge. R5 : 120 hp urban range et 150 hp comfort range seulement. R4 : 150 hp comfort range seulement.
+- Offres : l'acompte n'est publié qu'en pourcentage (montant non calculé, `acompte_htva` vide). Kilométrage et organisme prêteur non indiqués dans les mentions.
+- R5 Roland Garros : présente dans les offres pro (prix catalogue 30.413 € HTVA) mais pas dans le configurateur → `page_offre`, TVAC calculé.
+- Utilitaire Kangoo E-Tech non relevé (hors comparatif).
+
+## 9. Hyundai (relevé le 30/11/2026)
+
+**Sources**
+- Les « Brochures et listes de prix » (https://www.hyundai.com/be/fr/tools/catalogues.html) ne s'obtiennent que via un **formulaire avec données personnelles** → non utilisées (règle : aucun formulaire).
+- Source : **configurateur belge** (ex. https://www.hyundai.com/be/fr/modeles/ioniq-5/configurateur.html). Chaque finition affiche deux prix : le second est le prix catalogue (infobulle : « TVAc, hors frais de livraison et de transport, sans les remises »), le premier est le prix promo. Pour les motorisations secondaires, j'ai lu le « Prix catalogue » de l'étape Résumé.
+
+**Trouvé**
+- 46 lignes de prix (toutes les finitions × motorisations) : Inster, Ioniq 3, Kona Electric, Ioniq 5, Ioniq 5 N, Ioniq 6, Ioniq 6 N, Ioniq 9 (7 places). Prix promo en remarque.
+- **17 / 17 lignes Hyundai couvertes.**
+- **Aucune offre de loyer publiée** : la page Business et la page « Financement professionnels » décrivent le leasing opérationnel / financier sans exemple chiffré ; les demandes passent par formulaire.
+
+**Manque / remarques**
+- Inster 42 kWh : seulement en finition Core. Kona 48 kWh : seulement en Feel. Ioniq 3 42 kWh : Select et Trend. Ioniq 5 63 kWh : Business et Business Plus. Ioniq 6 63 kWh : Business. Ioniq 9 Dual Motor AWD 226 kW (ligne 254) : seulement en Business Plus.
+- Ioniq 5 N / Ioniq 6 N : un seul prix affiché, sans promotion, retenu comme prix catalogue.
+- Ioniq 9 : prix de la carrosserie 7 places ; la 6 places (à partir de 85.995 € promo) n'est pas détaillée.
+- Configurateur lent à piloter (une combinaison finition × motorisation demande ~4 étapes) : relevé complet, mais en plusieurs passes.
+
+## 10. Polestar (relevé le 30/11/2026)
+
+**Sources**
+- Pas de liste de prix PDF. Source : **configurateur belge** https://www.polestar.com/fr-be/configure/<modèle>/ (prix par version ; mode particulier = TVAC ; le Polestar 5 s'affiche en mode professionnel « TVA exclue » → TVAC calculé).
+- Offres : https://www.polestar.com/fr-be/offers/business/ et pages par modèle.
+
+**Trouvé**
+- 13 lignes de prix : Polestar 2 (Standard range, Long range Single / Dual motor, + Pack Performance), Polestar 3 (Rear, Dual, Performance), Polestar 4 SUV et coupé (Rear, Dual), Polestar 5 (Dual motor et Performance Launch edition).
+- **12 / 12 lignes Polestar couvertes.**
+- 4 offres « Polestar Lease » (**leasing opérationnel** tout compris, Polestar Leasing / Axus SA) : Polestar 2 SRSM 469 €, Polestar 3 Rear 669 €, Polestar 4 SUV Rear 499 €, Polestar 4 coupé Rear 535 € HTVA/mois. 60 mois, 10.000 km/an, acompte publié.
+
+**Manque / remarques**
+- **Pas de renting financier chiffré** : Polestar propose « leasing ou renting financier » via KBC avec un taux promotionnel de 0,0 % (offre jusqu'au 30/11/2026), sans loyer publié.
+- Polestar 2 « Long Range Performance » (ligne 136) : pas de version distincte. Prix calculé = Long range Dual motor (67 840 €) + Pack Performance (5 000 €), indiqué en remarque.
+- Polestar 5 : la page d'offre pro mentionne un Polestar Lease (Dual motor Launch Edition, 60 mois, 50.000 km/an, acompte 14 071,23 €) sans afficher le montant du loyer → non relevé.
+- Validité propre aux loyers Polestar Lease non lue ; les autres offres de la page expirent le 30/11/2026.
+- Avantages pro affichés : Polestar 4 SUV dès 45 150 € HTVA, Polestar 4 coupé dès 46 650 € HTVA (remises déduites), jusqu'à 5 500 € (P2) / 8 300 € (P3) d'avantage.
+
+## 11. Tesla (relevé le 30/11/2026)
+
+**Sources**
+- Vente directe, pas de liste PDF. Source : **configurateurs belges** https://www.tesla.com/fr_be/model3/design et https://www.tesla.com/fr_be/modely/design. Les prix « Comptant » sont identiques en mode Personnel et Business → TVAC ; HTVA calculé.
+- Offres : même configurateur, mode « Business : Renting Financier (Faible Valeur de Rachat) », conditions lues pour chaque version.
+
+**Trouvé**
+- 8 lignes de prix : Model 3 et Model Y (Propulsion, Premium Grande Autonomie Propulsion, Premium Grande Autonomie Transmission Intégrale, Performance).
+- **6 / 6 lignes Tesla « prix_be » couvertes** (+ lignes 146 et 150 recoupées : Model Y Propulsion désormais à 40 990 € contre 39 990 € dans le classeur).
+- 8 offres de **renting financier** : 60 mois, 1er loyer majoré de 6 500 à 8 950 €, option d'achat ≈ 20 % du prix HTVA, taux 0 % ou 4,49 % selon la version. Model 3 dès 299 €, Model Y dès 349 € HTVA/mois.
+
+**Manque / remarques**
+- Kilométrage, organisme et validité des offres de renting non affichés par le configurateur.
+- Mode « Leasing Opérationnel » : le configurateur affiche « 60 mois, 10 000 km » mais pas de loyer sans aller plus loin dans la commande → non relevé.
+- Les prix excluent le « Bonus de reprise Tesla » (3 000 € Model 3, 4 000 € Model Y).
+
+## 12. Kia (relevé le 30/11/2026) — offres uniquement
+
+**Sources**
+- Prix belges déjà dans le classeur (listes de prix) → pas de relevé de prix.
+- Offres : https://b2b.kia-showroom.be/fr/cars/<ev2|ev3|ev4|ev5|ev6|ev9>. Site « Promotions » de Kia Belgium pour les professionnels, lié depuis https://www.kia.com/be/fr (éditeur responsable : Kia Belgium SA).
+
+**Trouvé**
+- 27 versions, chacune avec 2 offres (54 lignes) :
+  - **renting financier** (Alpha Credit SA) : 60 mois, acompte publié, option d'achat 30 % (EV2, EV6) ou 35 % (EV3, EV4, EV5, EV9), valable jusqu'au 30/11/2026 ;
+  - **Kia Lease** (leasing opérationnel Arval) : 60 mois, 10.000 km/an, sans acompte.
+- Exemples : EV2 Essential 42 kWh 239 €, EV3 Business 58 kWh 299 €, EV5 Business 379 €, EV6 Business 409 €, EV9 Business 76 kWh 499 € HTVA/mois en renting financier.
+
+**Manque / remarques**
+- Pas d'offre publiée pour EV4 58 kWh, EV4 Fastback, EV6 84 kWh AWD hors GT (ligne 107). EV4 : uniquement des versions « Stock ».
+- Renting financier : kilométrage non précisé. Le prix catalogue HTVA des offres inclut la remise Fleet (noté en remarque).
+
+## 13. Volvo (relevé le 30/11/2026) — EX30 Cross Country + offres
+
+**Sources**
+- Configurateur belge https://www.volvocars.com/fr-be/build/ex30-electric/ (version EX30 Cross Country, prix « Achat comptant (TVA incl.) » par niveau).
+- Offres : https://www.volvocars.com/fr-be/promotions/ (filtres « Renting financier » et « Leasing opérationnel ») et https://www.volvocars.com/fr-be/business/
+
+**Trouvé**
+- Ligne 116 (EX30 Cross Country P5 Long Range) : Plus 49 290 €, Plus Business Edition 44 450 €, Ultra 52 690 €, Ultra Business Edition 47 850 € TVAC.
+
+**Manque / remarques**
+- Ligne 117 (EX30 Cross Country P8 AWD) : seule la motorisation P5 Long Range est proposée dans le configurateur belge → pas de prix.
+- **Aucune offre de loyer publiée** : les filtres « Renting financier » et « Leasing opérationnel » de la page promotions ne renvoient aucune offre ; seules des offres d'achat (prix nets remisés) sont publiées, par ex. EX30 Cross Country P5 LR Plus Business Edition dès 34.606,12 € HTVA pour les professionnels.

@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparatif voitures électriques – renting financier Belgique</title>
+<meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <h1>Voitures électriques · renting financier · Belgique</h1>
+    <p class="sub" id="meta">Chargement des données…</p>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="voitures" aria-selected="true">Voitures</button>
+      <button role="tab" data-tab="renting" aria-selected="false">Renting &amp; organismes</button>
+      <button role="tab" data-tab="bornes" aria-selected="false">Bornes de recharge</button>
+      <button role="tab" data-tab="infos" aria-selected="false">Méthode</button>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- ========== VOITURES ========== -->
+  <section id="tab-voitures" class="tab">
+    <div class="filters">
+      <input type="search" id="f-texte" placeholder="Rechercher un modèle, une finition…">
+      <select id="f-marque"><option value="">Toutes les marques</option></select>
+      <select id="f-trans"><option value="">Toutes transmissions</option><option>FWD</option><option>RWD</option><option>AWD</option></select>
+      <label>Prix max TVAC <input type="number" id="f-prix" step="1000" min="0" placeholder="ex. 60000"></label>
+      <label>Batterie min (kWh) <input type="number" id="f-batt" step="5" min="0" placeholder="ex. 70"></label>
+      <select id="f-tri">
+        <option value="prix">Tri : prix d'entrée croissant</option>
+        <option value="prix-desc">Tri : prix d'entrée décroissant</option>
+        <option value="marque">Tri : marque / modèle</option>
+        <option value="batt">Tri : batterie décroissante</option>
+      </select>
+      <label class="chk"><input type="checkbox" id="f-avec-offre"> Avec offre de renting</label>
+    </div>
+    <p class="hint">Coût société = prix HTVA + 50 % de TVA non récupérable (HTVA × 1,105). Cliquez sur un modèle pour voir toutes les finitions et en ajouter au comparateur (4 maximum).</p>
+    <div id="grid-modeles" class="grid"></div>
+  </section>
+
+  <!-- ========== RENTING ========== -->
+  <section id="tab-renting" class="tab" hidden>
+    <h2>Offres de loyer publiées par les marques</h2>
+    <div class="filters">
+      <input type="search" id="o-texte" placeholder="Rechercher…">
+      <select id="o-marque"><option value="">Toutes les marques</option></select>
+      <select id="o-type">
+        <option value="">Tous les contrats</option>
+        <option value="renting_financier" selected>Renting financier</option>
+        <option value="leasing_operationnel">Leasing opérationnel</option>
+        <option value="leasing_financier">Leasing financier</option>
+        <option value="credit">Crédit</option>
+      </select>
+      <select id="o-organisme"><option value="">Tous les organismes</option></select>
+      <label class="chk"><input type="checkbox" id="o-valides"> Seulement les offres encore valables</label>
+    </div>
+    <div class="table-wrap"><table id="t-offres" class="data"></table></div>
+
+    <h2 id="simulateur">Simulateur : comparez les devis de plusieurs organismes</h2>
+    <p class="hint">Saisissez les devis reçus (banque, société de leasing, concessionnaire…). Les données restent dans votre navigateur (stockage local), rien n'est envoyé. Le bouton « + Simuler » d'une offre publiée la copie ici.</p>
+    <div class="sim-params">
+      <label>TVA récupérable <select id="s-tva"><option value="0.5" selected>50 %</option><option value="0">0 %</option><option value="1">100 %</option></select></label>
+      <label>Taux d'actualisation annuel (pour le coût actualisé) <input type="number" id="s-actu" value="3" step="0.5"> %</label>
+      <button id="s-ajout" class="btn">+ Ajouter un devis vide</button>
+      <button id="s-vider" class="btn ghost">Tout effacer</button>
+    </div>
+    <div class="table-wrap"><table id="t-sim" class="data sim"></table></div>
+    <div id="sim-synthese"></div>
+  </section>
+
+  <!-- ========== BORNES ========== -->
+  <section id="tab-bornes" class="tab" hidden>
+    <h2>Calculateur de recharge à domicile</h2>
+    <div class="calc">
+      <label>Raccordement
+        <select id="b-racc">
+          <option value="7.4">230 V monophasé (32 A) – 7,4 kW max</option>
+          <option value="7.4t">230 V triphasé (sans neutre) – souvent 7,4 kW, jusqu'à 11 kW selon la borne</option>
+          <option value="11" selected>400 V triphasé (16 A) – 11 kW</option>
+          <option value="22">400 V triphasé (32 A) – 22 kW</option>
+        </select>
+      </label>
+      <label>Voiture (batterie) <select id="b-voiture"></select></label>
+      <label>Chargeur embarqué AC de la voiture (kW) <input type="number" id="b-ac" value="11" step="0.1"></label>
+      <label>Kilomètres par an <input type="number" id="b-km" value="20000" step="1000"></label>
+      <label>Consommation (kWh/100 km) <input type="number" id="b-conso" value="17" step="0.5"></label>
+      <label>Prix de l'électricité (€/kWh TVAC) <input type="number" id="b-kwh" value="0.30" step="0.01"></label>
+      <label>TVA sur la borne <select id="b-tva"><option value="1.21">21 %</option><option value="1.06">6 % (logement de plus de 10 ans, conditions)</option></select></label>
+    </div>
+    <div id="b-resultat" class="kpis"></div>
+
+    <h2>Offres de bornes relevées</h2>
+    <div class="table-wrap"><table id="t-bornes" class="data"></table></div>
+
+    <h2>Points de comparaison</h2>
+    <ul class="criteres">
+      <li><b>Puissance utile</b> = la plus petite valeur entre la borne, le raccordement et le chargeur embarqué AC de la voiture. Une borne 22 kW ne charge pas plus vite une voiture limitée à 11 kW AC.</li>
+      <li><b>Raccordement</b> : en 230 V monophasé, comptez 7,4 kW maximum. Un passage en triphasé passe par le gestionnaire de réseau et entraîne des coûts.</li>
+      <li><b>Load balancing</b> (équilibrage de charge) : évite de dépasser la puissance du compteur, utile avec une pompe à chaleur ou une cuisinière.</li>
+      <li><b>Remboursement par la société</b> : compteur certifié (MID) et suivi des sessions (application ou carte) pour refacturer les kWh à l'entreprise.</li>
+      <li><b>Pilotage intelligent</b> : recharge aux heures creuses ou sur tarif dynamique, couplage avec des panneaux solaires.</li>
+      <li><b>Installation et conformité</b> : contrôle de l'installation électrique par un organisme agréé et déclaration de la borne (voir <a href="https://www.test-achats.be/mobilite/autos/news/declarer-borne-recharge-electrique-domicile-amende" target="_blank" rel="noopener">Test-Achats</a>). Le devis doit préciser ce que comprend l'« installation standard » (mètres de câble, percements, tranchée).</li>
+      <li><b>Fiscalité</b> : à vérifier avec votre comptable (régime de déduction, avantage de toute nature, TVA). L'app ne donne pas d'avis fiscal.</li>
+    </ul>
+  </section>
+
+  <!-- ========== INFOS ========== -->
+  <section id="tab-infos" class="tab" hidden>
+    <h2>Méthode et limites</h2>
+    <ul class="criteres">
+      <li>Prix relevés <b>uniquement sur les sites officiels belges</b> des marques : liste de prix PDF datée, sinon configurateur, sinon page d'offre. La colonne « source » de chaque version donne le lien exact.</li>
+      <li>Les images sont affichées <b>depuis les sites des constructeurs</b> (lien, pas de copie). Si une image ne s'affiche plus, une silhouette la remplace.</li>
+      <li>Les offres de loyer ont une <b>durée de validité</b> courte (souvent un mois) : les offres expirées sont signalées.</li>
+      <li>Rien n'est inventé : une valeur absente reste vide. Le détail par marque est dans <a href="https://github.com/sapidesrl/RentingFinancier/blob/main/output/journal.md" target="_blank" rel="noopener">journal.md</a>.</li>
+      <li>Mise à jour : voir <a href="https://github.com/sapidesrl/RentingFinancier/blob/main/MISE_A_JOUR.md" target="_blank" rel="noopener">MISE_A_JOUR.md</a>.</li>
+      <li>Ce site est un outil de comparaison. Il ne constitue ni une offre ni un conseil financier ou fiscal.</li>
+    </ul>
+  </section>
+</main>
+
+<!-- Détail modèle -->
+<dialog id="dlg-modele">
+  <form method="dialog" class="dlg-close"><button aria-label="Fermer">✕</button></form>
+  <div id="dlg-contenu"></div>
+</dialog>
+
+<!-- Comparateur -->
+<aside id="comparateur" hidden>
+  <div class="wrap">
+    <div class="cmp-head">
+      <b>Comparateur (<span id="cmp-n">0</span>/4)</b>
+      <span>
+        <button class="btn" id="cmp-ouvrir">Comparer</button>
+        <button class="btn ghost" id="cmp-vider">Vider</button>
+      </span>
+    </div>
+  </div>
+</aside>
+<dialog id="dlg-cmp">
+  <form method="dialog" class="dlg-close"><button aria-label="Fermer">✕</button></form>
+  <div id="cmp-contenu"></div>
+</dialog>
+
+<footer class="wrap foot">
+  Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
