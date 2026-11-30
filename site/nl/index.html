@@ -3,10 +3,12 @@
 <head>
 <base href="../">
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#1b2129" media="(prefers-color-scheme: dark)">
 <title>Vergelijking elektrische wagens – financiële renting België</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=17">
+<link rel="stylesheet" href="style.css?v=18">
 </head>
 <body>
 <header class="top">
@@ -15,12 +17,12 @@
     <h1>Elektrische wagens · financiële renting · België</h1>
     <p class="sub" id="meta">Gegevens laden…</p>
     <nav class="tabs" role="tablist">
-      <button role="tab" data-tab="guide" aria-selected="false">Gids</button>
-      <button role="tab" data-tab="voitures" aria-selected="true">Wagens</button>
-      <button role="tab" data-tab="renting" aria-selected="false">Renting &amp; organismen</button>
-      <button role="tab" data-tab="tco" aria-selected="false">TCO &amp; onderhoud</button>
-      <button role="tab" data-tab="bornes" aria-selected="false">Laadpalen</button>
-      <button role="tab" data-tab="infos" aria-selected="false">Methode</button>
+      <button role="tab" data-tab="guide" aria-selected="false"><span class="ico" aria-hidden="true">📘</span>Gids</button>
+      <button role="tab" data-tab="voitures" aria-selected="true"><span class="ico" aria-hidden="true">🚗</span>Wagens</button>
+      <button role="tab" data-tab="renting" aria-selected="false"><span class="ico" aria-hidden="true">📄</span>Renting &amp; organismen</button>
+      <button role="tab" data-tab="tco" aria-selected="false"><span class="ico" aria-hidden="true">📊</span>TCO &amp; onderhoud</button>
+      <button role="tab" data-tab="bornes" aria-selected="false"><span class="ico" aria-hidden="true">🔌</span>Laadpalen</button>
+      <button role="tab" data-tab="infos" aria-selected="false"><span class="ico" aria-hidden="true">ℹ️</span>Methode</button>
     </nav>
   </div>
 </header>
@@ -60,12 +62,13 @@
     </details>
     <div id="suivis-banner"></div>
     <details id="nouveautes" class="nouveautes"></details>
+    <p id="res-voitures" class="res" aria-live="polite"></p>
     <div id="grid-modeles" class="grid"></div>
   </section>
 
   <!-- ========== RENTING ========== -->
   <section id="tab-renting" class="tab" hidden>
-    <h2>Huuraanbiedingen gepubliceerd door de merken</h2>
+    <h2>Gepubliceerde huuraanbiedingen (merken en leasingmaatschappijen)</h2>
     <div class="filters">
       <input type="search" id="o-texte" placeholder="Zoeken…">
       <select id="o-marque"><option value="">Alle merken</option></select>
@@ -525,8 +528,8 @@
 </dialog>
 
 <footer class="wrap foot">
-  Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
+  <span id="meta-pied" class="notr"></span><br>Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=25"></script>
+<script src="app.js?v=26"></script>
 </body>
 </html>

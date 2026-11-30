@@ -68,15 +68,29 @@ async function charger() {
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
   initVoitures(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
   if (LANG === "nl" && $("#d-lang")) $("#d-lang").value = "nl";
+  if ($("#meta-pied")) $("#meta-pied").textContent = $("#meta").textContent;
+  initUX();
 }
 
 /* ---------------- Onglets ---------------- */
+const POS_ONGLET = {}; // position de lecture de chaque onglet
 function onglet(id) {
-  $$(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id));
+  const avant = $(".tab:not([hidden])")?.id.slice(4);
+  if (avant && avant !== id) POS_ONGLET[avant] = scrollY;
+  $$(".tabs button").forEach(b => { const on = b.dataset.tab === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
   $$(".tab").forEach(s => s.hidden = s.id !== `tab-${id}`);
   history.replaceState(null, "", `${location.pathname}#${id}`);
+  const b = $(`.tabs button[data-tab="${id}"]`), nav = $(".tabs");
+  if (b && nav && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: b.offsetLeft - (nav.clientWidth - b.offsetWidth) / 2, behavior: "smooth" });
+  if (avant && avant !== id) window.scrollTo(0, POS_ONGLET[id] || 0);
 }
 $$(".tabs button").forEach(b => b.addEventListener("click", () => onglet(b.dataset.tab)));
+$(".tabs")?.addEventListener("keydown", e => { // flèches gauche/droite entre les onglets
+  if (!["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+  const bs = $$(".tabs button"), i = bs.indexOf(document.activeElement); if (i < 0) return;
+  const j = e.key === "Home" ? 0 : e.key === "End" ? bs.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + bs.length) % bs.length;
+  e.preventDefault(); bs[j].focus(); onglet(bs[j].dataset.tab);
+});
 
 /* ---------------- Voitures ---------------- */
 function modeles() {
@@ -137,6 +151,7 @@ function rendreVoitures() {
         <span>${minRf ? `<span class="badge ok">Renting dès ${eur(minRf)}/mois HTVA</span>` : m.offres.length ? `<span class="badge">${m.offres.length} offre(s) de loyer</span>` : ""}</span>
       </div></article>`;
   }).join("") || `<p>Aucun modèle ne correspond aux filtres.</p>`;
+  if ($("#res-voitures")) $("#res-voitures").textContent = UX.res(liste.length, liste.reduce((a, m) => a + m.vis.length, 0));
   $$("#grid-modeles .card").forEach(c => {
     c.addEventListener("click", () => ouvrirModele(c.dataset.cle));
     c.addEventListener("keydown", e => e.key === "Enter" && ouvrirModele(c.dataset.cle));
@@ -184,7 +199,7 @@ function ouvrirModele(cle) {
         <td class="n">${autonomie(v)}</td>
         <td class="n"><b>${eur(v.prix_tvac)}</b></td><td class="n">${eur(v.prix_htva)}</td><td class="n">${eur(v.prix_htva * COUT_SOC)}</td>
         <td class="small">${dateFr(v.date_tarif)}</td>
-        <td class="small">${lien(v.url_source, SRC[v.type_source] || v.type_source)}<br><span title="${esc(v.remarque)}">ⓘ</span></td>
+        <td class="small">${lien(v.url_source, SRC[v.type_source] || v.type_source)}<br>${info(v.remarque)}</td>
         <td>${tendance(v)}</td></tr>`).join("")}
     </table></div>
     <h2>Évolution</h2>${evolutionModele(cle)}
@@ -307,6 +322,7 @@ $("#cmp-ouvrir").addEventListener("click", () => {
   const d = $("#dlg-cmp"); if (!d.open) d.showModal();
 });
 
+const info = (t, apercu = 0) => t ? `<details class="rem"><summary title="${esc(t)}" aria-label="Remarque">ⓘ${apercu ? " " + esc(t.slice(0, apercu)) + (t.length > apercu ? "…" : "") : ""}</summary><span class="small">${esc(t)}</span></details>` : "";
 /* ---------------- Renting : offres publiées ---------------- */
 function statutOffre(o) {
   if (!o.fin_validite) return `<span class="badge">validité ?</span>`;
@@ -317,7 +333,7 @@ function tableOffres(liste) {
     <tr><th>Marque / modèle</th><th>Version</th><th>Contrat</th><th class="n">Loyer HTVA</th><th class="n">Durée</th><th class="n">Acompte</th><th class="n">OA</th><th class="n">km/an</th><th class="n">Total loyers + acompte</th><th>Organisme</th><th>Validité</th><th></th></tr>
     ${liste.map(o => `<tr>
       <td><b>${esc(o.marque)}</b> ${esc(o.modele)}</td>
-      <td>${esc(o.version)} <span title="${esc(o.remarque)}">ⓘ</span></td>
+      <td>${esc(o.version)} ${info(o.remarque)}</td>
       <td>${TYPES[o.type_contrat] || esc(o.type_contrat)}</td>
       <td class="n"><b>${eur(o.loyer_htva)}</b></td>
       <td class="n">${o.duree_mois ? nb(o.duree_mois) + " m" : "—"}</td>
@@ -737,7 +753,7 @@ function tableEntretien(liste, compact = false) {
       <td class="n">${e.km_an ? nb(e.km_an) : "—"}</td><td class="n">${e.duree_mois ? nb(e.duree_mois) + " mois" : "—"}</td>
       <td class="n">${e.prix != null ? eur(e.prix, 2) + " " + esc(e.base_prix) + " / " + esc(e.periodicite) : `<span class="badge">non publié</span><br><a class="small" href="${mailEntretien(e)}">✉ demander le prix</a>`}</td>
       <td class="n">${eur(entretienMensuelHtva(e), 2)}</td><td class="small">${esc(e.inclus)}</td>
-      <td class="small">${lien(e.url, "source")}<br>${dateFr(e.date_releve)}${e.remarque ? `<br><span title="${esc(e.remarque)}">ⓘ ${esc(e.remarque).slice(0, 70)}</span>` : ""}</td></tr>`).join("") + `</table></div>`;
+      <td class="small">${lien(e.url, "source")}<br>${dateFr(e.date_releve)}${e.remarque ? `<br>${info(e.remarque, 70)}` : ""}</td></tr>`).join("") + `</table></div>`;
 }
 function initTco() {
   const vs = S.versions.filter(v => v.prix_htva).sort((a, b) => `${a.marque} ${a.modele}`.localeCompare(`${b.marque} ${b.modele}`) || a.prix_htva - b.prix_htva);
@@ -1058,7 +1074,7 @@ function rendreEntretien() {
       <td>${esc(TYPES[o.type_contrat] || o.type_contrat)}</td><td class="small">${esc(o.conditions)}</td>
       <td class="small">${esc(o.entretien_possible)}${o.contenu_entretien ? " : " + esc(o.contenu_entretien) : ""}${o.prix_entretien ? `<br><b>${esc(o.prix_entretien)}</b>` : ""}</td>
       <td class="small">${esc(o.exemple_offre)}${o.validite ? `<br>${esc(o.validite)}` : ""}</td>
-      <td class="small">${lien(o.url, "source")}<br>${dateFr(o.date_releve)}${o.remarque ? `<br><span title="${esc(o.remarque)}">ⓘ</span>` : ""}${/^—|Plateformes/.test(o.fournisseur) ? "" : `<br><button class="btn small ghost" data-dorg="${esc(o.fournisseur)}">✉ Demander un devis</button>`}</td></tr>`).join("") : `<tr><td class="small">Relevé en cours.</td></tr>`;
+      <td class="small">${lien(o.url, "source")}<br>${dateFr(o.date_releve)}${o.remarque ? `<br>${info(o.remarque)}` : ""}${/^—|Plateformes/.test(o.fournisseur) ? "" : `<br><button class="btn small ghost" data-dorg="${esc(o.fournisseur)}">✉ Demander un devis</button>`}</td></tr>`).join("") : `<tr><td class="small">Relevé en cours.</td></tr>`;
   $$("#t-org [data-dorg]").forEach(b => b.addEventListener("click", () => { const c = calculTco(); ouvrirDemande({ org: b.dataset.dorg, version: c ? c.v.id : undefined, km: c ? c.km : undefined, duree: c ? c.n : undefined }); }));
 }
 
@@ -1092,7 +1108,7 @@ function rendreBornes() {
         <td class="n">${b.prix != null ? eur(b.prix) + " " + esc(b.base_prix) : '<span class="badge">sur devis</span>'}</td>
         <td class="n">${eur(ttc)}</td><td>${esc(b.installation_incluse)}</td><td class="small">${esc(b.inclus)}</td>
         <td class="small">${esc(b.remboursement_employeur)}</td>
-        <td class="small">${lien(b.url, "source")}<br>${dateFr(b.date_releve)}<br><span title="${esc(b.remarque)}">ⓘ ${esc(b.remarque).slice(0, 60)}</span></td></tr>`;
+        <td class="small">${lien(b.url, "source")}<br>${dateFr(b.date_releve)}<br>${info(b.remarque, 60)}</td></tr>`;
     }).join("");
 }
 
@@ -1304,6 +1320,109 @@ function exempleGuide() {
     R.fiscOk ? `<b>TCO3</b> : on retire l'économie d'impôt sur tout ce qui est déductible (${nb(P.isoc * 100)} % d'ISOC) : <b>${eur(R.T.tco3 / n)}/mois</b>, le coût net réel pour la société.` : "",
     `<b>L'ATN du conducteur</b> : ${eur(R.annees[0].atnBrut / R.annees[0].m * 12)} la 1<sup>re</sup> année (${eur(R.annees[0].atnBrut / R.annees[0].m)}/mois imposable), soit un impôt estimé de ${eur(R.annees[0].impotConducteur / R.annees[0].m)}/mois au taux marginal de ${nb(P.marginal * 100)} %.`,
   ].filter(Boolean).map(x => `<li>${x}</li>`).join("");
+}
+
+/* ---------------- Navigation et ergonomie ---------------- */
+const UX = LANG === "nl"
+  ? { filtres: "Filters", plus: "Lees meer", moins: "Minder", haut: "Naar boven", page: "Op deze pagina", res: (n, v) => `${n} model(len) · ${v} versie(s)` }
+  : { filtres: "Filtres", plus: "Lire la suite", moins: "Réduire", haut: "Haut de page", page: "Sur cette page", res: (n, v) => `${n} modèle(s) · ${v} version(s)` };
+function initUX() {
+  const top = $(".top"), racine = document.documentElement;
+  // hauteur de l'en-tête collant (barre « sur cette page » et ancres)
+  const hauteur = () => racine.style.setProperty("--hdr", `${top.offsetHeight}px`);
+  new ResizeObserver(hauteur).observe(top); hauteur();
+  // en-tête compact en défilant, bouton « haut de page »
+  const haut = document.createElement("button");
+  haut.id = "haut"; haut.className = "notr"; haut.type = "button"; haut.title = UX.haut; haut.setAttribute("aria-label", UX.haut); haut.textContent = "↑"; haut.hidden = true;
+  haut.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+  document.body.append(haut);
+  let compact = false;
+  const defile = () => {
+    if (!compact && scrollY > 120) { compact = true; top.classList.add("compact"); }
+    else if (compact && scrollY < 30) { compact = false; top.classList.toggle("compact", false); }
+    haut.hidden = scrollY < 700;
+    const cmp = $("#comparateur"); haut.style.bottom = `${(cmp && !cmp.hidden ? cmp.offsetHeight : 0) + 16}px`;
+  };
+  addEventListener("scroll", defile, { passive: true }); defile();
+  construireSousNav(); filtresRepliables(); hintsRepliables(); etiqueterTables();
+  // tableaux régénérés : étiquettes de colonnes pour l'affichage en cartes sur mobile
+  let att = 0;
+  new MutationObserver(() => { cancelAnimationFrame(att); att = requestAnimationFrame(etiqueterTables); }).observe($("main"), { childList: true, subtree: true });
+}
+function construireSousNav() {
+  for (const sec of $$(".tab")) {
+    const titres = $$("h2", sec).filter(h => !h.closest("dialog, .subnav"));
+    if (titres.length < 3) continue;
+    titres.forEach((h, i) => { if (!h.id) h.id = `${sec.id}-s${i}`; });
+    const nav = document.createElement("nav");
+    nav.className = "subnav notr"; nav.setAttribute("aria-label", UX.page);
+    const court = h => h.textContent.replace(/^\d+\.\s*/, "").replace(/\s*[:(].*$/, "").replace(/\s*\?$/, "").trim();
+    nav.innerHTML = titres.map(h => `<a href="#${h.id}" data-cible="${h.id}" title="${esc(h.textContent.trim())}">${esc(court(h))}</a>`).join("");
+    sec.prepend(nav);
+    nav.addEventListener("click", e => {
+      const a = e.target.closest("a"); if (!a) return;
+      e.preventDefault(); e.stopPropagation();
+      document.getElementById(a.dataset.cible)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    const liens = new Map($$("a", nav).map(a => [a.dataset.cible, a]));
+    const io = new IntersectionObserver(es => {
+      const vu = es.filter(x => x.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top)[0];
+      if (!vu) return;
+      liens.forEach(a => a.classList.toggle("actif", a.dataset.cible === vu.target.id));
+      const a = liens.get(vu.target.id);
+      nav.scrollTo({ left: a.offsetLeft - 24, behavior: "smooth" });
+    }, { rootMargin: "-120px 0px -65% 0px" });
+    titres.forEach(h => io.observe(h));
+  }
+  $$(".guide .sommaire").forEach(s => s.classList.add("doublon"));
+}
+function filtresRepliables() {
+  for (const f of $$(".filters")) {
+    const champs = $$("select, input:not([type=search])", f);
+    if (champs.length < 2) continue;
+    f.classList.add("repliable");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn ghost filtres-toggle notr"; b.setAttribute("aria-expanded", "false");
+    const maj = () => {
+      const n = champs.filter(c => c.type === "checkbox" ? c.checked : c.tagName === "SELECT" ? c.selectedIndex > 0 && !/tri$/.test(c.id) : c.value !== "").length;
+      const ouvert = f.classList.contains("ouvert");
+      b.textContent = `${UX.filtres}${n ? ` (${n})` : ""} ${ouvert ? "▴" : "▾"}`; b.setAttribute("aria-expanded", ouvert);
+    };
+    b.addEventListener("click", () => { f.classList.toggle("ouvert"); maj(); });
+    f.addEventListener("input", maj);
+    const rech = $("input[type=search]", f);
+    if (rech) rech.after(b); else f.prepend(b);
+    maj();
+  }
+}
+function hintsRepliables() {
+  for (const p of $$("main p.hint")) {
+    if (p.dataset.rep || p.textContent.length < 260) continue;
+    p.dataset.rep = "1"; p.classList.add("replie");
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "lire notr"; b.textContent = UX.plus;
+    b.addEventListener("click", () => { b.textContent = p.classList.toggle("replie") ? UX.plus : UX.moins; });
+    p.after(b);
+  }
+}
+const CARTES = "#t-offres, #t-bornes, #t-org, #t-ent-liste table";
+function etiqueterTables() {
+  for (const t of $$(CARTES)) {
+    const rangs = $$("tr", t); if (!rangs.length) continue;
+    const ent = rangs[0].querySelector("th") ? rangs[0] : null;
+    const noms = ent ? [...ent.children].map(x => x.textContent.trim()) : [];
+    if (!t.classList.contains("cartes")) t.classList.add("cartes");
+    if (ent && !ent.classList.contains("entete")) ent.classList.add("entete");
+    for (const tr of rangs) {
+      if (tr === ent) continue;
+      [...tr.children].forEach((td, j) => {
+        if (noms[j] && td.dataset.l !== noms[j]) td.dataset.l = noms[j];
+        const x = td.textContent.trim(), vide = !td.querySelector("input, select, button, a") && (x === "" || x === "—"), large = x.length > 26 || !!td.querySelector("button, ul");
+        if (td.classList.contains("vide") !== vide) td.classList.toggle("vide", vide);
+        if (td.classList.contains("large") !== large) td.classList.toggle("large", large);
+      });
+    }
+  }
 }
 
 /* ---------------- Démarrage ---------------- */
