@@ -482,3 +482,13 @@ Sur demande de l'utilisateur, ce volet dépasse les sites des marques : sociét�
 **Caractéristiques Volvo et Tesla** (relevées dans Chrome) :
 - **Volvo** : 18 lignes, depuis les pages « Spécifications » de volvocars.com/fr-be (EX30, EX40, EC40, EX60, EX90, ES90) : autonomie combinée, consommation, puissance, 0-100, batterie nominale et temps 10-80 %. La puissance DC indiquée entre parenthèses est celle de la borne de test (ex. « DC 350 kW »), pas celle de la voiture : elle n'est pas reprise comme puissance max. EX30 Cross Country et EX60 Cross Country n'ont pas de page de spécifications sur le site belge.
 - **Tesla** : les 8 lignes Model 3 et Model Y, depuis la section « Caractéristiques » des pages modèle fr_be : autonomie WLTP, 0-100, consommation officielle et Supercharge max. (175 kW pour les versions Standard, 250 kW pour les autres). Tesla ne publie pas la puissance moteur.
+
+## Images des modèles – 30/11/2026
+
+Objectif : une seule voiture par image, au format horizontal, de préférence détourée (rendu studio officiel).
+- **64 images remplacées**, toutes issues des sites officiels belges : vignettes « gamme » ou menus (Škoda, Peugeot, Cupra, Renault, Toyota, Lexus, Alfa Romeo, Kia, MG en version détourée), configurateurs (Volkswagen, Volvo, Smart), vues latérales Porsche et fiches techniques Tesla.
+- **Images manquantes trouvées** : Škoda Peaq, Porsche Taycan Cross Turismo, Cayenne Electric et Cayenne Coupé Electric, Lexus ES, Smart #1/#3/#5/#2, Alfa Romeo Junior Elettrica, Kia EV4 Fastback, Leapmotor T03. Tous les modèles ont désormais une image.
+- **Images écartées** : intérieurs (Škoda), bandeaux de prix (VW), étiquettes énergie et planches (Peugeot), photos de groupe (Tesla), détails (prise de recharge Zeekr X), silhouettes (Lotus), images carrées (Mini, Lotus), liens cassés (Volvo EX30/EX90/ES90).
+- Sur le site, l'image est désormais affichée en entier (`object-fit: contain`) sur fond clair, dans un cadre 16/9 identique pour tous les modèles.
+- Restent des photos d'ambiance, montrant toutefois une seule voiture à l'horizontale : Mini, Lotus, MG IM5/IM6, BYD, Xpeng, Hyundai et Audi. Ces marques ne publient pas de rendu détouré accessible sans configurateur.
+- Les URL VW (rendus du configurateur) sont longues et pourraient changer à un nouveau millésime : le contrôle hebdomadaire des liens les signalera.
