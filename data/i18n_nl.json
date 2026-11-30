@@ -836,11 +836,535 @@
  },
  "regles": [
   [
+   "/mois",
+   "/maand"
+  ],
+  [
+   "/an\\b",
+   "/jaar"
+  ],
+  [
+   "appliqué aussi aux années suivantes tant que la valeur suivante n['’]est pas publiée dans data/fiscalite\\.csv\\)\\. La contribution personnelle du conducteur est déduite de l['’]ATN\\. L['’]impôt du conducteur est une estimation au taux marginal saisi \\(cotisations sociales non comprises\\)\\.",
+   "ook toegepast op de volgende jaren zolang de volgende waarde niet in data/fiscalite.csv staat). De persoonlijke bijdrage van de bestuurder wordt van het VAA afgetrokken. De belasting van de bestuurder is een schatting tegen het ingevoerde marginale tarief (sociale bijdragen niet inbegrepen)."
+  ],
+  [
+   "pour les autres formules \\(0 € dans le calculateur ci\\-dessus\\)\\. Saisissez une formule d['’]entretien et un budget pneus, sinon la comparaison avantage le renting, le crédit et l['’]achat\\.",
+   "voor de andere formules (0 € in de calculator hierboven). Voer een onderhoudsformule en een bandenbudget in, anders bevoordeelt de vergelijking renting, krediet en aankoop."
+  ],
+  [
+   "Document d['’]aide à la décision : les prix et offres viennent des sites officiels belges des marques à la date indiquée ; les paramètres fiscaux des sources citées",
+   "Hulpdocument voor de beslissing: de prijzen en aanbiedingen komen van de officiële Belgische websites van de merken op de vermelde datum; de fiscale parameters uit de vermelde bronnen"
+  ],
+  [
+   "Leasing opérationnel : aucun loyer publié pour ce modèle ; saisissez celui d['’]un devis \\(bouton « ✉ Demander un devis » ci\\-dessous, type « leasing opérationnel »",
+   "Operationele leasing: geen gepubliceerde huur voor dit model; voer die van een offerte in (knop « ✉ Een offerte aanvragen » hieronder, type « operationele leasing »"
+  ],
+  [
+   "% de la rémunération imposable totale : au\\-delà de 20 %, la société perd le taux réduit de 20 % \\(règle applicable dès l['’]exercice 2027, secondaire",
+   "% van de totale belastbare bezoldiging: boven 20 % verliest de vennootschap het verlaagde tarief van 20 % (regel vanaf aanslagjaar 2027, secundaire bron"
+  ],
+  [
+   "pour comparer le crédit, l['’]achat comptant et la levée d['’]option : sans elle, la valeur de la voiture que vous gardez n['’]est pas comptée",
+   "om het krediet, de contante aankoop en het lichten van de optie te vergelijken: zonder die waarde wordt de wagen die u houdt niet meegeteld"
+  ],
+  [
+   "Le taux réduit exige aussi une rémunération du dirigeant d['’]environ 50 000 € au moins \\(ou égale au bénéfice",
+   "Het verlaagde tarief vereist ook een bezoldiging van de bedrijfsleider van minstens ongeveer 50 000 € (of gelijk aan de winst"
+  ],
+  [
+   "Les courbes du prix d['’]entrée et du loyer le plus bas apparaîtront après la prochaine mise à jour mensuelle",
+   "De curves van de instapprijs en de laagste huur verschijnen na de volgende maandelijkse bijwerking"
+  ],
+  [
+   "on ajoute l['’]impôt sur ce que le fisc refuse \\(frais non déductibles et part rejetée de l['’]ATN",
+   "men voegt de belasting toe op wat de fiscus weigert (niet-aftrekbare kosten en verworpen deel van het VAA"
+  ],
+  [
+   "Autres frais \\(énergie, taxes, assurance, CO2, entretien et pneus s['’]ils ne sont pas inclus",
+   "Andere kosten (energie, belastingen, verzekering, CO2, onderhoud en banden indien niet inbegrepen"
+  ],
+  [
+   "méthode « valeur catalogue × 25 % \\+ CO2 » \\(achat, leasing financier",
+   "methode « cataloguswaarde × 25 % + CO2 » (aankoop, financiële leasing"
+  ],
+  [
+   "renseignez la déductibilité et le taux d['’]impôt dans le calculateur",
+   "vul de aftrekbaarheid en het belastingtarief in de calculator in"
+  ],
+  [
+   "budget mobilité annuel indicatif \\(voiture en leasing/renting",
+   "indicatief jaarlijks mobiliteitsbudget (wagen in leasing/renting"
+  ],
+  [
+   "Coût net pour la société \\(coût \\+ CO2 − économie \\+ impôt ATN",
+   "Nettokost voor de vennootschap (kost + CO2 − besparing + belasting VAA"
+  ],
+  [
+   "on retire l['’]économie d['’]impôt sur tout ce qui est déductible",
+   "men trekt de belastingbesparing af op alles wat aftrekbaar is"
+  ],
+  [
+   "Demandez\\-la avec le devis de renting \\(voir « Organismes »",
+   "Vraag ze samen met de rentingofferte aan (zie « Organismen »"
+  ],
+  [
+   "remboursement \\+ abonnement ; après impôt des sociétés",
+   "terugbetaling + abonnement; na vennootschapsbelasting"
+  ],
+  [
+   "% \\(électrique\\) × coefficient d['’]âge ; minimum légal",
+   "% (elektrisch) × leeftijdscoëfficiënt; wettelijk minimum"
+  ],
+  [
+   "Remboursement versé par l['’]employeur \\(exonéré",
+   "Terugbetaling door de werkgever (vrijgesteld"
+  ],
+  [
+   "Aucune formule d['’]entretien publiée relevée",
+   "Geen gepubliceerde onderhoudsformule opgenomen"
+  ],
+  [
+   "Formules d['’]entretien \\(5 000 à 25 000 km/an",
+   "Onderhoudsformules (5 000 tot 25 000 km/jaar"
+  ],
+  [
+   "HTVA \\+ TVA non récupérable\\), amortissement",
+   "excl. btw + niet-recupereerbare btw), afschrijving"
+  ],
+  [
+   "/mois imposable\\), soit un impôt estimé de",
+   "/maand belastbaar), dus een geschatte belasting van"
+  ],
+  [
+   "Financement \\(TVA non récupérable comprise",
+   "Financiering (niet-recupereerbare btw inbegrepen"
+  ],
+  [
+   "devis en attente ajouté\\(s\\) au simulateur",
+   "openstaande offerte(s) toegevoegd aan de simulator"
+  ],
+  [
+   "— \\(le net supplémentaire paie la voiture",
+   "— (het extra nettobedrag betaalt de wagen"
+  ],
+  [
+   "dont indemnités kilométriques exonérées",
+   "waarvan vrijgestelde kilometervergoedingen"
+  ],
+  [
+   "Écart sur 4 ans \\(thermique − électrique",
+   "Verschil over 4 jaar (thermisch − elektrisch"
+  ],
+  [
+   "dont rémunération brute supplémentaire",
+   "waarvan extra brutobezoldiging"
+  ],
+  [
+   "TCO1 \\+ impôt sur frais non déductibles",
+   "TCO1 + belasting op niet-aftrekbare kosten"
+  ],
+  [
+   "Employeur : impôt sur la part rejetée",
+   "Werkgever: belasting op het verworpen deel"
+  ],
+  [
+   "% de la TVA est récupérée ; le reste",
+   "% van de btw wordt gerecupereerd; de rest"
+  ],
+  [
+   "ATN retenu \\(minimum légal appliqué \\?",
+   "Weerhouden VAA (wettelijk minimum toegepast?"
+  ],
+  [
+   "Option d['’]achat \\(fin de contrat, HTVA",
+   "Aankoopoptie (einde contract, excl. btw"
+  ],
+  [
+   "/mois · taux marginal du conducteur",
+   "/maand · marginaal tarief van de bestuurder"
+  ],
+  [
+   "voiture conservée, valeur comptable",
+   "wagen behouden, boekwaarde"
+  ],
+  [
+   "€/kWh \\(forfait maximal de la région",
+   "€/kWh (maximaal forfait van het gewest"
+  ],
+  [
+   "Rubrique \\(voiture 100 % électrique",
+   "Rubriek (100 % elektrische wagen"
+  ],
+  [
+   "Trouvé dans la réponse \\(modifiable",
+   "Gevonden in het antwoord (aanpasbaar"
+  ],
+  [
+   "coût annuel de l['’]électricité \\(TVAC",
+   "jaarlijkse elektriciteitskost (incl. btw"
+  ],
+  [
+   "grâce aux panneaux \\(sans solaire",
+   "dankzij de panelen (zonder zonne-energie"
+  ],
+  [
+   "le coût net réel pour la société",
+   "de werkelijke nettokost voor de vennootschap"
+  ],
+  [
+   "Coût total \\(société \\+ dirigeant",
+   "Totale kost (vennootschap + bedrijfsleider"
+  ],
+  [
+   "Crédit et achat comptant : prix",
+   "Krediet en contante aankoop: prijs"
+  ],
+  [
+   "Acompte / premier loyer majoré",
+   "Voorschot / verhoogde eerste huur"
+  ],
+  [
+   "/mois en moyenne, est un coût",
+   "/maand gemiddeld, is een kost"
+  ],
+  [
+   "Batterie de 60 kWh \\(générique",
+   "Batterij van 60 kWh (algemeen"
+  ],
+  [
+   "Un seul relevé pour l['’]instant",
+   "Voorlopig één opname"
+  ],
+  [
+   "Économie d['’]impôt des sociétés",
+   "Besparing vennootschapsbelasting"
+  ],
+  [
+   "Calculer le TCO de ce modèle",
+   "De TCO van dit model berekenen"
+  ],
+  [
+   "Le loyer opérationnel inclut",
+   "De operationele huur omvat"
+  ],
+  [
+   "loyer de l['’]offre ou du devis",
+   "huur uit het aanbod of de offerte"
+  ],
+  [
+   "offres de bornes · tarifs du",
+   "laadpaalaanbiedingen · tarieven van"
+  ],
+  [
+   "€ \\(valeur du kWh non injecté",
+   "€ (waarde van de niet-geïnjecteerde kWh"
+  ],
+  [
+   "Prix catalogue de référence",
+   "Referentiecatalogusprijs"
+  ],
+  [
+   "tout ce que la société paie",
+   "alles wat de vennootschap betaalt"
+  ],
+  [
+   "à compléter avec la réponse",
+   "aan te vullen met het antwoord"
+  ],
+  [
+   "impôt estimé du conducteur",
+   "geschatte belasting van de bestuurder"
+  ],
+  [
+   "/mois au taux marginal de",
+   "/maand tegen een marginaal tarief van"
+  ],
+  [
+   "restitution de la voiture",
+   "teruggave van de wagen"
+  ],
+  [
+   "de moins que le suivant",
+   "minder dan de volgende"
+  ],
+  [
+   "\\+ impôt sur ATN rejeté",
+   "+ belasting op verworpen VAA"
+  ],
+  [
+   "HTVA en fin de contrat",
+   "excl. btw op het einde van het contract"
+  ],
+  [
+   "\\+ TVA non récupérable",
+   "+ niet-recupereerbare btw"
+  ],
+  [
+   "coût annuel employeur",
+   "jaarlijkse kost werkgever"
+  ],
+  [
+   "véhicule\\(s\\), par mois",
+   "wagen(s), per maand"
+  ],
+  [
+   "par mois : entretien",
+   "per maand: onderhoud"
+  ],
+  [
+   "Dossier de décision",
+   "Beslissingsdossier"
+  ],
+  [
+   "HTVA · coût société",
+   "excl. btw · kost vennootschap"
+  ],
+  [
+   "données générées le",
+   "gegevens gegenereerd op"
+  ],
+  [
+   "par an en faveur de",
+   "per jaar in het voordeel van"
+  ],
+  [
+   "TVA non récupérable",
+   "niet-recupereerbare btw"
+  ],
+  [
+   "Coût net actualisé",
+   "Geactualiseerde nettokost"
+  ],
+  [
+   "Services souhaités",
+   "Gewenste diensten"
+  ],
+  [
+   "lever ou restituer",
+   "lichten of teruggeven"
+  ],
+  [
+   "payé à la commande",
+   "betaald bij bestelling"
+  ],
+  [
+   "Réponse saisie le",
+   "Antwoord ingevoerd op"
+  ],
+  [
+   "L['’]ATN représente",
+   "Het VAA vertegenwoordigt"
+  ],
+  [
+   "valable jusqu['’]au",
+   "geldig tot"
+  ],
+  [
+   "économie d['’]impôt",
+   "belastingbesparing"
+  ],
+  [
+   "€/kWh · bureau à",
+   "€/kWh · kantoor tegen"
+  ],
+  [
+   "valeur comptable",
+   "boekwaarde"
+  ],
+  [
+   "acompte calculé",
+   "berekend voorschot"
+  ],
+  [
+   "kWh solaires et",
+   "zonne-kWh en"
+  ],
+  [
+   "km par an, soit",
+   "km per jaar, of"
+  ],
+  [
+   "loyer calculé à",
+   "huur berekend tegen"
+  ],
+  [
+   "offres de loyer",
+   "huuraanbiedingen"
+  ],
+  [
+   "prix catalogue",
+   "catalogusprijs"
+  ],
+  [
+   "cotisation CO2",
+   "CO2-bijdrage"
+  ],
+  [
+   "Fin de période",
+   "Einde periode"
+  ],
+  [
+   "HTVA à la fin",
+   "excl. btw op het einde"
+  ],
+  [
+   "TVA récupérée",
+   "btw gerecupereerd"
+  ],
+  [
+   "kWh du réseau",
+   "kWh van het net"
+  ],
+  [
+   "offre publiée",
+   "gepubliceerd aanbod"
+  ],
+  [
+   "prix d['’]entrée",
+   "instapprijs"
+  ],
+  [
+   "déductibilité",
+   "aftrekbaarheid"
+  ],
+  [
+   "/mois \\(saisi",
+   "/maand (ingevoerd"
+  ],
+  [
+   "option levée",
+   "optie gelicht"
+  ],
+  [
+   "km au total",
+   "km in totaal"
+  ],
+  [
+   "loyer saisi",
+   "ingevoerde huur"
+  ],
+  [
+   "pas chiffré",
+   "niet becijferd"
+  ],
+  [
+   "financement",
+   "financiering"
+  ],
+  [
+   "ATN rejeté",
+   "verworpen VAA"
+  ],
+  [
+   "expirée le",
+   "vervallen op"
+  ],
+  [
+   "en attente",
+   "openstaand"
+  ],
+  [
+   "à relancer",
+   "opnieuw contacteren"
+  ],
+  [
+   "en moyenne",
+   "gemiddeld"
+  ],
+  [
+   "Hypothèses",
+   "Hypothesen"
+  ],
+  [
+   "\\+ énergie",
+   "+ energie"
+  ],
+  [
+   "km par an",
+   "km per jaar"
+  ],
+  [
+   "Établi le",
+   "Opgesteld op"
+  ],
+  [
+   "entretien",
+   "onderhoud"
+  ],
+  [
+   "assurance",
+   "verzekering"
+  ],
+  [
+   "hypothèse",
+   "hypothese"
+  ],
+  [
+   "TCO1 sur",
+   "TCO1 over"
+  ],
+  [
+   "intérêts",
+   "intresten"
+  ],
+  [
+   "Synthèse",
+   "Samenvatting"
+  ],
+  [
+   "expirée",
+   "vervallen"
+  ],
+  [
+   "énergie",
+   "energie"
+  ],
+  [
+   "Énergie",
+   "Energie"
+  ],
+  [
+   "offre :",
+   "aanbod:"
+  ],
+  [
+   "revente",
+   "verkoop"
+  ],
+  [
+   "pneus",
+   "banden"
+  ],
+  [
+   "taxes",
+   "belastingen"
+  ],
+  [
+   "année",
+   "jaar"
+  ],
+  [
+   "Année",
+   "Jaar"
+  ],
+  [
+   "Total",
+   "Totaal"
+  ],
+  [
+   "Coût",
+   "Kost"
+  ],
+  [
+   "coût",
+   "kost"
+  ],
+  [
    "\\bdès\\b",
    "vanaf"
   ],
   [
-   "\\bjusqu'à\\b",
+   "\\bjusqu['’]à",
    "tot"
   ],
   [
@@ -852,7 +1376,7 @@
    "WLTP-rijbereik:"
   ],
   [
-   "\\bcoût société\\b",
+   "\\bcoût société",
    "kost vennootschap"
   ],
   [
@@ -920,7 +1444,7 @@
    "$1tot"
   ],
   [
-   "\\bjusqu'au\\b",
+   "\\bjusqu['’]au\\b",
    "tot"
   ],
   [
@@ -944,7 +1468,7 @@
    "geen wijziging sinds"
   ],
   [
-   "\\bprix d'entrée\\b",
+   "\\bprix d['’]entrée\\b",
    "instapprijs"
   ],
   [
@@ -1040,7 +1564,7 @@
    "maximaal forfait van het gewest"
   ],
   [
-   "\\bvaleur du kWh non injecté\\b",
+   "\\bvaleur du kWh non injecté",
    "waarde van de niet-geïnjecteerde kWh"
   ]
  ]
