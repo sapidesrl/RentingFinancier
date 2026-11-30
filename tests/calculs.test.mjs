@@ -187,18 +187,20 @@ test("solaire : remboursement au forfait et coût réel du ménage", () => {
   proche(X.gain, X.rembourse - X.coutReel);
 });
 
-test("indépendant en personne physique : TVA limitée à la part professionnelle, pas de forfait dirigeant", () => {
-  const q = { rev: 60000, ht: 8000, sans: 1200, pro: 0.4, an: "2026", assuj: true, comm: 0.07 };
+test("indépendant en personne physique : TVA selon la méthode, frais réels au prorata des km, forfait domicile-lieu de travail", () => {
+  const q = { rev: 60000, ht: 8000, sans: 1200, km: 20000, kmPro: 8000, dist: 10, jours: 200, meth: "registre", an: "2026", assuj: true, comm: 0.07 };
   const X = T.calculIndependant(q);
-  assert.ok(Math.abs(X.tvaRec - 8000 * 0.21 * 0.4) < 0.01); // 40 % < plafond de 50 %
-  assert.ok(Math.abs(X.deductible - (8000 * 1.21 + 1200 - X.tvaRec) * 0.4) < 0.01);
-  const Y = T.calculIndependant({ ...q, pro: 0.9 });
-  assert.ok(Math.abs(Y.tvaRec - 8000 * 0.21 * 0.5) < 0.01); // plafond de 50 %
+  assert.equal(X.kmDt, 4000); assert.equal(X.kmPriv, 8000);
+  assert.ok(Math.abs(X.tvaRec - 8000 * 0.21 * 0.4) < 0.01); // registre : 8 000 / 20 000 = 40 % < plafond de 50 %
+  assert.ok(Math.abs(X.reels - (8000 * 1.21 + 1200 - X.tvaRec) * 0.4) < 0.01);
+  assert.ok(Math.abs(X.forfaitDt - 4000 * 0.15) < 1e-9); // art. 66, § 4
+  assert.ok(Math.abs(X.deductible - X.reels - X.forfaitDt) < 1e-9);
+  assert.ok(Math.abs(T.calculIndependant({ ...q, kmPro: 18000 }).tvaRec - 8000 * 0.21 * 0.5) < 0.01); // plafond de 50 %
+  assert.ok(Math.abs(T.calculIndependant({ ...q, meth: "forfait" }).recPct - 0.35) < 1e-9);
+  assert.ok(Math.abs(T.calculIndependant({ ...q, meth: "semi" }).proTva - (1 - (10 * 2 * 200 + 6000) / 20000)) < 1e-9);
   assert.equal(T.calculIndependant({ ...q, assuj: false }).tvaRec, 0);
   assert.equal(T.netDirigeant(60000, 0.07, false).forfait, 0);
-  // l'économie suit le barème : entre 40 % et 70 % des frais déductibles à ce niveau de revenu
   assert.ok(X.pour100 > 40 && X.pour100 < 70, X.pour100);
   assert.ok(Math.abs(X.net - (X.apresTva - X.eco)) < 0.01);
-  // 2027 : 95 %
-  assert.ok(Math.abs(T.calculIndependant({ ...q, an: "2027" }).deductible / X.deductible - 0.95) < 1e-9);
+  assert.ok(Math.abs(T.calculIndependant({ ...q, an: "2027" }).reels / X.reels - 0.95) < 1e-9); // 2027 : 95 %
 });
