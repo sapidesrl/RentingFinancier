@@ -30,7 +30,7 @@ const ctx = vm.createContext({
   btoa: s => Buffer.from(s, "binary").toString("base64"), atob: s => Buffer.from(s, "base64").toString("binary"),
   unescape, escape, encodeURIComponent, decodeURIComponent, alert() {}, prompt() {}, navigator: {},
 });
-vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite, comparerThermique, netDirigeant, calculSolaire, comparerDirigeant };", ctx);
+vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite, comparerThermique, netDirigeant, calculSolaire, comparerDirigeant, calculIndependant };", ctx);
 const T = ctx.__T;
 T.S.fiscalite = fiscalite;
 T.S.entretien = [];
@@ -185,4 +185,20 @@ test("solaire : remboursement au forfait et coût réel du ménage", () => {
   proche(X.rembourse, 2380 * 0.3225);
   proche(X.coutReel, 2380 * 0.6 * 0.33 + 2380 * 0.4 * 0.03);
   proche(X.gain, X.rembourse - X.coutReel);
+});
+
+test("indépendant en personne physique : TVA limitée à la part professionnelle, pas de forfait dirigeant", () => {
+  const q = { rev: 60000, ht: 8000, sans: 1200, pro: 0.4, an: "2026", assuj: true, comm: 0.07 };
+  const X = T.calculIndependant(q);
+  assert.ok(Math.abs(X.tvaRec - 8000 * 0.21 * 0.4) < 0.01); // 40 % < plafond de 50 %
+  assert.ok(Math.abs(X.deductible - (8000 * 1.21 + 1200 - X.tvaRec) * 0.4) < 0.01);
+  const Y = T.calculIndependant({ ...q, pro: 0.9 });
+  assert.ok(Math.abs(Y.tvaRec - 8000 * 0.21 * 0.5) < 0.01); // plafond de 50 %
+  assert.equal(T.calculIndependant({ ...q, assuj: false }).tvaRec, 0);
+  assert.equal(T.netDirigeant(60000, 0.07, false).forfait, 0);
+  // l'économie suit le barème : entre 40 % et 70 % des frais déductibles à ce niveau de revenu
+  assert.ok(X.pour100 > 40 && X.pour100 < 70, X.pour100);
+  assert.ok(Math.abs(X.net - (X.apresTva - X.eco)) < 0.01);
+  // 2027 : 95 %
+  assert.ok(Math.abs(T.calculIndependant({ ...q, an: "2027" }).deductible / X.deductible - 0.95) < 1e-9);
 });

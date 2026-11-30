@@ -1197,8 +1197,9 @@ function remplirGuide() {
   ["#g-th-ev-cat", "#g-th-ev-cout", "#g-th-th-cat", "#g-th-th-cout", "#g-th-co2", "#g-th-carb", "#g-th-marg", "#g-th-carbu"].forEach(id => $(id)?.addEventListener("input", rendreThermiqueGuide));
   $$("[data-fper]").forEach(e => { const f = F[e.dataset.fper]; e.textContent = f ? f.periode : ""; });
   ["#gd-brut", "#gd-cat", "#gd-cout", "#gd-priv", "#gd-km", "#gd-comm", "#gd-isoc"].forEach(id => $(id)?.addEventListener("input", rendreDirigeant));
+  ["#gi-rev", "#gi-ht", "#gi-sans", "#gi-pro", "#gi-an", "#gi-assuj", "#gi-comm"].forEach(id => $(id)?.addEventListener("input", rendreIndependant));
   ["#sol-reg", "#sol-km", "#sol-conso", "#sol-dom", "#sol-pv", "#sol-reseau", "#sol-regime", "#sol-inj", "#sol-abo"].forEach(id => $(id)?.addEventListener("input", rendreSolaire));
-  rendreRechargeGuide(); rendreThermiqueGuide(); rendreDirigeant(); rendreSolaire(); exempleGuide();
+  rendreRechargeGuide(); rendreThermiqueGuide(); rendreDirigeant(); rendreIndependant(); rendreSolaire(); exempleGuide();
   $$(".sommaire a").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView(); }));
 }
 
@@ -1257,12 +1258,12 @@ function rendreSolaire() {
     `<tr><th>Soit pour 100 km</th><td class="n">${eur(X.coutEntreprise / (q.km * q.dom) * 100, 2)}</td><td class="small">coût entreprise des km parcourus avec l'électricité du domicile</td></tr>`;
 }
 // Dirigeant indépendant : net après IPP et cotisations sociales (fonction pure, testée)
-function netDirigeant(brut, comm = 0.07) {
+function netDirigeant(brut, comm = 0.07, avecForfait = true) {
   const tr = String(fiscValeur("ipp_tranches_2026", "16720|29510|51070")).split("|").map(Number), tx = String(fiscValeur("ipp_taux", "25|40|45|50")).split("|").map(x => +x / 100);
   const qe = fisc("quotite_exemptee_2026", 11550), fmax = fisc("forfait_dirigeant_max_2026", 3200), fpct = fisc("forfait_dirigeant_pct", 3) / 100;
   const [s1, s2] = String(fiscValeur("inasti_seuils_2026", "75024.54|110562.42")).split("|").map(Number), [t1, t2] = String(fiscValeur("inasti_taux", "20.5|14.16")).split("|").map(x => +x / 100);
   const mini = fisc("inasti_min_trim_2026", 890.42) * 4, gest = 1 + fisc("inasti_frais_gestion_pct", 3.05) / 100;
-  const forfait = Math.min(fmax, brut * fpct);
+  const forfait = avecForfait ? Math.min(fmax, brut * fpct) : 0;
   const cotis = R => Math.max(mini, t1 * Math.min(R, s1) + t2 * Math.max(0, Math.min(R, s2) - s1)) * gest;
   let c = 0; for (let i = 0; i < 60; i++) c = cotis(Math.max(0, brut - forfait - c));
   const imposable = Math.max(0, brut - forfait - c);
@@ -1300,6 +1301,31 @@ function rendreDirigeant() {
   $("#gd-note").innerHTML = `Écart : ${eur(Math.abs(X.totalB - X.totalA))} par an en faveur de <b>${X.totalA <= X.totalB ? "la voiture de société" : "la rémunération"}</b>. ` +
     (q.isoc === 0.2 && X.ratioAtn > 0.2 ? `<span class="badge relance">attention</span> L'ATN représente ${nb(X.ratioAtn * 100, 1)} % de la rémunération imposable totale : au-delà de 20 %, la société perd le taux réduit de 20 % (règle applicable dès l'exercice 2027, secondaire). ` : "") +
     (q.isoc === 0.2 && q.brut + X.atn < 50000 ? `<span class="badge relance">attention</span> Le taux réduit exige aussi une rémunération du dirigeant d'environ 50 000 € au moins (ou égale au bénéfice). ` : "");
+}
+// Indépendant en personne physique : coût net de la voiture (fonction pure, testée)
+function calculIndependant(q) {
+  const ded = fisc(`deductibilite_ev_${q.an}_pct`, 100) / 100, plafond = fisc("tva_max_pct", 50) / 100;
+  const tva = q.ht * 0.21, recPct = q.assuj ? Math.min(q.pro, plafond) : 0, tvaRec = tva * recPct;
+  const cout = q.ht + tva + q.sans, apresTva = cout - tvaRec;
+  const deductible = apresTva * q.pro * ded;
+  const base = netDirigeant(q.rev, q.comm, false), apres = netDirigeant(Math.max(0, q.rev - deductible), q.comm, false);
+  const ecoIpp = base.ipp - apres.ipp, ecoCotis = base.cotisations - apres.cotisations, eco = ecoIpp + ecoCotis;
+  return { ded, tva, recPct, tvaRec, cout, apresTva, deductible, nonDed: apresTva - deductible, ecoIpp, ecoCotis, eco, net: apresTva - eco, pour100: deductible ? eco / deductible * 100 : 0 };
+}
+function rendreIndependant() {
+  if (!$("#gi-table")) return;
+  const q = { rev: +$("#gi-rev").value || 0, ht: +$("#gi-ht").value || 0, sans: +$("#gi-sans").value || 0, pro: Math.min(100, Math.max(0, +$("#gi-pro").value || 0)) / 100,
+    an: $("#gi-an").value, assuj: $("#gi-assuj").value === "1", comm: (+$("#gi-comm").value || 0) / 100 };
+  const X = calculIndependant(q);
+  $("#gi-table").innerHTML = `<tr><th>Par an</th><th class="n">Montant</th><th class="n">Par mois</th><th>Détail</th></tr>` +
+    `<tr><th>Coût payé (TVAC)</th><td class="n">${eur(X.cout)}</td><td class="n">${eur(X.cout / 12)}</td><td class="small">${eur(q.ht)} + TVA ${eur(X.tva)} + ${eur(q.sans)}</td></tr>` +
+    `<tr><th>TVA récupérée</th><td class="n">− ${eur(X.tvaRec)}</td><td class="n">− ${eur(X.tvaRec / 12)}</td><td class="small">${nb(X.recPct * 100)} % de la TVA</td></tr>` +
+    `<tr><th>Frais déductibles</th><td class="n">${eur(X.deductible)}</td><td class="n">${eur(X.deductible / 12)}</td><td class="small">part professionnelle ${nb(q.pro * 100)} % × déductibilité ${nb(X.ded * 100, 1)} %</td></tr>` +
+    `<tr><th>Part non déductible</th><td class="n">${eur(X.nonDed)}</td><td class="n">${eur(X.nonDed / 12)}</td><td class="small">usage privé et part non déductible</td></tr>` +
+    `<tr><th>Économie d'impôt des personnes physiques</th><td class="n">− ${eur(X.ecoIpp)}</td><td class="n">− ${eur(X.ecoIpp / 12)}</td><td class="small">centimes additionnels compris</td></tr>` +
+    `<tr><th>Économie de cotisations sociales</th><td class="n">− ${eur(X.ecoCotis)}</td><td class="n">− ${eur(X.ecoCotis / 12)}</td><td class="small">frais de gestion compris</td></tr>` +
+    `<tr class="total"><th>Coût net de la voiture</th><td class="n">${eur(X.net)}</td><td class="n">${eur(X.net / 12)}</td><td class="small">après TVA récupérée, impôt et cotisations</td></tr>`;
+  $("#gi-note").innerHTML = X.deductible ? `Pour 100 € de frais déductibles, l'indépendant économise <b>${eur(X.pour100, 2)}</b> d'impôt et de cotisations (contre 20 ou 25 € pour une société).` : "";
 }
 function rendreRechargeGuide() {
   if (!$("#g-rc-table")) return;

@@ -315,7 +315,7 @@
       <li><b>Plan</b> het thuisladen: <a href="#bornes" data-goto="bornes">tabblad Laadpalen</a>.</li>
     </ol>
     <nav class="sommaire">Inhoud:
-      <a href="#g-formules">De formules</a> · <a href="#g-renting">Waarom financiële renting</a> · <a href="#g-fiscal">Fiscale voordelen</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">VAA</a> · <a href="#g-optim">Prijs en maandlast optimaliseren</a> · <a href="#g-offre">Een aanbod lezen</a> · <a href="#g-check">Vóór u tekent</a> · <a href="#g-fin">Einde contract</a> · <a href="#g-recharge">Laden</a> · <a href="#g-exemple">Rekenvoorbeeld</a> · <a href="#g-dirigeant">Bedrijfsleider</a> · <a href="#g-thermique">Elektrisch of thermisch</a> · <a href="#g-glossaire">Woordenlijst</a>
+      <a href="#g-formules">De formules</a> · <a href="#g-renting">Waarom financiële renting</a> · <a href="#g-fiscal">Fiscale voordelen</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">VAA</a> · <a href="#g-optim">Prijs en maandlast optimaliseren</a> · <a href="#g-offre">Een aanbod lezen</a> · <a href="#g-check">Vóór u tekent</a> · <a href="#g-fin">Einde contract</a> · <a href="#g-recharge">Laden</a> · <a href="#g-exemple">Rekenvoorbeeld</a> · <a href="#g-dirigeant">Bedrijfsleider</a> · <a href="#g-independant">Zelfstandige</a> · <a href="#g-thermique">Elektrisch of thermisch</a> · <a href="#g-glossaire">Woordenlijst</a>
     </nav>
 
     <h2 id="g-formules">1. Hoe financiert u een bedrijfswagen?</h2>
@@ -456,7 +456,43 @@
     <p class="small" id="gd-note"></p>
     <p class="small">Barema's: personenbelasting inkomsten 2026 (schijven <span data-f="ipp_tranches_2026"></span> €, belastingvrije som <span data-f="quotite_exemptee_2026"></span> €, forfaitaire kosten 3 % begrensd tot <span data-f="forfait_dirigeant_max_2026"></span> €), sociale bijdragen RSVZ 2026 (20,5 % en daarna 14,16 %, drempels <span data-f="inasti_seuils_2026"></span> €, minimum <span data-f="inasti_min_trim_2026"></span> €/kwartaal, beheerskosten <span data-f="inasti_frais_gestion_pct"></span> %) <span data-fsrc="inasti_taux"></span>. Vereenvoudigingen: bijdragen berekend op het inkomen van het jaar (en niet van jaar N-3), geen persoonlijke belastingverminderingen, elektrische wagen besteld in 2026 (100 % aftrekbaar), 17 % van het VAA als verworpen uitgave, kilometervergoedingen verondersteld aftrekbaar voor de vennootschap (niet bevestigd voor een thermische privéwagen aangekocht in 2026). Controleer met uw boekhouder; het officiële Tax-Calc van de FOD Financiën dekt de inkomsten 2026 nog niet.</p>
 
-    <h2 id="g-thermique">13. Elektrisch of thermisch: het fiscale verschil</h2>
+    <h2 id="g-independant">13. Zelfstandige in eenmanszaak (zonder vennootschap)</h2>
+    <p>Een zelfstandige zonder vennootschap (eenmanszaak, vrij beroep) kan ook een elektrische wagen in financiële renting nemen: het contract wordt op zijn naam gesloten, met zijn ondernemingsnummer. De huuraanbiedingen op de site blijven geldig; de fiscaliteit en de berekening van de werkelijke kost veranderen.</p>
+    <div class="table-wrap"><table class="data guide-table">
+      <tr><th></th><th>Wagen van een vennootschap (bedrijfsleider)</th><th>Wagen van een zelfstandige in eenmanszaak</th></tr>
+      <tr><th>Privégebruik</th><td>Voordeel van alle aard (VAA) belast bij de bedrijfsleider; de vennootschap voegt 17 % van het VAA toe aan haar verworpen uitgaven.</td><td>Geen VAA: het privégedeelte van de kosten is gewoon <b>niet aftrekbaar</b>. Alleen het beroepsgedeelte van de autokosten is een beroepskost <a href="https://www.kbc.be/entreprendre/fr/produits/credits/voiture-deductible-fiscalement.html" target="_blank" rel="noopener">(KBC)</a>.</td></tr>
+      <tr><th>Fiscale aftrek</th><td>Elektrische wagen gekocht, geleased of gehuurd vóór 2027: <span data-f="deductibilite_ev_2026_pct"></span> % van de kosten; daarna <span data-f="deductibilite_ev_2027_pct"></span> % (2027), <span data-f="deductibilite_ev_2028_pct"></span> % (2028), 82,5 % (2029), 75 % (2030), 67,5 % (vanaf 2031).</td><td>Zelfde schaal (artikel 66 van het Wetboek van de inkomstenbelastingen, gewijzigd door de <a href="https://www.ejustice.just.fgov.be/eli/loi/2021/11/25/2021033910/justel" target="_blank" rel="noopener">wet van 25/11/2021</a>), toegepast op het <b>beroepsgedeelte alleen</b> van de kosten.</td></tr>
+      <tr><th>Recupereerbare btw</th><td>Hoogstens <span data-f="tva_max_pct"></span> %, volgens het beroepsgebruik.</td><td>Hoogstens <span data-f="tva_max_pct"></span> %, en nooit meer dan het beroepsgedeelte <span data-fsrc="tva_max_pct"></span>. <b>Geen</b> als de zelfstandige geen recht op aftrek heeft (vrijstellingsregeling, vrijgestelde activiteit zoals de meeste gezondheidszorg).</td></tr>
+      <tr><th>Belastingbesparing per € 100 aftrek</th><td>€ 20 of € 25 (vennootschapsbelasting).</td><td>Personenbelasting aan het marginale tarief (tot 50 %, plus gemeentelijke opcentiemen) en lagere sociale bijdragen (20,5 % van het inkomen): vaak <b>meer dan € 50</b>. Zie de rekenmodule hieronder.</td></tr>
+      <tr><th>Thuisladen</th><td>De werkgever kan de kWh belastingvrij terugbetalen aan het driemaandelijkse forfait (tabblad Laadpalen).</td><td>Geen werkgever, dus geen forfaitaire terugbetaling. De elektriciteit die de wagen verbruikt (gemeten door de laadpaal) volgt de autokosten: alleen het beroepsgedeelte is aftrekbaar.</td></tr>
+    </table></div>
+    <dl class="faq">
+      <dt>Hoe bewijst u het beroepsgedeelte?</dt>
+      <dd>Met een rittenlijst (datum, bestemming, reden, km): beroeps-km ÷ totale km. Voor de btw aanvaardt de administratie ook een semi-forfaitaire formule of een forfait van 35 % (circulaire AAFisc nr. 36/2015). Bewaar de bewijsstukken: zonder die kan de administratie het beroepsgedeelte herzien.</dd>
+      <dt>Forfaitaire of werkelijke kosten?</dt>
+      <dd>Een zelfstandige in eenmanszaak kan in sommige gevallen forfaitaire kosten aftrekken in plaats van zijn werkelijke kosten. Het forfait <b>vervangt</b> dan alle werkelijke kosten, de wagen inbegrepen: de wagen levert geen belastingbesparing meer op <a href="https://billy.tech/guide/fiscalite/frais-professionnels/frais-forfaitaires-independant/" target="_blank" rel="noopener">(Billy, secundair)</a>. Vergelijk beide elk jaar met uw boekhouder.</dd>
+      <dt>Kiest u beter voor een vennootschap?</dt>
+      <dd>Niet noodzakelijk voor de wagen alleen. In eenmanszaak levert elke afgetrokken euro meer op (hoog marginaal tarief), maar het volledige privégedeelte blijft voor uw rekening. In een vennootschap is de wagen voor 100 % aftrekbaar en wordt het privégebruik belast via het VAA, dat laag is voor een elektrische wagen (<span data-f="atn_pct_ev"></span> % van 6/7 van de cataloguswaarde, minimum <span data-f="atn_min_an_2026"></span> € per jaar); maar de belastingbesparing bedraagt slechts 20 of 25 %. De keuze hangt vooral af van uw inkomen en uw activiteit: bespreek het met uw boekhouder en vergelijk met de <a href="#g-dir-calc">berekening voor een bedrijfsleider</a>.</dd>
+      <dt>Geldt de TCO-rekenmodule van het tabblad TCO?</dt>
+      <dd>Hij is bedoeld voor een vennootschap (btw, vennootschapsbelasting, VAA). Gebruik als zelfstandige in eenmanszaak de rekenmodule hieronder, met de jaarlijkse kost van de wagen uit een aanbod of offerte.</dd>
+    </dl>
+
+    <h3 id="g-ind-calc">Nettokost van een wagen voor een zelfstandige in eenmanszaak</h3>
+    <p class="small">Berekent over één jaar wat de wagen werkelijk kost na de gerecupereerde btw en de besparing op belasting en sociale bijdragen op het aftrekbare beroepsgedeelte.</p>
+    <div class="calc" id="gi">
+      <label>Netto jaarlijks beroepsinkomen vóór de wagen <input type="number" id="gi-rev" value="60000" step="1000"></label>
+      <label>Huurprijzen en kosten met btw, excl. btw (€/jaar) <input type="number" id="gi-ht" value="8000" step="500"></label>
+      <label>Kosten zonder btw: verzekering, belastingen (€/jaar) <input type="number" id="gi-sans" value="1200" step="100"></label>
+      <label>Beroepsgedeelte (%) <input type="number" id="gi-pro" value="70" step="5" min="0" max="100"></label>
+      <label>Wagen gekocht of in renting genomen in <select id="gi-an"><option value="2026">2026 (of vroeger)</option><option value="2027">2027</option><option value="2028">2028</option></select></label>
+      <label>Btw <select id="gi-assuj"><option value="1">btw-plichtige met recht op aftrek</option><option value="0">geen recht op aftrek (vrijstellingsregeling, vrijgestelde activiteit)</option></select></label>
+      <label>Opcentiemen van uw gemeente (%) <input type="number" id="gi-comm" value="7" step="0.1"></label>
+    </div>
+    <div class="table-wrap"><table class="data" id="gi-table"></table></div>
+    <p class="small" id="gi-note"></p>
+    <p class="small">Barema's: dezelfde als voor de berekening van de bedrijfsleider (personenbelasting inkomsten 2026, RSVZ-bijdragen 2026). Vereenvoudigingen: werkelijke kosten (geen forfaitaire kosten), bijdragen berekend op het inkomen van het jaar (en niet van jaar N-3), geen persoonlijke belastingverminderingen, 21 % btw op huurprijzen en kosten. Controleer met uw boekhouder.</p>
+
+    <h2 id="g-thermique">14. Elektrisch of thermisch: het fiscale verschil</h2>
     <p>Voor een wagen <b>besteld in 2026</b>, zijn de regels heel verschillend: de elektrische wagen is aftrekbaar voor <span data-f="deductibilite_ev_2026_pct"></span> %, de thermische voor <span data-f="deductibilite_thermique_2026_pct"></span> %; het VAA van de thermische wagen hangt af van zijn CO2 (referentie 2026: <span data-f="atn_ref_co2_essence_2026"></span> g benzine, <span data-f="atn_ref_co2_diesel_2026"></span> g diesel); de CO2-bijdrage van de thermische wagen wordt vermenigvuldigd met <span data-f="co2_multiplicateur_2026"></span> in 2026 en <span data-f="co2_multiplicateur_2027"></span> vanaf 2027 <span data-fsrc="co2_multiplicateur_2026"></span>.</p>
     <div class="calc" id="g-th">
       <label>Elektrisch: cataloguswaarde incl. btw <input type="number" id="g-th-ev-cat" value="48000" step="1000"></label>
@@ -471,7 +507,7 @@
     <div class="table-wrap"><table class="data" id="g-th-table"></table></div>
     <p class="small">Vereenvoudigingen: 4 jaar vanaf 2026, indexering en CO2-referenties van 2026 behouden voor de volgende jaren, vermenigvuldigingsfactor van de CO2-bijdrage van 2027 toegepast vanaf het 2<sup>e</sup> jaar; de CO2-bijdrage wordt getoond zonder belastingeffect. De jaarlijkse kost is de uwe (aanbod of offerte): de calculator vergelijkt enkel de fiscale effecten.</p>
 
-    <h2 id="g-glossaire">14. Woordenlijst</h2>
+    <h2 id="g-glossaire">15. Woordenlijst</h2>
     <dl class="glossaire">
       <dt>Excl. / incl. btw</dt><dd>Zonder btw / met btw (21 %).</dd>
       <dt>Cataloguswaarde</dt><dd>Officiële prijs incl. btw met opties, zonder korting; basis voor het VAA.</dd>
@@ -530,6 +566,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=27"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>

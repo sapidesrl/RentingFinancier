@@ -314,7 +314,7 @@
       <li><b>Prévoir</b> la recharge à domicile : <a href="#bornes" data-goto="bornes">onglet Bornes de recharge</a>.</li>
     </ol>
     <nav class="sommaire">Sommaire :
-      <a href="#g-formules">Les formules</a> · <a href="#g-renting">Pourquoi le renting financier</a> · <a href="#g-fiscal">Avantages fiscaux</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">ATN</a> · <a href="#g-optim">Optimiser prix et mensualité</a> · <a href="#g-offre">Lire une offre</a> · <a href="#g-check">Avant de signer</a> · <a href="#g-fin">Fin de contrat</a> · <a href="#g-recharge">Recharge</a> · <a href="#g-exemple">Exemple chiffré</a> · <a href="#g-dirigeant">Dirigeant</a> · <a href="#g-thermique">Électrique ou thermique</a> · <a href="#g-glossaire">Glossaire</a>
+      <a href="#g-formules">Les formules</a> · <a href="#g-renting">Pourquoi le renting financier</a> · <a href="#g-fiscal">Avantages fiscaux</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">ATN</a> · <a href="#g-optim">Optimiser prix et mensualité</a> · <a href="#g-offre">Lire une offre</a> · <a href="#g-check">Avant de signer</a> · <a href="#g-fin">Fin de contrat</a> · <a href="#g-recharge">Recharge</a> · <a href="#g-exemple">Exemple chiffré</a> · <a href="#g-dirigeant">Dirigeant</a> · <a href="#g-independant">Indépendant</a> · <a href="#g-thermique">Électrique ou thermique</a> · <a href="#g-glossaire">Glossaire</a>
     </nav>
 
     <h2 id="g-formules">1. Les façons de financer une voiture de société</h2>
@@ -455,7 +455,43 @@
     <p class="small" id="gd-note"></p>
     <p class="small">Barèmes : IPP revenus 2026 (tranches <span data-f="ipp_tranches_2026"></span> €, quotité exemptée <span data-f="quotite_exemptee_2026"></span> €, frais forfaitaires 3 % plafonnés à <span data-f="forfait_dirigeant_max_2026"></span> €), cotisations INASTI 2026 (20,5 % puis 14,16 %, seuils <span data-f="inasti_seuils_2026"></span> €, minimum <span data-f="inasti_min_trim_2026"></span> €/trimestre, frais de gestion <span data-f="inasti_frais_gestion_pct"></span> %) <span data-fsrc="inasti_taux"></span>. Simplifications : cotisations calculées sur le revenu de l'année (et non de l'année N-3), pas de réductions d'impôt personnelles, voiture électrique commandée en 2026 (100 % déductible), 17 % de l'ATN en dépenses non admises, indemnités kilométriques supposées déductibles pour la société (non confirmé pour une voiture privée thermique acquise en 2026). Vérifiez avec votre comptable ; l'outil officiel Tax-Calc du SPF Finances ne couvre pas encore les revenus 2026.</p>
 
-    <h2 id="g-thermique">13. Électrique ou thermique : l'écart fiscal</h2>
+    <h2 id="g-independant">13. Indépendant en personne physique (sans société)</h2>
+    <p>Un indépendant qui travaille sans société (entreprise individuelle, profession libérale) peut lui aussi prendre une voiture électrique en renting financier : le contrat est conclu à son nom, avec son numéro d'entreprise. Les offres de loyer du site restent valables ; ce sont la fiscalité et le calcul du coût réel qui changent.</p>
+    <div class="table-wrap"><table class="data guide-table">
+      <tr><th></th><th>Voiture d'une société (dirigeant)</th><th>Voiture d'un indépendant en personne physique</th></tr>
+      <tr><th>Usage privé</th><td>Avantage de toute nature (ATN) imposé chez le dirigeant ; la société ajoute 17 % de l'ATN à ses dépenses non admises.</td><td>Pas d'ATN : la part privée des frais n'est tout simplement <b>pas déductible</b>. Seule la part professionnelle des frais de voiture est un frais professionnel <a href="https://www.kbc.be/entreprendre/fr/produits/credits/voiture-deductible-fiscalement.html" target="_blank" rel="noopener">(KBC)</a>.</td></tr>
+      <tr><th>Déduction à l'impôt</th><td>Voiture électrique achetée ou prise en leasing ou en location avant 2027 : <span data-f="deductibilite_ev_2026_pct"></span> % des frais ; ensuite <span data-f="deductibilite_ev_2027_pct"></span> % (2027), <span data-f="deductibilite_ev_2028_pct"></span> % (2028), 82,5 % (2029), 75 % (2030), 67,5 % (à partir de 2031).</td><td>Même barème (article 66 du Code des impôts sur les revenus, modifié par la <a href="https://www.ejustice.just.fgov.be/eli/loi/2021/11/25/2021033910/justel" target="_blank" rel="noopener">loi du 25/11/2021</a>), appliqué à la <b>seule part professionnelle</b> des frais.</td></tr>
+      <tr><th>TVA récupérable</th><td>Au plus <span data-f="tva_max_pct"></span> %, selon l'usage professionnel.</td><td>Au plus <span data-f="tva_max_pct"></span> %, et jamais plus que la part professionnelle <span data-fsrc="tva_max_pct"></span>. <b>Aucune</b> si l'indépendant n'a pas de droit à déduction (régime de la franchise, activité exemptée comme la plupart des soins de santé).</td></tr>
+      <tr><th>Économie d'impôt par 100 € déduits</th><td>20 € ou 25 € (impôt des sociétés).</td><td>Impôt des personnes physiques au taux marginal (jusqu'à 50 %, plus les centimes additionnels communaux) et cotisations sociales plus basses (20,5 % du revenu) : souvent <b>plus de 50 €</b>. Voir le calculateur ci-dessous.</td></tr>
+      <tr><th>Recharge à domicile</th><td>L'employeur peut rembourser les kWh au forfait trimestriel, sans impôt (onglet Bornes).</td><td>Pas d'employeur, donc pas de remboursement au forfait. L'électricité consommée par la voiture (mesurée par la borne) suit les frais de voiture : seule sa part professionnelle est déductible.</td></tr>
+    </table></div>
+    <dl class="faq">
+      <dt>Comment prouver la part professionnelle ?</dt>
+      <dd>Par un relevé des trajets (date, destination, motif, km) : km professionnels ÷ km totaux. Pour la TVA, l'administration admet aussi une formule semi-forfaitaire ou un forfait de 35 % (circulaire AGFisc n° 36/2015). Gardez les justificatifs : sans eux, l'administration peut revoir la part professionnelle.</dd>
+      <dt>Frais forfaitaires ou frais réels ?</dt>
+      <dd>Un indépendant en personne physique peut, dans certains cas, déduire des frais forfaitaires au lieu de ses frais réels. Le forfait <b>remplace</b> alors tous les frais réels, voiture comprise : la voiture n'apporte plus aucune économie d'impôt <a href="https://billy.tech/guide/fiscalite/frais-professionnels/frais-forfaitaires-independant/" target="_blank" rel="noopener">(Billy, secondaire)</a>. Comparez les deux chaque année avec votre comptable.</dd>
+      <dt>Vaut-il mieux passer par une société ?</dt>
+      <dd>Pas forcément pour la voiture seule. En personne physique, chaque euro déduit rapporte plus (taux marginal élevé), mais toute la part privée reste à votre charge. En société, la voiture est déduite à 100 % et l'usage privé est taxé par l'ATN, faible pour une électrique (<span data-f="atn_pct_ev"></span> % de 6/7 de la valeur catalogue, minimum <span data-f="atn_min_an_2026"></span> € par an) ; mais l'économie d'impôt n'est que de 20 ou 25 %. Le choix dépend surtout de vos revenus et de votre activité : parlez-en à votre comptable, et comparez avec le <a href="#g-dir-calc">calcul pour un dirigeant</a>.</dd>
+      <dt>Le calculateur TCO de l'onglet TCO s'applique-t-il ?</dt>
+      <dd>Il est prévu pour une société (TVA, impôt des sociétés, ATN). Pour un indépendant en personne physique, utilisez le calculateur ci-dessous, avec le coût annuel de la voiture repris d'une offre ou d'un devis.</dd>
+    </dl>
+
+    <h3 id="g-ind-calc">Coût net d'une voiture pour un indépendant en personne physique</h3>
+    <p class="small">Calcule, sur un an, ce que la voiture coûte réellement après la TVA récupérée et l'économie d'impôt et de cotisations sociales sur la part professionnelle déductible.</p>
+    <div class="calc" id="gi">
+      <label>Revenu professionnel net annuel avant la voiture <input type="number" id="gi-rev" value="60000" step="1000"></label>
+      <label>Loyers et frais soumis à la TVA, HTVA (€/an) <input type="number" id="gi-ht" value="8000" step="500"></label>
+      <label>Frais sans TVA : assurance, taxes (€/an) <input type="number" id="gi-sans" value="1200" step="100"></label>
+      <label>Part professionnelle (%) <input type="number" id="gi-pro" value="70" step="5" min="0" max="100"></label>
+      <label>Voiture achetée ou prise en renting en <select id="gi-an"><option value="2026">2026 (ou avant)</option><option value="2027">2027</option><option value="2028">2028</option></select></label>
+      <label>TVA <select id="gi-assuj"><option value="1">assujetti avec droit à déduction</option><option value="0">pas de droit à déduction (franchise, activité exemptée)</option></select></label>
+      <label>Centimes additionnels de votre commune (%) <input type="number" id="gi-comm" value="7" step="0.1"></label>
+    </div>
+    <div class="table-wrap"><table class="data" id="gi-table"></table></div>
+    <p class="small" id="gi-note"></p>
+    <p class="small">Barèmes : les mêmes que pour le calcul du dirigeant (IPP revenus 2026, cotisations INASTI 2026). Simplifications : frais réels (pas de frais forfaitaires), cotisations calculées sur le revenu de l'année (et non de l'année N-3), pas de réductions d'impôt personnelles, TVA à 21 % sur les loyers et frais. Vérifiez avec votre comptable.</p>
+
+    <h2 id="g-thermique">14. Électrique ou thermique : l'écart fiscal</h2>
     <p>Pour une voiture <b>commandée en 2026</b>, les règles sont très différentes : la voiture électrique est déductible à <span data-f="deductibilite_ev_2026_pct"></span> %, la thermique à <span data-f="deductibilite_thermique_2026_pct"></span> % ; l'ATN de la thermique dépend de son CO2 (référence 2026 : <span data-f="atn_ref_co2_essence_2026"></span> g essence, <span data-f="atn_ref_co2_diesel_2026"></span> g diesel) ; la cotisation CO2 de la thermique est multipliée par <span data-f="co2_multiplicateur_2026"></span> en 2026 et <span data-f="co2_multiplicateur_2027"></span> dès 2027 <span data-fsrc="co2_multiplicateur_2026"></span>.</p>
     <div class="calc" id="g-th">
       <label>Électrique : valeur catalogue TVAC <input type="number" id="g-th-ev-cat" value="48000" step="1000"></label>
@@ -470,7 +506,7 @@
     <div class="table-wrap"><table class="data" id="g-th-table"></table></div>
     <p class="small">Simplifications : 4 années à partir de 2026, indexation et références CO2 de 2026 gardées pour les années suivantes, multiplicateur de cotisation CO2 de 2027 appliqué dès la 2<sup>e</sup> année ; la cotisation CO2 est montrée sans effet d'impôt. Le coût annuel est le vôtre (offre ou devis) : le calculateur ne compare que les effets fiscaux.</p>
 
-    <h2 id="g-glossaire">14. Glossaire</h2>
+    <h2 id="g-glossaire">15. Glossaire</h2>
     <dl class="glossaire">
       <dt>HTVA / TVAC</dt><dd>Hors TVA / TVA comprise (21 %).</dd>
       <dt>Valeur catalogue</dt><dd>Prix officiel TVAC avec options, sans remise ; sert au calcul de l'ATN.</dd>
@@ -529,6 +565,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=27"></script>
+<script src="app.js?v=28"></script>
 </body>
 </html>
