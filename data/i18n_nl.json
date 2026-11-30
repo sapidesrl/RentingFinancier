@@ -844,6 +844,58 @@
    "/jaar"
   ],
   [
+   "Impôt estimé du conducteur",
+   "Geschatte belasting van de bestuurder"
+  ],
+  [
+   "sur (\\d+) mois, après un",
+   "over $1 maanden, na een"
+  ],
+  [
+   "sur (\\d+) mois",
+   "over $1 maanden"
+  ],
+  [
+   "loyer majoré de",
+   "verhoogde huur van"
+  ],
+  [
+   "option d['’]achat",
+   "aankoopoptie"
+  ],
+  [
+   "soit un impôt estimé de",
+   "dus een geschatte belasting van"
+  ],
+  [
+   "au taux marginal de",
+   "tegen een marginaal tarief van"
+  ],
+  [
+   "imposable\\)",
+   "belastbaar)"
+  ],
+  [
+   "soit (?=[\\d−-])",
+   "of "
+  ],
+  [
+   "par km",
+   "per km"
+  ],
+  [
+   "société · conducteur",
+   "vennootschap · bestuurder"
+  ],
+  [
+   "la 1",
+   "het 1"
+  ],
+  [
+   "recharge",
+   "laden"
+  ],
+  [
    "appliqué aussi aux années suivantes tant que la valeur suivante n['’]est pas publiée dans data/fiscalite\\.csv\\)\\. La contribution personnelle du conducteur est déduite de l['’]ATN\\. L['’]impôt du conducteur est une estimation au taux marginal saisi \\(cotisations sociales non comprises\\)\\.",
    "ook toegepast op de volgende jaren zolang de volgende waarde niet in data/fiscalite.csv staat). De persoonlijke bijdrage van de bestuurder wordt van het VAA afgetrokken. De belasting van de bestuurder is een schatting tegen het ingevoerde marginale tarief (sociale bijdragen niet inbegrepen)."
   ],
