@@ -145,3 +145,5 @@ table.data tr.total td, table.data tr.total th { font-weight: 650; border-top: 2
 .nouveautes summary { cursor: pointer; }
 .nouveautes h4 { margin: 10px 0 4px; }
 input.qte { width: 64px; text-align: right; }
+
+.lang-toggle { display: flex; gap: 6px; justify-content: flex-end; max-width: 920px; margin-top: 10px; }

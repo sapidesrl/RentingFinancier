@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=14">
+<link rel="stylesheet" href="style.css?v=15">
 </head>
 <body>
 <header class="top">
@@ -267,7 +267,8 @@
 
   <!-- ========== GUIDE ========== -->
   <section id="tab-guide" class="tab" hidden>
-   <div class="guide">
+   <div class="lang-toggle" role="group" aria-label="Langue du guide / taal van de gids"><button class="btn small" data-lang="fr">FR</button><button class="btn small ghost" data-lang="nl">NL</button></div>
+   <div class="guide" id="guide-fr" lang="fr">
     <h2>Financer une voiture de société électrique en Belgique : le guide</h2>
     <p class="lead">Ce site compare les voitures 100 % électriques vendues en Belgique, les offres de loyer publiées par les marques, et le coût réel d'une voiture pour une société, impôts compris. Ce guide explique les notions utilisées : formules de financement, avantages fiscaux, TCO, ATN, et comment faire baisser le prix et la mensualité.</p>
     <ol class="parcours">
@@ -405,6 +406,103 @@
     </dl>
     <p class="small">Ce guide vulgarise des règles fiscales qui changent régulièrement ; les montants viennent des sources citées et sont mis à jour avec le site. Il ne remplace pas l'avis de votre comptable ou de votre conseiller fiscal.</p>
    </div>
+   <div class="guide" id="guide-nl" lang="nl" hidden>
+    <h2>Een elektrische bedrijfswagen financieren in België: de gids</h2>
+    <p class="lead">Deze site vergelijkt de 100 % elektrische wagens die in België verkocht worden, de huurformules die de merken publiceren en de werkelijke kost van een wagen voor een vennootschap, belastingen inbegrepen. Deze gids legt de gebruikte begrippen uit: financieringsformules, fiscale voordelen, TCO, VAA, en hoe u de prijs en de maandelijkse huur verlaagt.</p>
+    <ol class="parcours">
+      <li><b>Kiezen</b>: tabblad <a href="#voitures" data-goto="voitures">Voitures</a> (Belgische prijzen, rijbereik, laden).</li>
+      <li><b>Vergelijken</b> en <b>offertes aanvragen</b>: tabblad <a href="#renting" data-goto="renting">Renting &amp; organismes</a> (de offerte-e-mail bestaat ook in het Nederlands).</li>
+      <li><b>Berekenen</b> van de werkelijke kost over 3 tot 6 jaar en de financieringsformules vergelijken: tabblad <a href="#tco" data-goto="tco">TCO &amp; entretien</a>.</li>
+      <li><b>Thuisladen plannen</b>: tabblad <a href="#bornes" data-goto="bornes">Bornes de recharge</a>.</li>
+    </ol>
+    <p class="small">De rekenmodules van de site zijn in het Frans; deze gids vat de begrippen in het Nederlands samen.</p>
+
+    <h2>1. Hoe financiert u een bedrijfswagen?</h2>
+    <div class="table-wrap"><table class="data guide-table">
+      <tr><th></th><th>Contante aankoop</th><th>Krediet (lening)</th><th>Financiële leasing</th><th>Financiële renting</th><th>Operationele leasing</th></tr>
+      <tr><th>Eigenaar tijdens het contract</th><td>de vennootschap</td><td>de vennootschap</td><td>de verhuurder (de vennootschap activeert de wagen)</td><td>de verhuurder</td><td>de verhuurder</td></tr>
+      <tr><th>Op de balans</th><td>ja, afgeschreven</td><td>ja, afgeschreven; schuld op het passief</td><td>ja (aankoopoptie van hoogstens 15 %)</td><td>nee: de huurprijzen zijn kosten (aankoopoptie hoger dan 15 %)</td><td>nee</td></tr>
+      <tr><th>Wat u betaalt</th><td>de volledige prijs bij bestelling</td><td>eventueel een voorschot, daarna maandelijkse aflossingen (kapitaal + intrest)</td><td>huurprijzen en daarna een kleine aankoopoptie</td><td>huurprijzen (met of zonder verhoogde eerste huur) en daarna de aankoopoptie</td><td>een "all-in" huurprijs (diensten inbegrepen)</td></tr>
+      <tr><th>Onderhoud, banden, pechhulp</th><td>ten laste van u</td><td>ten laste van u</td><td>ten laste van u</td><td>ten laste van u, of als optie</td><td>inbegrepen volgens contract</td></tr>
+      <tr><th>Einde contract</th><td>houden of verkopen</td><td>houden of verkopen</td><td>u licht de optie: de wagen is van u</td><td>optie lichten, of de wagen teruggeven (volgens contract)</td><td>u geeft de wagen terug</td></tr>
+      <tr><th>Voor wie?</th><td>ruime thesaurie</td><td>u wilt eigenaar zijn en de betaling spreiden</td><td>u wilt de wagen lang houden</td><td>u wilt lage huurprijzen, buiten balans, en de keuze op het einde</td><td>u wilt een vast budget zonder zorgen</td></tr>
+    </table></div>
+    <p class="small">Drempel van 15 %: met een aankoopoptie van hoogstens 15 % is het een financiële leasing die geactiveerd wordt; daarboven is het een financiële renting waarvan de huurprijzen kosten zijn (<a href="https://www.bnpparibasfortis.be/fr/public/entrepreneurs/emprunter/prets-professionnels/vehicules/leasing-financier" target="_blank" rel="noopener">BNP Paribas Fortis</a>, <a href="https://www.kbcbrussels.be/entreprendre/fr/produits/credits/leasing-financier.html" target="_blank" rel="noopener">KBC</a>).</p>
+
+    <h2>2. Waarom financiële renting?</h2>
+    <ul class="criteres">
+      <li><b>Geen aankoop te financieren</b>: geen vastgezet kapitaal; een verhoogde eerste huur is mogelijk maar niet verplicht.</li>
+      <li><b>Buiten balans</b>: de huurprijzen zijn kosten; de wagen verzwaart het actief en de schuldgraad niet.</li>
+      <li><b>Aftrekbare huurprijzen</b> tegen hetzelfde percentage als de andere autokosten, en <b>btw recupereerbaar</b> op de huurprijzen volgens het beroepsgebruik (maximaal <span data-f="tva_max_pct"></span> %).</li>
+      <li><b>Lagere maandlast</b> dan een krediet over dezelfde duur, omdat een deel van de prijs (de aankoopoptie) pas op het einde betaald wordt, als u ze licht.</li>
+      <li><b>Vrijheid op het einde</b>: de optie lichten en de wagen houden of verkopen als hij meer waard is, of hem teruggeven als het contract dat toelaat.</li>
+      <li><b>Vrije keuze van onderhoud</b>: constructeurscontract, garage of per beurt.</li>
+    </ul>
+    <p><b>Aandachtspunten</b>: de aankoopoptie blijft te betalen als u de wagen wilt houden; onderhoud, banden en verzekering komen bovenop de huur; lees de voorwaarden bij het einde van het contract (teruggave mogelijk of niet, wie draagt het verlies als de wagen minder waard is dan de optie).</p>
+
+    <h2>3. Fiscale voordelen van een elektrische bedrijfswagen</h2>
+    <ul class="criteres">
+      <li><b>Aftrekbaarheid in de vennootschapsbelasting volgens het jaar van bestelling</b>: <span data-f="deductibilite_ev_2026_pct"></span> % voor een emissievrije wagen besteld in 2026, <span data-f="deductibilite_ev_2027_pct"></span> % in 2027, <span data-f="deductibilite_ev_2028_pct"></span> % in 2028, daarna dalend. Het percentage wordt vastgelegd door de <b>besteldatum</b> en blijft gelden tijdens de hele duur. <span data-fsrc="deductibilite_ev_2026_pct"></span></li>
+      <li><b>Btw</b>: recupereerbaar volgens het beroepsgebruik, maximaal <span data-f="tva_max_pct"></span> % <span data-fsrc="tva_max_pct"></span>.</li>
+      <li><b>CO2-solidariteitsbijdrage</b> (werkgever, RSZ): het minimum, <span data-f="co2_solidarite_min_mois_2026"></span> € per maand in 2026 <span data-fsrc="co2_solidarite_min_mois_2026"></span>.</li>
+      <li><b>Gewestelijke belastingen</b>: verkeersbelasting Brussel <span data-f="taxe_circulation_ev_bru_an"></span> €/jaar, Wallonië <span data-f="taxe_circulation_ev_wal_an"></span> €/jaar, Vlaanderen <span data-f="taxe_circulation_ev_fla_an"></span> €/jaar.</li>
+      <li><b>Thuisladen</b>: de werkgever mag de elektriciteit terugbetalen tegen het forfait per kWh dat elk kwartaal gepubliceerd wordt (Vlaanderen <span data-f="creg_tarif_kwh_tvac_fla"></span> €, Wallonië <span data-f="creg_tarif_kwh_tvac_wal"></span> €, Brussel <span data-f="creg_tarif_kwh_tvac_bru"></span> € per kWh incl. btw) <span data-fsrc="creg_tarif_kwh_tvac_fla"></span>.</li>
+      <li><b>Mobiliteitsbudget</b>: minimum <span data-f="budget_mobilite_min_2026"></span> €, maximum <span data-f="budget_mobilite_max_2026"></span> € per jaar in 2026 <span data-fsrc="budget_mobilite_min_2026"></span>.</li>
+    </ul>
+
+    <h2>4. De TCO begrijpen</h2>
+    <ul class="criteres">
+      <li><b>TCO1 – gebruikskost</b>: huur (of financiering), onderhoud, banden, verzekering, belastingen, energie, niet-recupereerbare btw en CO2-bijdrage.</li>
+      <li><b>TCO2</b> = TCO1 + de belasting op het niet-aftrekbare deel van de kosten + de belasting op het verworpen deel van het VAA.</li>
+      <li><b>TCO3</b> = TCO2 − de belastingbesparing op alles wat aftrekbaar is: de <b>werkelijke nettokost</b> voor de vennootschap.</li>
+    </ul>
+
+    <h2>5. Voordeel van alle aard (VAA)</h2>
+    <p class="formule">VAA per jaar = cataloguswaarde × 6/7 × <span data-f="atn_pct_ev"></span> % × leeftijdscoëfficiënt, met een minimum van <span data-f="atn_min_an_2026"></span> € per jaar (2026) <span data-fsrc="atn_min_an_2026"></span></p>
+    <ul class="criteres">
+      <li><b>Cataloguswaarde</b>: prijs incl. btw <b>met opties, zonder kortingen</b>. Een korting verlaagt de huur, niet het VAA.</li>
+      <li><b>Leeftijdscoëfficiënt</b>: 100 % het eerste jaar, daarna 94, 88, 82, 76 en 70 %.</li>
+      <li><b>Minimum</b>: onder een cataloguswaarde van ongeveer <b><span class="g-seuil"></span></b> incl. btw geldt het wettelijke minimum.</li>
+      <li><b>Persoonlijke bijdrage</b> van de bestuurder wordt van het VAA afgetrokken.</li>
+      <li><b>Werkgever</b>: een deel van het VAA is een verworpen uitgave, <span data-f="atn_rejete_pct"></span> % als de werkgever privébrandstof betaalt, anders 17 %.</li>
+    </ul>
+    <div class="table-wrap"><table class="data" id="g-atn-ex-nl"></table></div>
+
+    <h2>6. Prijs en maandlast optimaliseren</h2>
+    <ol class="criteres">
+      <li><b>Bestel op het juiste moment</b>: de aftrekbaarheid hangt af van het jaar van bestelling. Bewaar een gedateerd bewijs van de bestelling.</li>
+      <li><b>Onderhandel over de prijs excl. btw</b>, niet over de maandlast; benut de promoties van de maand (de merkaanbiedingen wijzigen meestal op de 1<sup>e</sup>).</li>
+      <li><b>Kies opties met zorg</b>: ze verhogen de huur én het VAA.</li>
+      <li><b>Stel de aankoopoptie in</b>: hoger = lagere huur, maar een groter bedrag op het einde. Bij financiële renting moet ze hoger zijn dan 15 %.</li>
+      <li><b>Verhoogde eerste huur</b>: verlaagt de maandlast, niet de totale kost.</li>
+      <li><b>Looptijd en kilometers</b>: vergelijk 3, 4, 5 en 6 jaar en geef uw werkelijke kilometrage op.</li>
+      <li><b>Laat minstens drie organismen concurreren</b> (captive van het merk, bank, leasingmaatschappij) en vergelijk in <b>geactualiseerde kost</b>.</li>
+    </ol>
+
+    <h2>7. Een rentingaanbod lezen en vóór u tekent</h2>
+    <ul class="checklist">
+      <li>Type contract (financiële renting, financiële of operationele leasing) zwart op wit.</li>
+      <li>Prijs excl. btw van de wagen en korting, dossierkosten, toegepaste rentevoet.</li>
+      <li>Huur excl. btw, vooraf of achteraf betaalbaar; verhoogde eerste huur.</li>
+      <li>Aankoopoptie: bedrag, voorwaarden, mogelijkheid tot teruggave.</li>
+      <li>Kilometrage en prijs per extra kilometer.</li>
+      <li>Wat inbegrepen is (onderhoud, banden, pechhulp, vervangwagen) en wat niet (verzekering).</li>
+      <li>Besteldatum (aftrekbaarheid) en levertermijn; voorwaarden bij vervroegde beëindiging.</li>
+    </ul>
+
+    <h2>8. Woordenlijst</h2>
+    <dl class="glossaire">
+      <dt>Excl. / incl. btw</dt><dd>Zonder / met btw (21 %).</dd>
+      <dt>Cataloguswaarde</dt><dd>Officiële prijs incl. btw met opties, zonder korting; basis van het VAA.</dd>
+      <dt>Aankoopoptie</dt><dd>Bedrag op het einde van het contract om eigenaar te worden.</dd>
+      <dt>Geactualiseerde kost</dt><dd>Som van de betalingen herleid naar hun waarde van vandaag.</dd>
+      <dt>VenB</dt><dd>Vennootschapsbelasting.</dd>
+      <dt>VAA</dt><dd>Voordeel van alle aard (in het Frans: ATN).</dd>
+      <dt>BIV / TMC</dt><dd>Belasting op de inverkeerstelling (Vlaanderen) / taxe de mise en circulation (Brussel, Wallonië).</dd>
+    </dl>
+    <p class="small">Deze gids vereenvoudigt fiscale regels die regelmatig wijzigen; de bedragen komen uit de vermelde bronnen. Hij vervangt het advies van uw boekhouder of fiscalist niet.</p>
+   </div>
+
   </section>
 
   <!-- ========== INFOS ========== -->
@@ -447,6 +545,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=18"></script>
+<script src="app.js?v=19"></script>
 </body>
 </html>

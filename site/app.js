@@ -179,8 +179,7 @@ function courbe(points, fmt, titre) {
   const pts = points.map((p, i) => `<g class="pt"><circle cx="${X(xs[i])}" cy="${Y(p[1])}" r="4" class="mk"/><circle cx="${X(xs[i])}" cy="${Y(p[1])}" r="12" class="hit"><title>${dateFr(p[0])} : ${fmt(p[1])}</title></circle></g>`).join("");
   const dates = [points[0], points[points.length - 1]].map((p, i) => `<text x="${X(Date.parse(p[0]))}" y="${H - 6}" class="ax" text-anchor="${i ? "end" : "start"}">${dateFr(p[0])}</text>`).join("");
   const der = points[points.length - 1];
-  return `<figure class="courbe"><figcaption>${esc(titre)}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titre)}">${grille}<polyline points="${ligne}" class="ln"/>${pts}${dates}
-    <text x="${X(Date.parse(der[0])) - 6}" y="${Y(der[1]) - 8}" class="lab" text-anchor="end">${esc(fmt(der[1]))}</text></svg>
+  return `<figure class="courbe"><figcaption>${esc(titre)} : <b>${esc(fmt(der[1]))}</b> au ${dateFr(der[0])}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titre)}">${grille}<polyline points="${ligne}" class="ln"/>${pts}${dates}</svg>
     <details><summary class="small">Valeurs</summary><table class="data">${points.map(p => `<tr><td>${dateFr(p[0])}</td><td class="n">${fmt(p[1])}</td></tr>`).join("")}</table></details></figure>`;
 }
 function evolutionModele(cle) {
@@ -1050,13 +1049,18 @@ function remplirGuide() {
   $$("[data-fsrc]").forEach(e => { const f = F[e.dataset.fsrc]; e.innerHTML = f && f.url ? `(${lien(f.url, "source")})` : ""; });
   $$("[data-frem]").forEach(e => { const f = F[e.dataset.frem]; e.textContent = f ? (f.remarque || "").split(";").slice(0, 1).join("") : ""; });
   const pct = fisc("atn_pct_ev", 4) / 100, mini = fiscAn("atn_min_an", 0), coefs = COEF_AGE();
-  if ($("#g-seuil")) $("#g-seuil").textContent = eur(mini / (6 / 7 * pct));
+  $$("#g-seuil, .g-seuil").forEach(e => e.textContent = eur(mini / (6 / 7 * pct)));
   const ex = [35000, 45000, 55000, 70000, 90000];
   const atn = (v, y) => Math.max(mini, v * 6 / 7 * pct * coefs[Math.min(y - 1, coefs.length - 1)] / 100);
-  if ($("#g-atn-ex")) $("#g-atn-ex").innerHTML = `<tr><th>Valeur catalogue TVAC</th>${ex.map(v => `<th class="n">${eur(v)}</th>`).join("")}</tr>` +
-    `<tr><th>ATN 1<sup>re</sup> année (par an)</th>${ex.map(v => `<td class="n">${eur(atn(v, 1))}${atn(v, 1) === mini ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}</tr>` +
-    `<tr><th>soit par mois</th>${ex.map(v => `<td class="n">${eur(atn(v, 1) / 12)}</td>`).join("")}</tr>` +
-    `<tr><th>ATN 5<sup>e</sup> année (par an)</th>${ex.map(v => `<td class="n">${eur(atn(v, 5))}${atn(v, 5) === mini ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}</tr>`;
+  const tableAtn = L => `<tr><th>${L[0]}</th>${ex.map(v => `<th class="n">${eur(v)}</th>`).join("")}</tr>` +
+    `<tr><th>${L[1]}</th>${ex.map(v => `<td class="n">${eur(atn(v, 1))}${atn(v, 1) === mini ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}</tr>` +
+    `<tr><th>${L[2]}</th>${ex.map(v => `<td class="n">${eur(atn(v, 1) / 12)}</td>`).join("")}</tr>` +
+    `<tr><th>${L[3]}</th>${ex.map(v => `<td class="n">${eur(atn(v, 5))}${atn(v, 5) === mini ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}</tr>`;
+  if ($("#g-atn-ex")) $("#g-atn-ex").innerHTML = tableAtn(["Valeur catalogue TVAC", "ATN 1<sup>re</sup> année (par an)", "soit par mois", "ATN 5<sup>e</sup> année (par an)"]);
+  if ($("#g-atn-ex-nl")) $("#g-atn-ex-nl").innerHTML = tableAtn(["Cataloguswaarde incl. btw", "VAA 1<sup>e</sup> jaar (per jaar)", "per maand", "VAA 5<sup>e</sup> jaar (per jaar)"]);
+  const langue = l => { $("#guide-fr").hidden = l !== "fr"; $("#guide-nl").hidden = l !== "nl"; $$(".lang-toggle [data-lang]").forEach(b => b.classList.toggle("ghost", b.dataset.lang !== l)); localStorage.setItem("guide_lang", l); };
+  $$(".lang-toggle [data-lang]").forEach(b => b.addEventListener("click", () => langue(b.dataset.lang)));
+  langue(localStorage.getItem("guide_lang") || ((navigator.language || "").startsWith("nl") ? "nl" : "fr"));
   $$("[data-goto]").forEach(a => a.addEventListener("click", ev => {
     ev.preventDefault(); onglet(a.dataset.goto);
     const id = (a.getAttribute("href") || "").slice(1);
