@@ -47,6 +47,18 @@ def derniere_date(txt):
     return f"{a}-{m}-{j}"
 
 
+def deduire_transmission(txt):
+    """Transmission déduite du libellé de motorisation quand le classeur ne la donne pas."""
+    t = (txt or "").lower()
+    if re.search(r"awd|4matic|4motion|quattro|xdrive|4x4|dual motor|intégrale|integrale|\b\d+x\b", t):
+        return "AWD"
+    if re.search(r"rwd|propulsion|rear", t):
+        return "RWD"
+    if re.search(r"fwd|traction avant", t):
+        return "FWD"
+    return None
+
+
 def main():
     ref = {r["ligne_classeur"]: r for r in lire("data/a_chiffrer.csv")}
     modeles = {(r["marque"], r["modele"]): r for r in lire("data/modeles_ref.csv")}
@@ -64,7 +76,7 @@ def main():
             "motorisation": r["motorisation"],
             "motorisation_classeur": base.get("motorisation"),
             "finition": r["finition"],
-            "transmission": base.get("transmission"),
+            "transmission": base.get("transmission") or deduire_transmission(r["motorisation"] + " " + r["finition"]),
             "batterie_kwh": num(base.get("batterie_kwh")),
             "prix_tvac": num(r["prix_tvac"]),
             "prix_htva": num(r["prix_htva"]),

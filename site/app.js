@@ -18,6 +18,9 @@ const SILHOUETTE = "data:image/svg+xml;utf8," + encodeURIComponent(
 const img = (url, alt, cls = "") => url
   ? `<img src="${esc(url)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" class="${cls}" onerror="this.onerror=null;this.src='${SILHOUETTE}';this.classList.add('silhouette')">`
   : `<img src="${SILHOUETTE}" alt="" class="silhouette ${cls}">`;
+const TRANS = { FWD: "Traction (roues avant)", RWD: "Propulsion (roues arrière)", AWD: "4 roues motrices" };
+const TRANS_COURT = { FWD: "Traction", RWD: "Propulsion", AWD: "4 roues motrices" };
+const trans = (c, court = false) => c ? `<span title="${esc(TRANS[c] || c)} (${esc(c)})">${esc((court ? TRANS_COURT : TRANS)[c] || c)}</span>` : "—";
 const TYPES = { renting_financier: "Renting financier", leasing_operationnel: "Leasing opérationnel", leasing_financier: "Leasing financier", credit: "Crédit" };
 const SRC = { liste_pdf: "Liste de prix PDF", configurateur: "Configurateur", page_modele: "Page modèle", page_offre: "Page d'offre" };
 
@@ -51,7 +54,7 @@ function modeles() {
     const prix = x.versions.map(v => v.prix_tvac).filter(Boolean);
     x.min = Math.min(...prix); x.max = Math.max(...prix);
     x.batt = Math.max(0, ...x.versions.map(v => v.batterie_kwh || 0));
-    x.trans = [...new Set(x.versions.map(v => v.transmission).filter(Boolean))];
+    x.trans = ["FWD", "RWD", "AWD"].filter(t => x.versions.some(v => v.transmission === t));
     x.offres = S.offres.filter(o => o.marque === x.marque && o.modele === x.modele);
   }
   return [...m.values()];
@@ -91,7 +94,7 @@ function rendreVoitures() {
         <span class="nom">${esc(m.modele)}</span>
         <span class="prix">dès <b>${eur(m.vmin)}</b> TVAC</span>
         <span class="meta">${eur(m.vmin / TVA)} HTVA · coût société ${eur(m.vmin / TVA * COUT_SOC)}</span>
-        <span class="meta">${m.vis.length} version(s) · ${m.trans.join(" / ") || "—"}${m.batt ? ` · jusqu'à ${nb(m.batt, 1)} kWh` : ""}</span>
+        <span class="meta">${m.vis.length} version(s) · ${m.trans.map(t => trans(t, true)).join(" / ") || "—"}${m.batt ? ` · jusqu'à ${nb(m.batt, 1)} kWh` : ""}</span>
         <span>${minRf ? `<span class="badge ok">Renting dès ${eur(minRf)}/mois HTVA</span>` : m.offres.length ? `<span class="badge">${m.offres.length} offre(s) de loyer</span>` : ""}</span>
       </div></article>`;
   }).join("") || `<p>Aucun modèle ne correspond aux filtres.</p>`;
@@ -126,11 +129,11 @@ function ouvrirModele(cle) {
       </div>
     </div>
     <div class="table-wrap"><table class="data">
-      <tr><th></th><th>Motorisation</th><th>Finition</th><th>Trans.</th><th class="n">Batterie</th><th class="n">Prix TVAC</th><th class="n">HTVA</th><th class="n">Coût société</th><th>Tarif</th><th>Source</th><th>Évol.</th></tr>
+      <tr><th></th><th>Motorisation</th><th>Finition</th><th>Transmission</th><th class="n">Batterie</th><th class="n">Prix TVAC</th><th class="n">HTVA</th><th class="n">Coût société</th><th>Tarif</th><th>Source</th><th>Évol.</th></tr>
       ${vs.map(v => `<tr>
         <td><button class="btn small ${S.cmp.has(v.id) ? "ghost" : ""}" data-cmp="${v.id}">${S.cmp.has(v.id) ? "✓ Comparé" : "+ Comparer"}</button></td>
         <td>${esc(v.motorisation)}${v.ligne ? "" : ' <span class="badge warn" title="Version absente du classeur">nouveau</span>'}</td>
-        <td>${esc(v.finition)}</td><td>${esc(v.transmission || "")}</td>
+        <td>${esc(v.finition)}</td><td>${trans(v.transmission)}</td>
         <td class="n">${v.batterie_kwh ? nb(v.batterie_kwh, 1) + " kWh" : "—"}</td>
         <td class="n"><b>${eur(v.prix_tvac)}</b></td><td class="n">${eur(v.prix_htva)}</td><td class="n">${eur(v.prix_htva * COUT_SOC)}</td>
         <td class="small">${dateFr(v.date_tarif)}</td>
@@ -166,7 +169,7 @@ $("#cmp-ouvrir").addEventListener("click", () => {
   $("#cmp-contenu").innerHTML = `<h2>Comparaison</h2><div class="table-wrap"><table class="data cmp-table">
     <tr><th></th>${vs.map(v => `<td>${img(v.url_image, v.modele)}<br><b>${esc(v.marque)} ${esc(v.modele)}</b><br>${esc(v.finition)}<br><button class="btn small ghost" data-rm="${v.id}">Retirer</button></td>`).join("")}</tr>
     ${ligne("Motorisation", v => v.motorisation, x => esc(x))}
-    ${ligne("Transmission", v => v.transmission, x => esc(x || "—"))}
+    ${ligne("Transmission", v => v.transmission, x => trans(x))}
     ${ligne("Batterie", v => v.batterie_kwh, x => x ? nb(x, 1) + " kWh" : "—", false)}
     ${ligne("Prix TVAC", v => v.prix_tvac, x => eur(x))}
     ${ligne("Prix HTVA", v => v.prix_htva, x => eur(x))}

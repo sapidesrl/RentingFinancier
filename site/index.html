@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top">
@@ -27,7 +27,12 @@
     <div class="filters">
       <input type="search" id="f-texte" placeholder="Rechercher un modèle, une finition…">
       <select id="f-marque"><option value="">Toutes les marques</option></select>
-      <select id="f-trans"><option value="">Toutes transmissions</option><option>FWD</option><option>RWD</option><option>AWD</option></select>
+      <select id="f-trans">
+        <option value="">Toutes les transmissions</option>
+        <option value="FWD">Traction (roues avant)</option>
+        <option value="RWD">Propulsion (roues arrière)</option>
+        <option value="AWD">4 roues motrices</option>
+      </select>
       <label>Prix max TVAC <input type="number" id="f-prix" step="1000" min="0" placeholder="ex. 60000"></label>
       <label>Batterie min (kWh) <input type="number" id="f-batt" step="5" min="0" placeholder="ex. 70"></label>
       <select id="f-tri">
@@ -39,6 +44,14 @@
       <label class="chk"><input type="checkbox" id="f-avec-offre"> Avec offre de renting</label>
     </div>
     <p class="hint">Coût société = prix HTVA + 50 % de TVA non récupérable (HTVA × 1,105). Cliquez sur un modèle pour voir toutes les finitions et en ajouter au comparateur (4 maximum).</p>
+    <details class="hint legende">
+      <summary>Transmission : que signifient traction, propulsion et 4 roues motrices ?</summary>
+      <ul>
+        <li><b>Traction (roues avant, « FWD »)</b> : un moteur entraîne les roues avant. Solution des citadines et compactes (ID. Polo, e-208, R5…) : la moins chère et la plus sobre.</li>
+        <li><b>Propulsion (roues arrière, « RWD »)</b> : un moteur entraîne les roues arrière. Fréquent sur les électriques moyennes et grandes (ID.7, Model 3, Ioniq 5…) : bonne motricité au démarrage, meilleur rayon de braquage.</li>
+        <li><b>4 roues motrices (« AWD », 4MOTION, quattro, xDrive, 4MATIC, Dual Motor)</b> : deux moteurs, un par essieu. Plus de puissance et de motricité (neige, remorque), mais plus cher et un peu moins d'autonomie.</li>
+      </ul>
+    </details>
     <div id="grid-modeles" class="grid"></div>
   </section>
 
@@ -148,6 +161,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
