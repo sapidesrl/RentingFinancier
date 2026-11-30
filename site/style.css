@@ -476,3 +476,5 @@ input:disabled, select:disabled { opacity: .45; cursor: not-allowed; }
   .table-wrap:has(#t-offres) { overflow: auto; max-height: min(78vh, 900px); }
   #t-offres tr.entete th, #t-offres tr:first-child th { top: 0; }
 }
+
+h2[id] { scroll-margin-top: calc(var(--hdr, 110px) + 56px); }

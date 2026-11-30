@@ -186,6 +186,23 @@ def main():
         "nb_bornes": len(bornes),
         "dates_tarif": sorted({v["date_tarif"] for v in versions if v["date_tarif"]}),
     }
+    # Fraîcheur et fiabilité (onglet Méthode) : dates des tarifs par marque, validité des offres, état des liens
+    auj = date.today().isoformat()
+    fr = {}
+    for v in versions:
+        f = fr.setdefault(v["marque"], {"versions": 0, "du": None, "au": None, "offres": 0, "valides": 0, "expirees": 0, "sans_date": 0})
+        f["versions"] += 1
+        if v["date_tarif"]:
+            f["du"] = min(f["du"] or v["date_tarif"], v["date_tarif"]); f["au"] = max(f["au"] or v["date_tarif"], v["date_tarif"])
+    for o in offres:
+        f = fr.setdefault(o["marque"], {"versions": 0, "du": None, "au": None, "offres": 0, "valides": 0, "expirees": 0, "sans_date": 0})
+        f["offres"] += 1
+        fin = o.get("fin_validite")
+        f["sans_date" if not fin else "expirees" if fin < auj else "valides"] += 1
+    meta["fraicheur"] = [{"marque": k, **v} for k, v in sorted(fr.items())]
+    etat_liens = RACINE / "data" / "liens_etat.json"
+    if etat_liens.exists():
+        meta["liens"] = json.loads(etat_liens.read_text(encoding="utf-8"))
 
     # Évolution par modèle, changements depuis le relevé précédent, flux Atom
     import evolution

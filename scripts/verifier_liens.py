@@ -74,6 +74,11 @@ def main():
     if bloques:
         L += ["## Bloqués pour les robots ou sans réponse (souvent normaux : le lien marche dans un navigateur)", ""]
         L += [f"- {s} {u}" for u, s in sorted(bloques.items())]
+    # résumé publié sur le site (onglet Méthode) : data/liens_etat.json
+    import json
+    (RACINE / "data" / "liens_etat.json").write_text(json.dumps({
+        "date": date.today().isoformat(), "testes": len(res), "ok": ok, "erreurs": len(casses), "bloques": len(bloques),
+        "liste_erreurs": [{"url": u, "statut": str(s)} for u, s in sorted(casses.items())]}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     out = RACINE / "output" / "liens.md"
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
     print(f"{len(res)} liens : {ok} OK, {len(casses)} en erreur, {len(bloques)} bloqués → {out.relative_to(RACINE)}")

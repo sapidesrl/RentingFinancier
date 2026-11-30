@@ -1,0 +1,25 @@
+{
+ "date": "2026-11-30",
+ "testes": 1080,
+ "ok": 874,
+ "erreurs": 4,
+ "bloques": 202,
+ "liste_erreurs": [
+  {
+   "url": "https://fr.nissan.be/cf/vehicules/neufs/leaf",
+   "statut": "500"
+  },
+  {
+   "url": "https://www.bnpparibasfortis.be/en/public/campaign/arval-deal/individuals",
+   "statut": "503"
+  },
+  {
+   "url": "https://www.bnpparibasfortis.be/fr/public/campagne/deal-arval/professionnels",
+   "statut": "503"
+  },
+  {
+   "url": "https://www.bnpparibasfortis.be/fr/public/entrepreneurs/emprunter/prets-professionnels/vehicules/leasing-operationnel",
+   "statut": "503"
+  }
+ ]
+}

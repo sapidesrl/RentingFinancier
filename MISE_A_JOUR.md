@@ -81,7 +81,7 @@ Le push déclenche le workflow GitHub Pages (`.github/workflows/pages.yml`), qui
 - **le 1er de chaque mois** : `scripts/maj_prix.py etat` (offres expirées, prix anciens) + vérification des liens → issue GitHub « Mise à jour mensuelle à faire » avec le rapport ;
 - **chaque lundi** : `scripts/verifier_liens.py` → issue « Liens à vérifier » seulement s'il y a des liens en erreur (404, 410, 5xx, DNS).
 
-Lancer à la main : onglet Actions > « Contrôles automatiques » > *Run workflow*, ou en local `python3 scripts/verifier_liens.py` (résultat dans `output/liens.md`). Les statuts 401/403/429 sont listés à part : beaucoup de constructeurs bloquent les robots alors que le lien marche dans un navigateur (VW, DS, Porsche…).
+Lancer à la main : onglet Actions > « Contrôles automatiques » > *Run workflow*, ou en local `python3 scripts/verifier_liens.py` (résultat dans `output/liens.md`). Le script écrit aussi `data/liens_etat.json`, résumé affiché dans l'onglet Méthode (« Fraîcheur et fiabilité des données ») : à committer après la vérification mensuelle. Les statuts 401/403/429 sont listés à part : beaucoup de constructeurs bloquent les robots alors que le lien marche dans un navigateur (VW, DS, Porsche…).
 
 ## 9. Paramètres fiscaux à revoir
 
@@ -102,6 +102,7 @@ Le site prend automatiquement, pour chaque paramètre annuel, la clé `…_AAAA`
 ## 11. Tests, historique et alertes
 
 - **Tests des calculs** : `node --test tests/*.test.mjs` (TCO, ATN, loyers, comparaison des financements, paramètres fiscaux annuels). Ils tournent à chaque publication : si un test échoue, le site n'est pas mis à jour (onglet Actions de GitHub).
+- **Tests dans Chrome** : `node tests/navigateur.mjs` ouvre le site dans Chrome sans interface (mobile 390 px et ordinateur 1 366 px, français et néerlandais) : erreurs JavaScript, débordement horizontal, contenus clés, profil fiscal, accessibilité de base (images, champs, boutons), poids de la page et rechargement hors ligne. Rapport `output/navigateur.md`, captures `output/captures/`. Ils tournent aussi à chaque publication et la bloquent en cas d'échec.
 - **Historique** : `python3 scripts/maj_prix.py archiver` *avant* la collecte du mois garde l'état précédent dans `output/historique/AAAA-MM-JJ/`. `scripts/evolution.py` (appelé par `build_site.py`) en tire :
   - les courbes « prix d'entrée » et « renting le moins cher » dans la fiche de chaque modèle ;
   - l'encadré « Nouveautés du relevé » (onglet Voitures) ;

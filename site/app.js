@@ -66,7 +66,7 @@ async function charger() {
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initProfil(); initVoitures(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
+  initProfil(); initVoitures(); rendreFraicheur(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
   if (LANG === "nl" && $("#d-lang")) $("#d-lang").value = "nl";
   if ($("#meta-pied")) $("#meta-pied").textContent = $("#meta").textContent;
   initUX();
@@ -1476,6 +1476,20 @@ function rendreProfils(c) {
     l("Coût de l'ATN (17 % rejeté et impôt du dirigeant)", eur(so.atn), "—") +
     `<tr class="total"><th>Coût net</th><td class="n ${so.net === best ? "best" : ""}">${eur(so.net)}</td><td class="n ${ind.net === best ? "best" : ""}">${eur(ind.net)}</td></tr>`;
   $("#t-profils-note").textContent = "Mêmes loyers et frais que ci-dessus. Société : TVA récupérée, impôt des sociétés et déductibilité du calculateur ; ATN de la 1re année, imposé chez le dirigeant au taux marginal saisi ; cotisation CO2 non comprise (dirigeant indépendant). Indépendant : hypothèses de votre profil (bouton en haut de page) ; électricité à domicile comptée sans TVA. Option d'achat non comprise.";
+}
+
+/* ---------------- Fraîcheur et fiabilité des données (onglet Méthode) ---------------- */
+function rendreFraicheur() {
+  const F = S.meta.fraicheur, L = S.meta.liens; if (!F || !$("#fr-table")) return;
+  const k = (v, l, s = "") => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${s ? `<div class="small">${s}</div>` : ""}</div>`;
+  const tot = c => F.reduce((x, f) => x + f[c], 0);
+  const vieux = iso => iso && joursDepuis(iso) > 180;
+  $("#fr-kpis").innerHTML = k(dateFr(S.meta.genere_le), "données générées le") +
+    k(`${nb(tot("valides"))} / ${nb(tot("offres"))}`, "offres de loyer encore valables", `${nb(tot("expirees"))} expirée(s), ${nb(tot("sans_date"))} sans date de fin publiée`) +
+    (L ? k(`${nb(L.ok)} / ${nb(L.testes)}`, "liens sources vérifiés sans erreur", `vérifiés le ${dateFr(L.date)} ; ${nb(L.erreurs)} en erreur, ${nb(L.bloques)} bloqué(s) pour les robots`) : "");
+  $("#fr-table").innerHTML = `<tr><th>Marque</th><th class="n">Versions</th><th>Tarifs</th><th class="n">Offres valables</th><th class="n">Expirées</th><th class="n">Sans date de fin</th></tr>` +
+    F.map(f => `<tr><td><b>${esc(f.marque)}</b></td><td class="n">${nb(f.versions)}</td><td>${f.du ? (f.du === f.au ? dateFr(f.au) : `${dateFr(f.du)} → ${dateFr(f.au)}`) : "—"}${vieux(f.au) ? ' <span class="badge warn">plus de 6 mois</span>' : ""}</td><td class="n">${nb(f.valides)}</td><td class="n">${f.expirees ? `<span class="badge bad">${nb(f.expirees)}</span>` : "0"}</td><td class="n">${nb(f.sans_date)}</td></tr>`).join("") +
+    (L && L.liste_erreurs && L.liste_erreurs.length ? `<tr><td colspan="6" class="small">Liens en erreur : ${L.liste_erreurs.map(e => `${esc(e.statut)} ${lien(e.url, e.url.replace(/^https?:\/\//, "").slice(0, 60))}`).join(" · ")}</td></tr>` : "");
 }
 
 /* ---------------- Navigation et ergonomie ---------------- */

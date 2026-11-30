@@ -1043,9 +1043,46 @@
   "Coût net mensuel de ce renting (Indépendant)": "Maandelijkse nettokost van deze renting (Zelfstandige)",
   "Mêmes loyers et frais que ci-dessus. Société : TVA récupérée, impôt des sociétés et déductibilité du calculateur ; ATN de la 1re année, imposé chez le dirigeant au taux marginal saisi ; cotisation CO2 non comprise (dirigeant indépendant). Indépendant : hypothèses de votre profil (bouton en haut de page) ; électricité à domicile comptée sans TVA. Option d'achat non comprise.": "Dezelfde huurprijzen en kosten als hierboven. Vennootschap: gerecupereerde btw, vennootschapsbelasting en aftrekbaarheid van de rekenmodule; VAA van het 1e jaar, belast bij de bedrijfsleider aan het ingevoerde marginale tarief; CO2-bijdrage niet inbegrepen (zelfstandige bedrijfsleider). Zelfstandige: hypothesen van uw profiel (knop bovenaan); elektriciteit thuis gerekend zonder btw. Aankoopoptie niet inbegrepen.",
   "Coût net/mois : loyer, acompte étalé et services non compris (vos estimations), après TVA récupérée et impôts, selon votre profil (bouton en haut de page). Il permet de comparer renting financier et leasing opérationnel tout compris. Profil Société : il comprend aussi l'impôt du dirigeant et de la société sur l'avantage de toute nature (ATN), ce qui peut le rendre supérieur au loyer. L'option d'achat de fin de contrat n'est pas comprise.": "Nettokost/maand: huur, gespreide voorschot en niet-inbegrepen diensten (uw ramingen), na gerecupereerde btw en belastingen, volgens uw profiel (knop bovenaan). Zo kunt u financiële renting en all-in operationele leasing vergelijken. Profiel Vennootschap: de belasting van de bedrijfsleider en de vennootschap op het voordeel van alle aard (VAA) is inbegrepen, waardoor de nettokost hoger kan zijn dan de huur. De aankoopoptie op het einde van het contract is niet inbegrepen.",
-  "Renting VE Belgique": "Renting EV België"
+  "Renting VE Belgique": "Renting EV België",
+  "Fraîcheur et fiabilité des données": "Actualiteit en betrouwbaarheid van de gegevens",
+  "Chaque mois, les prix et les offres sont relevés à nouveau et tous les liens sources sont testés automatiquement. Un lien « bloqué pour les robots » fonctionne en général dans un navigateur : certains sites refusent les vérifications automatiques.": "Elke maand worden prijzen en aanbiedingen opnieuw opgenomen en worden alle bronlinks automatisch getest. Een link die « geblokkeerd is voor robots » werkt meestal wel in een browser: sommige sites weigeren automatische controles.",
+  "données générées le": "gegevens gegenereerd op",
+  "offres de loyer encore valables": "huuraanbiedingen nog geldig",
+  "liens sources vérifiés sans erreur": "bronlinks zonder fout gecontroleerd",
+  "Marque": "Merk",
+  "Versions": "Versies",
+  "Tarifs": "Tarieven",
+  "Offres valables": "Geldige aanbiedingen",
+  "Expirées": "Verlopen",
+  "Sans date de fin": "Zonder einddatum",
+  "plus de 6 mois": "meer dan 6 maanden",
+  "Liens en erreur :": "Links met fout:"
  },
  "regles": [
+  [
+   "\\bversions · ",
+   "versies · "
+  ],
+  [
+   "expirée\\(s\\), ",
+   "verlopen, "
+  ],
+  [
+   " sans date de fin publiée",
+   " zonder gepubliceerde einddatum"
+  ],
+  [
+   "^vérifiés le ",
+   "gecontroleerd op "
+  ],
+  [
+   " en erreur, ",
+   " met fout, "
+  ],
+  [
+   " bloqué\\(s\\) pour les robots",
+   " geblokkeerd voor robots"
+  ],
   [
    "% de la TVA$",
    "% van de btw"
