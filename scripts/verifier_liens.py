@@ -2,7 +2,7 @@
 
 Usage : python3 scripts/verifier_liens.py [--max N]
 Produit output/liens.md : liens en erreur (404, 410, 5xx, DNS…), liens bloqués pour les robots
-(401/403/429 : à vérifier à la main), et statistiques. Code de sortie 0 dans tous les cas.
+(401/403/429 ou délai dépassé : à vérifier à la main), et statistiques. Code de sortie 0 dans tous les cas.
 """
 import csv
 import sys
@@ -60,8 +60,10 @@ def main():
     liste = sorted(urls)[:n_max] if n_max else sorted(urls)
     with ThreadPoolExecutor(max_workers=12) as ex:
         res = dict(ex.map(tester, liste))
-    casses = {u: s for u, s in res.items() if (isinstance(s, int) and (s in (404, 410) or s >= 500)) or isinstance(s, str)}
-    bloques = {u: s for u, s in res.items() if s in (401, 403, 429)}
+    # Délai dépassé : plusieurs constructeurs (BMW, Mini, Ford…) laissent les robots sans réponse alors que le site marche dans un navigateur.
+    lent = lambda s: isinstance(s, str) and "Timeout" in s
+    casses = {u: s for u, s in res.items() if ((isinstance(s, int) and (s in (404, 410) or s >= 500)) or isinstance(s, str)) and not lent(s)}
+    bloques = {u: s for u, s in res.items() if s in (401, 403, 429) or lent(s)}
     ok = len(res) - len(casses) - len(bloques)
     L = [f"# Vérification des liens – {date.today().strftime('%d/%m/%Y')}", "",
          f"{len(res)} liens testés : {ok} OK, {len(casses)} en erreur, {len(bloques)} bloqués pour les robots (à vérifier à la main).", ""]
@@ -70,7 +72,7 @@ def main():
         L += [f"| {s} | {u} | {'; '.join(sorted(urls[u]))[:200]} |" for u, s in sorted(casses.items())]
         L.append("")
     if bloques:
-        L += ["## Bloqués pour les robots (souvent normaux)", ""]
+        L += ["## Bloqués pour les robots ou sans réponse (souvent normaux : le lien marche dans un navigateur)", ""]
         L += [f"- {s} {u}" for u, s in sorted(bloques.items())]
     out = RACINE / "output" / "liens.md"
     out.write_text("\n".join(L) + "\n", encoding="utf-8")
