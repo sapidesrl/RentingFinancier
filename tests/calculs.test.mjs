@@ -20,6 +20,8 @@ const documentStub = {
   getElementById: id => el(id),
   createElement: () => el("__tmp"),
   body: el("body"),
+  documentElement: { lang: "fr" },
+  addEventListener() {},
 };
 const ctx = vm.createContext({
   document: documentStub, window: {}, location: { hash: "", origin: "", pathname: "/" },

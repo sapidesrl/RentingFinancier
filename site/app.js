@@ -4,13 +4,15 @@
 const TVA = 1.21;
 const COUT_SOC = 1.105; // HTVA + 50 % de TVA non récupérable
 const AUJ = new Date().toISOString().slice(0, 10);
+const LANG = document.documentElement.lang === "nl" ? "nl" : "fr";
+const LOC = LANG === "nl" ? "nl-BE" : "fr-BE";
 const S = { versions: [], offres: [], bornes: [], historique: {}, meta: {}, cmp: new Set(), entretien: [], organismes: [], fiscalite: {}, tco: [] };
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const eur = (v, d = 0) => v == null || isNaN(v) ? "—" : new Intl.NumberFormat("fr-BE", { style: "currency", currency: "EUR", maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
-const nb = (v, d = 0) => v == null || isNaN(v) ? "—" : new Intl.NumberFormat("fr-BE", { maximumFractionDigits: d }).format(v);
+const eur = (v, d = 0) => v == null || isNaN(v) ? "—" : new Intl.NumberFormat(LOC, { style: "currency", currency: "EUR", maximumFractionDigits: d, minimumFractionDigits: d }).format(v);
+const nb = (v, d = 0) => v == null || isNaN(v) ? "—" : new Intl.NumberFormat(LOC, { maximumFractionDigits: d }).format(v);
 const dateFr = iso => iso ? iso.split("-").reverse().join("/") : "";
 const lien = (url, txt = "lien") => url ? `<a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(txt)}</a>` : "";
 const SILHOUETTE = "data:image/svg+xml;utf8," + encodeURIComponent(
@@ -24,8 +26,38 @@ const trans = (c, court = false) => c ? `<span title="${esc(TRANS[c] || c)} (${e
 const TYPES = { renting_financier: "Renting financier", leasing_operationnel: "Leasing opérationnel", leasing_financier: "Leasing financier", credit: "Crédit" };
 const SRC = { liste_pdf: "Liste de prix PDF", configurateur: "Configurateur", page_modele: "Page modèle", page_offre: "Page d'offre", classeur: "Classeur (liste de prix BE)" };
 
+/* ---------------- Traduction (page /nl/) ---------------- */
+async function initI18n() {
+  if (LANG !== "nl") return;
+  let D; try { D = await fetch("data/i18n_nl.json", { cache: "no-cache" }).then(r => r.json()); } catch { return; }
+  const T = D.textes || {}, regles = (D.regles || []).map(([a, b]) => [new RegExp(a, "g"), b]);
+  const tr = s => {
+    const t = s.replace(/\s+/g, " ").trim(); if (!t || !/[A-Za-zÀ-ÿ]{2}/.test(t)) return s;
+    if (T[t] != null) return s.replace(s.trim(), T[t]);
+    let r = s; for (const [re, b] of regles) r = r.replace(re, b); return r;
+  };
+  const SAUTER = new Set(["SCRIPT", "STYLE", "TEXTAREA", "CODE"]);
+  const walk = root => {
+    if (root.nodeType === 3) { const v = tr(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; return; }
+    if (root.nodeType !== 1 || SAUTER.has(root.tagName) || root.closest?.(".notr")) return;
+    for (const a of ["placeholder", "title", "aria-label"]) { const v = root.getAttribute?.(a); if (v) { const w = tr(v); if (w !== v) root.setAttribute(a, w); } }
+    for (const c of [...root.childNodes]) walk(c);
+  };
+  walk(document.body);
+  new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(walk); }).observe(document.body, { childList: true, subtree: true });
+  const lien = $("#lang-switch"); if (lien) lien.addEventListener("click", e => { e.preventDefault(); location.href = lien.href + location.hash; });
+  // <base href="../"> : les ancres internes restent sur la page néerlandaise
+  document.addEventListener("click", e => {
+    const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return;
+    e.preventDefault(); const id = a.getAttribute("href").slice(1);
+    if (["guide", "voitures", "renting", "tco", "bornes", "infos"].includes(id)) onglet(id); else document.getElementById(id)?.scrollIntoView();
+  });
+}
+document.addEventListener("click", e => { const a = e.target.closest?.("#lang-switch"); if (a && LANG === "fr") { e.preventDefault(); location.href = a.href + location.hash; } });
+
 /* ---------------- Chargement ---------------- */
 async function charger() {
+  await initI18n();
   const get = n => fetch(`data/${n}.json`, { cache: "no-cache" }).then(r => r.json());
   [S.versions, S.offres, S.bornes, S.historique, S.meta] = await Promise.all(["versions", "offres", "bornes", "historique", "meta"].map(get));
   [S.entretien, S.organismes, S.fiscalite, S.tco, S.regions] = await Promise.all(["entretien", "organismes", "fiscalite", "tco", "regions"].map(n => get(n).catch(() => n === "fiscalite" ? {} : [])));
@@ -35,13 +67,14 @@ async function charger() {
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
   initVoitures(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
+  if (LANG === "nl" && $("#d-lang")) $("#d-lang").value = "nl";
 }
 
 /* ---------------- Onglets ---------------- */
 function onglet(id) {
   $$(".tabs button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === id));
   $$(".tab").forEach(s => s.hidden = s.id !== `tab-${id}`);
-  history.replaceState(null, "", `#${id}`);
+  history.replaceState(null, "", `${location.pathname}#${id}`);
 }
 $$(".tabs button").forEach(b => b.addEventListener("click", () => onglet(b.dataset.tab)));
 
@@ -1124,7 +1157,7 @@ function remplirGuide() {
     `<tr><th>${L[3]}</th>${ex.map(v => `<td class="n">${eur(atn(v, 5))}${atn(v, 5) === mini ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}</tr>`;
   if ($("#g-atn-ex")) $("#g-atn-ex").innerHTML = tableAtn(["Valeur catalogue TVAC", "ATN 1<sup>re</sup> année (par an)", "soit par mois", "ATN 5<sup>e</sup> année (par an)"]);
   if ($("#g-atn-ex-nl")) $("#g-atn-ex-nl").innerHTML = tableAtn(["Cataloguswaarde incl. btw", "VAA 1<sup>e</sup> jaar (per jaar)", "per maand", "VAA 5<sup>e</sup> jaar (per jaar)"]);
-  const langue = l => { $("#guide-fr").hidden = l !== "fr"; $("#guide-nl").hidden = l !== "nl"; $$(".lang-toggle [data-lang]").forEach(b => b.classList.toggle("ghost", b.dataset.lang !== l)); localStorage.setItem("guide_lang", l); };
+  const langue = l => { if (!$("#guide-nl")) return; $("#guide-fr").hidden = l !== "fr"; $("#guide-nl").hidden = l !== "nl"; $$(".lang-toggle [data-lang]").forEach(b => b.classList.toggle("ghost", b.dataset.lang !== l)); localStorage.setItem("guide_lang", l); };
   $$(".lang-toggle [data-lang]").forEach(b => b.addEventListener("click", () => langue(b.dataset.lang)));
   langue(localStorage.getItem("guide_lang") || ((navigator.language || "").startsWith("nl") ? "nl" : "fr"));
   $$("[data-goto]").forEach(a => a.addEventListener("click", ev => {

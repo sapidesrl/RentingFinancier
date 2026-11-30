@@ -197,6 +197,8 @@ def main():
                       ("historique", historique), ("meta", meta), ("entretien", entretien),
                       ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco), ("regions", regions)):
         (SORTIE / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    import traduire_nl
+    traduire_nl.main()
     print(f"site/data : {len(versions)} versions, {len(offres)} offres, {len(bornes)} bornes, "
           f"{len(historique)} séries d'historique, {len(evol['releves'])} relevé(s), {len(evol['changements']['liste'])} changement(s)")
 
