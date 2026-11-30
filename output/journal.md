@@ -467,3 +467,18 @@ Sur demande de l'utilisateur, ce volet dépasse les sites des marques : sociét�
 - Listes de prix PDF Ford (Explorer, Mustang Mach-E), Citroën (ë-C3 Aircross, ë-C5 Aircross), Jeep Avenger, Alfa Romeo Junior : Chrome bloque les téléchargements automatiques répétés sur ces sites. Il faut autoriser les téléchargements automatiques pour fr.ford.be / nl.ford.be, citroen.be, jeep.be et alfaromeo.be (icône dans la barre d'adresse), puis relancer la collecte de ces marques.
 - 16 lignes du classeur sans prix belge : motorisations non vendues ou non tarifées en Belgique (détail dans les sections de marque ci-dessus) — rien à ajouter tant que les marques ne les proposent pas.
 - Autonomie non relevée : DS N°7 (FWD 230 ch), Opel Grandland 73 kWh, Zeekr 001 Sport Edition, Lotus Emeya 900.
+
+## Reprise après autorisation des téléchargements – 30/11/2026
+
+**Listes de prix PDF récupérées** (dans `sources/`, extraites avec `scripts/pdf_texte.py`) :
+- **Alfa Romeo Junior** : « Tarifs & caractéristiques au 01.01.2026 » (`alfaromeo_junior_2026-11.pdf`). Elettrica 156 ch 54 kWh : Junior 38 700 €, Sprint 39 950 €, Ti 41 450 €, Sport Speciale 42 950 € ; **280 Veloce** 207 kW / 280 ch, 319–334 km : 47 700 € TVAC. Le configurateur (prix du mois, remises comprises) est noté en remarque ; la finition Luna Rossa, absente de la liste, reste au prix du configurateur.
+- **Jeep Avenger** : liste juillet 2026 (MY27), prix au 01/07/2026 : Longitude 36 100 €, Altitude 38 200 €, 85th Anniversary 39 800 €, Summit 40 400 € TVAC ; batterie 54 kWh brute / 51 kWh nette, 389–400 km, chargeur 11 kW.
+- **Citroën ë-C3 Aircross** (tarif AM40 du 01/09/2026) : Comfort Range 44 kWh YOU 26 980 € ; Extended Range 52,8 kWh YOU 29 980 €, PLUS 32 080 €, MAX 34 180 €. BUSINESS, COLLECTION et OUTDOOR, absents de ce tarif, restent au prix du configurateur.
+- **Citroën ë-C5 Aircross** (tarif AM20 du 19/10/2026) : 11 lignes, Comfort Range 213 ch (73,7 kWh nets, 503–520 km) et **Long Range 231 ch** (96,9 kWh nets, 658–680 km, nouvelle motorisation) pour YOU, PLUS, BUSINESS, EMERAUDE, MAX et PRIME.
+- **Ford Explorer** (B26-P36, publication 14/10/2026) : 10 lignes, de Style 58 kWh 43 750 € à Collection AWD 61 050 € TVAC. **Ford Mustang Mach-E** (B26-P18, publication 11/05/2026) : Base RWD 60 150 €, Premium RWD 67 550 €, Premium AWD 73 250 €, GT 82 220 € TVAC.
+  - Le fichier Ford n'a pas pu être enregistré : Chrome l'ouvre dans la visionneuse PDF sans téléchargement. Les montants ont donc été lus dans la visionneuse officielle (zoom), et chaque ligne a été contrôlée par HTVA × 1,21 = TVAC (écart < 0,02 €).
+  - Pour enregistrer les deux PDF : `fr.ford.be/content/dam/guxeu/be/fr_be/documents/pricelist/cars/new-electric-explorer/PL-ford-new_electric_explorer.pdf` et `…/mustang-mach-e/PL-Mustang_Mach_E.pdf`.
+
+**Caractéristiques Volvo et Tesla** (relevées dans Chrome) :
+- **Volvo** : 18 lignes, depuis les pages « Spécifications » de volvocars.com/fr-be (EX30, EX40, EC40, EX60, EX90, ES90) : autonomie combinée, consommation, puissance, 0-100, batterie nominale et temps 10-80 %. La puissance DC indiquée entre parenthèses est celle de la borne de test (ex. « DC 350 kW »), pas celle de la voiture : elle n'est pas reprise comme puissance max. EX30 Cross Country et EX60 Cross Country n'ont pas de page de spécifications sur le site belge.
+- **Tesla** : les 8 lignes Model 3 et Model Y, depuis la section « Caractéristiques » des pages modèle fr_be : autonomie WLTP, 0-100, consommation officielle et Supercharge max. (175 kW pour les versions Standard, 250 kW pour les autres). Tesla ne publie pas la puissance moteur.
