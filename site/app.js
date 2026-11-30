@@ -527,7 +527,7 @@ function rendreRegions() {
   const regs = [["bru", "Bruxelles-Capitale"], ["wal", "Wallonie"], ["fla", "Flandre"]];
   const rubs = [...new Set(R.map(r => r.rubrique))];
   $("#t-regions").innerHTML = `<tr><th>Rubrique (voiture 100 % électrique)</th>${regs.map(([, n]) => `<th>${n}</th>`).join("")}</tr>` +
-    rubs.map(rub => `<tr><th>${esc(rub)}</th>${regs.map(([c]) => { const x = R.find(r => r.code === c && r.rubrique === rub); return `<td class="small">${x ? `<b>${typeof x.valeur === "number" ? eur(x.valeur, 2) : esc(x.valeur)}</b> ${esc(x.unite)}${x.periode ? `<br>${esc(x.periode)}` : ""}${x.regime_societe_leasing ? `<br><i>Sociétés / leasing :</i> ${esc(x.regime_societe_leasing)}` : ""}${x.remarque ? `<br>${esc(x.remarque)}` : ""}<br>${lien(x.url, "source")}` : "—"}</td>`; }).join("")}</tr>`).join("");
+    rubs.map(rub => `<tr><th>${esc(rub)}</th>${regs.map(([c]) => { const x = R.find(r => r.code === c && r.rubrique === rub); return `<td class="small">${x ? `<b>${typeof x.valeur === "number" ? nb(x.valeur, 2) : esc(x.valeur)}</b> ${esc(x.unite)}${x.periode ? `<br>${esc(x.periode)}` : ""}${x.regime_societe_leasing ? `<br><i>Sociétés / leasing :</i> ${esc(x.regime_societe_leasing)}` : ""}${x.remarque ? `<br>${esc(x.remarque)}` : ""}<br>${lien(x.url, "source")}` : "—"}</td>`; }).join("")}</tr>`).join("");
 }
 let SCEN = [];
 function scenarioCourant() {
