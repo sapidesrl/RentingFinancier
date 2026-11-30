@@ -28,7 +28,7 @@ jobs:
         with:
           node-version: "22"
       - name: Tester les calculs (TCO, ATN, financement) – bloque la publication en cas d'erreur
-        run: node --test tests/
+        run: node --test tests/*.test.mjs
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

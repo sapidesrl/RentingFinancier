@@ -1,5 +1,5 @@
 // Tests des calculs du site (TCO, ATN, loyers, comparaison des financements).
-// Lancer : node --test tests/
+// Lancer : node --test tests/*.test.mjs
 // Le script du site est chargé dans un contexte isolé avec un faux DOM minimal.
 import { test } from "node:test";
 import assert from "node:assert/strict";
