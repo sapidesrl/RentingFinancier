@@ -1056,7 +1056,9 @@
   "Expirées": "Verlopen",
   "Sans date de fin": "Zonder einddatum",
   "plus de 6 mois": "meer dan 6 maanden",
-  "Liens en erreur :": "Links met fout:"
+  "Liens en erreur :": "Links met fout:",
+  "Tous les modèles : une page à partager par modèle (prix et offres)": "Alle modellen: een deelbare pagina per model (prijzen en aanbiedingen)",
+  "Page à partager de ce modèle (prix et offres)": "Deelbare pagina van dit model (prijzen en aanbiedingen)"
  },
  "regles": [
   [

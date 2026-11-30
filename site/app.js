@@ -70,6 +70,7 @@ async function charger() {
   if (LANG === "nl" && $("#d-lang")) $("#d-lang").value = "nl";
   if ($("#meta-pied")) $("#meta-pied").textContent = $("#meta").textContent;
   initUX();
+  { const m = HASH_INITIAL.match(/^#modele=(.+)$/); if (m) ouvrirModele(decodeURIComponent(m[1])); } // lien depuis une page de modèle
   if (typeof navigator !== "undefined" && navigator.serviceWorker && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
@@ -180,6 +181,7 @@ function tendance(v) {
   return `<span class="${d > 0 ? "up" : "down"}">${d > 0 ? "▲" : "▼"} ${eur(Math.abs(d))}</span>`;
 }
 
+const slugModele = (marque, modele) => `${marque} ${modele}`.normalize("NFKD").replace(/[^\x00-\x7f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 function ouvrirModele(cle) {
   const m = modeles().find(x => x.cle === cle);
   if (!m) return;
@@ -193,6 +195,7 @@ function ouvrirModele(cle) {
         <h2 style="margin:2px 0 6px">${esc(m.modele)}</h2>
         <p>De <b>${eur(m.min)}</b> à <b>${eur(m.max)}</b> TVAC · ${vs.length} version(s)</p>
         <p>${m.url_page ? `Page de référence : ${lien(m.url_page, m.url_page.replace(/^https?:\/\//, "").slice(0, 70))}` : ""}</p>
+        <p class="small"><a href="${LANG === "nl" ? "nl/modellen" : "modeles"}/${slugModele(m.marque, m.modele)}.html">Page à partager de ce modèle (prix et offres)</a></p>
         <p><button class="btn small ${S.suivis[cle] ? "" : "ghost"}" data-suivre="${esc(cle)}">${S.suivis[cle] ? "★ Modèle suivi" : "☆ Suivre ce modèle"}</button> <span class="small">Vous verrez ses changements de prix et d'offres à votre prochaine visite.</span></p>
       </div>
     </div>
@@ -1596,8 +1599,10 @@ function etiqueterTables() {
 }
 
 /* ---------------- Démarrage ---------------- */
+const HASH_INITIAL = location.hash; // onglet() remplace l'ancre : on garde celle d'arrivée (#modele=…)
 const h = location.hash.slice(1);
 if (["guide", "voitures", "renting", "tco", "bornes", "infos"].includes(h)) onglet(h);
+else if (h.startsWith("modele=")) onglet("voitures");
 else if (!h && !localStorage.getItem("guide_vu")) onglet("guide");
 localStorage.setItem("guide_vu", "1");
 charger().catch(e => { $("#meta").textContent = "Erreur de chargement des données : " + e.message; console.error(e); });

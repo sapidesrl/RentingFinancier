@@ -57,6 +57,8 @@ def main():
         parties[i] = p
     html = "".join(parties)
 
+    # pages fixes des modèles : version néerlandaise
+    html = html.replace('href="modeles/"', 'href="nl/modellen/"')
     # 3) langue, base des liens relatifs, lien vers la version française
     html = html.replace('<html lang="fr">', '<html lang="nl">', 1)
     html = html.replace("<head>", '<head>\n<base href="../">', 1)

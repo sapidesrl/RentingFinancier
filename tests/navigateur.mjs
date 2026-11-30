@@ -55,7 +55,7 @@ setTimeout(() => { console.error("Délai dépassé (5 min) : arrêt"); try { pro
 const echecs = [], lignes = [];
 const verif = (cond, msg) => { if (!cond) echecs.push(msg); return cond; };
 
-async function ouvrir(nom, { largeur, hauteur, mobile }, url, profilFiscal) {
+async function ouvrir(nom, { largeur, hauteur, mobile }, url, profilFiscal, attendre = "#grid-modeles .card") {
   const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
   const { sessionId: s } = await cdp("Target.attachToTarget", { targetId, flatten: true });
   const erreurs = [];
@@ -74,7 +74,7 @@ async function ouvrir(nom, { largeur, hauteur, mobile }, url, profilFiscal) {
   const js = async expr => { const r = await cdp("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }, s); if (r.exceptionDetails) throw new Error(`${nom} : ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`); return r.result.value; };
   if (profilFiscal) { await cdp("Page.navigate", { url: BASE }, s); await dormir(300); await js(`localStorage.setItem("profil", ${JSON.stringify(JSON.stringify(profilFiscal))}); 1`); }
   await cdp("Page.navigate", { url }, s);
-  for (let i = 0; i < 100; i++) { await dormir(150); if (await js(`document.querySelectorAll("#grid-modeles .card").length`).catch(() => 0) > 0) break; }
+  for (let i = 0; i < 100; i++) { await dormir(150); if (await js(`document.querySelectorAll(${JSON.stringify(attendre)}).length`).catch(() => 0) > 0) break; }
   await dormir(400);
   const capture = async n => { const { data } = await cdp("Page.captureScreenshot", { format: "png" }, s); writeFileSync(join(CAPT, `${nom}-${n}.png`), Buffer.from(data, "base64")); };
   return { s, js, erreurs, capture, fermer: () => cdp("Target.closeTarget", { targetId }) };
@@ -127,6 +127,31 @@ for (const [vue, dim] of Object.entries(VUES)) for (const langue of ["fr", "nl"]
   res.erreurs = P.erreurs.filter(e => !/net::ERR_BLOCKED_BY_CLIENT|Failed to load resource/.test(e));
   verif(res.erreurs.length === 0, `${nom} : erreurs JavaScript : ${res.erreurs.join(" | ").slice(0, 400)}`);
   lignes.push(res); await P.fermer();
+}
+
+// pages fixes des modèles (sans JavaScript) et lien vers l'application
+for (const [vue, dim] of Object.entries(VUES)) for (const chemin of ["modeles/", "modeles/volkswagen-id-polo.html", "nl/modellen/", "nl/modellen/tesla-model-y.html"]) {
+  const nom = `page-${vue}-${chemin.replace(/[^a-z0-9]+/g, "-").replace(/-$/, "")}`;
+  const P = await ouvrir(nom, dim, BASE + chemin, null, "h1");
+  const r = await P.js(`({ h1: document.querySelector("h1")?.textContent.trim(), lignes: document.querySelectorAll("table tr").length, liens: document.querySelectorAll(".liste-modeles a").length,
+    deb: document.documentElement.scrollWidth - innerWidth, sansAlt: [...document.querySelectorAll("img")].filter(i => !i.hasAttribute("alt")).length,
+    appli: document.querySelector('a.btn[href*="#modele="]')?.getAttribute("href") || null, lang: document.documentElement.lang })`);
+  verif(r.h1, `${nom} : pas de titre h1`);
+  verif(r.deb <= 1, `${nom} : débordement horizontal de ${r.deb} px`);
+  verif(r.sansAlt === 0, `${nom} : image sans texte alternatif`);
+  verif(r.lang === (chemin.startsWith("nl/") ? "nl" : "fr"), `${nom} : langue incorrecte`);
+  if (chemin.endsWith("/")) verif(r.liens >= 100, `${nom} : index incomplet (${r.liens} modèles)`);
+  else verif(r.lignes >= 2 && r.appli, `${nom} : tableau des prix ou lien vers l'application manquant`);
+  if (vue === "mobile") await P.capture("page");
+  lignes.push({ nom, ...r }); await P.fermer();
+}
+// lien « #modele= » : la fiche du modèle s'ouvre dans l'application
+{
+  const P = await ouvrir("lien-modele", VUES.ordinateur, BASE + "#modele=" + encodeURIComponent("Volkswagen|ID. Polo"));
+  await dormir(300);
+  const r = await P.js(`({ ouvert: document.querySelector("#dlg-modele").open, titre: document.querySelector("#dlg-contenu h2")?.textContent })`);
+  verif(r.ouvert && r.titre === "ID. Polo", `lien #modele= : fiche non ouverte (${JSON.stringify(r)})`);
+  lignes.push({ nom: "lien-modele", ...r }); await P.fermer();
 }
 
 // profil indépendant : bouton, coût net sur les cartes

@@ -216,6 +216,9 @@ def main():
         (SORTIE / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     import traduire_nl
     traduire_nl.main()
+    import pages_modeles
+    n_pages = pages_modeles.generer(versions, offres)
+    print(f"site/modeles et site/nl/modellen : {n_pages} pages de modèle par langue, sitemap.xml")
     print(f"site/data : {len(versions)} versions, {len(offres)} offres, {len(bornes)} bornes, "
           f"{len(historique)} séries d'historique, {len(evol['releves'])} relevé(s), {len(evol['changements']['liste'])} changement(s)")
 
