@@ -226,10 +226,14 @@ function brancherSimuler(racine) {
   $$("[data-sim]", racine).forEach(b => b.onclick = () => {
     const o = S.offres[+b.dataset.sim];
     const prix = prixOffre(o);
+    // Acompte publié seulement en % (ex. Renault) : converti sur le prix de référence.
+    const acPct = (o.remarque || "").match(/acompte (\d+(?:[.,]\d+)?) ?%/i);
+    const acompte = o.acompte_htva != null ? o.acompte_htva : acPct && prix ? Math.round(prix * parseFloat(acPct[1].replace(",", ".")) / 100) : "";
     ajouterDevis({
       organisme: o.organisme || o.marque, vehicule: `${o.marque} ${o.modele} – ${o.version}`, prix_htva: prix,
-      duree: o.duree_mois || 60, acompte: o.acompte_htva || 0, loyer: o.loyer_htva || 0,
+      duree: o.duree_mois || 60, acompte, loyer: o.loyer_htva || 0,
       oa_pct: o.oa_pct ?? "", oa_eur: "", frais: 0, source: o.url_source,
+      note: [acPct && o.acompte_htva == null ? `acompte calculé (${acPct[1]} %)` : "", o.oa_pct == null ? "OA non publiée : à compléter" : "", acompte === "" ? "acompte inconnu" : ""].filter(Boolean).join(" ; "),
     });
     $("#dlg-modele").open && $("#dlg-modele").close();
     onglet("renting"); $("#simulateur").scrollIntoView({ behavior: "smooth" });
@@ -270,6 +274,7 @@ function tauxImplicite(pv, acompte, loyer, n, oa) {
 }
 function calculDevis(d) {
   const prix = +d.prix_htva || 0, n = +d.duree || 0, ac = +d.acompte || 0, l = +d.loyer || 0, fr = +d.frais || 0;
+  const oaConnue = (d.oa_eur !== "" && d.oa_eur != null) || (d.oa_pct !== "" && d.oa_pct != null);
   const oa = d.oa_eur !== "" && d.oa_eur != null ? +d.oa_eur : prix * (+d.oa_pct || 0) / 100;
   const rec = +$("#s-tva").value, coefTva = 1 + 0.21 * (1 - rec);
   const actu = (+$("#s-actu").value || 0) / 100, rm = (1 + actu) ** (1 / 12) - 1;
@@ -278,7 +283,7 @@ function calculDevis(d) {
   return {
     oa, loyers, sansOA, avecOA, netTva: avecOA * coefTva, va: va * coefTva,
     taux: tauxImplicite(prix - fr, ac, l, n, oa), surcout: prix ? avecOA - prix : null,
-    oaPct: prix ? oa / prix * 100 : null,
+    oaPct: prix && oaConnue ? oa / prix * 100 : null, oaConnue,
   };
 }
 function rendreSim() {
@@ -293,7 +298,10 @@ function rendreSim() {
        ["Total avec rachat, TVA non récupérée incluse", "netTva", eur], ["Coût actualisé (TVA non récupérée incluse)", "va", eur],
        ["Surcoût vs prix du véhicule", "surcout", eur], ["Taux implicite annuel", "taux", x => x == null ? "—" : nb(x, 2) + " %"]]
       .map(([lbl, k, f]) => { const b = best(k); return `<tr><th>${lbl}</th>${res.map(r => `<td class="n ${r[k] === b && res.length > 1 && ["netTva", "va", "taux", "surcout"].includes(k) ? "best" : ""}">${f(r[k])}</td>`).join("")}</tr>`; }).join("")}
-    <tr><th>Remarques</th>${res.map((r, i) => `<td class="small">${r.oaPct != null && r.oaPct <= 15 ? "OA ≤ 15 % : plutôt un leasing financier. " : ""}${DEVIS[i].source ? lien(DEVIS[i].source, "offre source") : ""}</td>`).join("")}</tr>`;
+    <tr><th>Remarques</th>${res.map((r, i) => `<td class="small">${[
+      !r.oaConnue ? "⚠ OA inconnue : saisissez-la pour un calcul juste." : r.oaPct != null && r.oaPct <= 15 ? "OA ≤ 15 % : plutôt un leasing financier." : "",
+      r.surcout != null && r.surcout < 0 ? "⚠ Total inférieur au prix du véhicule : vérifiez acompte, OA et prix (données incomplètes ?)." : "",
+      esc(DEVIS[i].note || ""), DEVIS[i].source ? lien(DEVIS[i].source, "offre source") : ""].filter(Boolean).join("<br>")}</td>`).join("")}</tr>`;
   $$("#t-sim input").forEach(inp => inp.addEventListener("change", () => {
     const d = DEVIS[+inp.dataset.i]; d[inp.dataset.k] = inp.type === "number" ? (inp.value === "" ? "" : +inp.value) : inp.value;
     sauverDevis(); rendreSim();
