@@ -242,7 +242,10 @@ function brancherSimuler(racine) {
 function prixOffre(o) {
   // Prix de référence HTVA si présent dans la remarque de l'offre, sinon prix catalogue de la version du classeur.
   const m = (o.remarque || "").match(/prix (?:catalogue|net|d'action|de vente)[^0-9]{0,40}([\d.]+,\d{2}|[\d.]{4,})\s*€/i);
-  if (m) return +m[1].replace(/\./g, "").replace(",", ".");
+  if (m) {
+    const s = m[1];
+    return s.includes(",") ? +s.replace(/\./g, "").replace(",", ".") : /\.\d{2}$/.test(s) ? +s : +s.replace(/\./g, "");
+  }
   const v = S.versions.filter(v => v.ligne && v.ligne === o.ligne).sort((a, b) => a.prix_htva - b.prix_htva)[0];
   return v ? v.prix_htva : "";
 }
