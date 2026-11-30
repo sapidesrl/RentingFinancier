@@ -1341,6 +1341,8 @@ function rendreIndependant() {
   $("#gi-note").innerHTML = `Kilomètres par an : <b>${nb(q.kmPro)}</b> professionnels, <b>${nb(X.kmDt)}</b> domicile-lieu de travail, <b>${nb(X.kmPriv)}</b> privés.<br>` +
     `Part professionnelle pour la TVA : <b>${nb(X.proTva * 100)} %</b> ; pour les frais réels à l'impôt : <b>${nb(X.proIpp * 100)} %</b>.<br>` +
     (X.depasse ? `<span class="badge relance">attention</span> Les km professionnels et domicile-lieu de travail dépassent le total.<br>` : "") +
+    (q.lieu !== "aucun" && q.jours < 40 ? `<span class="badge relance">attention</span> Moins de 40 jours par an au même endroit : ce n'est pas un lieu de travail fixe. Choisissez « aucun » et comptez ces trajets dans les km professionnels.<br>` : "") +
+    (q.lieu !== "aucun" && q.dist > 100 ? `<span class="badge relance">attention</span> Plus de 100 km (aller simple) : au-delà, le forfait n'est en principe pas admis (OECCBB). À vérifier avec votre comptable.<br>` : "") +
     (X.deductible ? `Pour 100 € de frais déductibles, l'indépendant économise <b>${eur(X.pour100, 2)}</b> d'impôt et de cotisations (contre 20 ou 25 € pour une société).` : "");
 }
 function rendreRechargeGuide() {

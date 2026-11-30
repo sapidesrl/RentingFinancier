@@ -492,15 +492,27 @@
       <label>Huurprijzen en kosten met btw, excl. btw (€/jaar) <input type="number" id="gi-ht" value="8000" step="500"></label>
       <label>Kosten zonder btw: verzekering, belastingen (€/jaar) <input type="number" id="gi-sans" value="1200" step="100"></label>
       <label>Kilometers per jaar (totaal) <input type="number" id="gi-km" value="20000" step="1000" min="0"></label>
-      <label>Vaste werkplaats (minstens 40 dagen per jaar) <select id="gi-lieu"><option value="aucun">geen (ik ga naar mijn klanten)</option><option value="fixe">kantoor, werkplaats of praktijk buiten de woning</option><option value="client">bij eenzelfde klant</option></select></label>
+      <label>Vaste werkplaats (minstens 40 dagen per jaar) <select id="gi-lieu"><option value="aucun">geen: minder dan 40 dagen op dezelfde plaats</option><option value="fixe">kantoor, werkplaats of praktijk buiten de woning</option><option value="client">op dezelfde plaats bij een klant, 40 dagen of meer</option></select></label>
       <label>waarvan beroeps-km (klanten, leveranciers; zonder ritten naar de vaste werkplaats) <input type="number" id="gi-kmpro" value="14000" step="500" min="0"></label>
       <label>Afstand woning-vaste werkplaats, enkele rit (km) <input type="number" id="gi-dist" value="10" step="1" min="0"></label>
-      <label>Dagen met ritten naar de vaste werkplaats per jaar <input type="number" id="gi-jours" value="200" step="10" min="0"></label>
+      <label>Aanwezigheidsdagen op de vaste werkplaats per jaar (40 of meer) <input type="number" id="gi-jours" value="200" step="10" min="0"></label>
       <label>Methode voor de btw <select id="gi-meth"><option value="registre">rittenregister</option><option value="semi">semi-forfaitaire formule</option><option value="forfait">forfait van 35 %</option></select></label>
       <label>Wagen gekocht of in renting genomen in <select id="gi-an"><option value="2026">2026 (of vroeger)</option><option value="2027">2027</option><option value="2028">2028</option></select></label>
       <label>Btw <select id="gi-assuj"><option value="1">btw-plichtige met recht op aftrek</option><option value="0">geen recht op aftrek (vrijstellingsregeling, vrijgestelde activiteit)</option></select></label>
       <label>Opcentiemen van uw gemeente (%) <input type="number" id="gi-comm" value="7" step="0.1"></label>
     </div>
+    <details class="legende">
+      <summary>Vaste werkplaats: hoe kiezen?</summary>
+      <ul>
+        <li>Een <b>vaste werkplaats</b> is eenzelfde plaats waar u minstens <b>40 dagen per jaar</b>werkt, al dan niet opeenvolgend. De ritten tussen uw woning en die plaats worden afgetrokken aan het forfait van € 0,15/km; al uw andere beroepsritten aan de werkelijke kosten.</li>
+        <li>Men telt <b>aanwezigheidsdagen</b>, geen sessies: meerdere sessies op dezelfde dag op dezelfde plaats tellen als één dag.</li>
+        <li>Men telt <b>per plaats</b>, niet per klant: elk adres van een klant telt afzonderlijk.</li>
+        <li><b>Minder dan 40 dagen</b> op dezelfde plaats: kies « geen ». Uw ritten naar uw klanten zijn dan beroepsverplaatsingen, aan de werkelijke kosten.</li>
+        <li><b>40 dagen of meer</b> bij eenzelfde klant, bijvoorbeeld één bezoek per week (ongeveer 50 dagen): kies « op dezelfde plaats bij een klant ». Het forfait geldt dan in de inkomstenbelasting, maar voor de btw blijven die ritten beroepsritten: de vestiging van een klant is nooit een werkplaats (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/a3fd23cf-1017-4fc1-a8cc-99041b69dcea" target="_blank" rel="noopener">circulaire 36/2015</a>, n° 100).</li>
+        <li>Meerdere vaste werkplaatsen in het jaar: voer hun gemiddelde afstand (enkele rit) en het totale aantal dagen in.</li>
+        <li>Beperkingen: de 40-dagenregel komt uit een <a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/7b8cc41e-c83f-4b09-b4ab-76aea9e6e3fa" target="_blank" rel="noopener">circulaire van 2007</a> die voor werknemers geschreven is; volgens de<a href="https://blog.oeccbb.be/fr/article/deplacements-domiciletravail-en-2026-la-fin-progressive-du-forfait-de-015-km-pour-les-vehicules-thermiques/29929" target="_blank" rel="noopener">Orde van accountants</a>past de administratie ze ook toe op zelfstandigen, met een maximale afstand van 100 km (enkele rit). Geen enkele tekst regelt regelmatige bezoeken aan de woning van eenzelfde klant: laat dat geval bevestigen door uw boekhouder.</li>
+      </ul>
+    </details>
     <div class="table-wrap"><table class="data" id="gi-table"></table></div>
     <p class="small" id="gi-note"></p>
     <p class="small">Barema's: dezelfde als voor de berekening van de bedrijfsleider (personenbelasting inkomsten 2026, RSVZ-bijdragen 2026). Sociale bijdragen: de berekening geeft de <b>definitieve</b>bijdragen, berekend op de inkomsten van hetzelfde jaar; u betaalt eerst voorlopige bijdragen op uw inkomsten van drie jaar geleden, die nadien worden geregulariseerd (<a href="https://www.inasti.be/fr/faq/combien-de-cotisations-sociales-dois-je-payer" target="_blank" rel="noopener">RSVZ</a>). De persoonlijke belastingverminderingen (pensioensparen, dienstencheques…) hangen meestal niet af van het inkomen: ze veranderen de besparing dankzij de wagen niet, tenzij ze bijna uw hele belasting wegwerken. Vereenvoudigingen: werkelijke kosten (geen forfaitaire kosten), sociale bijdragen afgetrokken in het jaar waarin ze verschuldigd zijn, 21 % btw op huurprijzen en kosten. Controleer met uw boekhouder.</p>
@@ -579,6 +591,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>

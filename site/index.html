@@ -491,15 +491,27 @@
       <label>Loyers et frais soumis à la TVA, HTVA (€/an) <input type="number" id="gi-ht" value="8000" step="500"></label>
       <label>Frais sans TVA : assurance, taxes (€/an) <input type="number" id="gi-sans" value="1200" step="100"></label>
       <label>Kilomètres par an (total) <input type="number" id="gi-km" value="20000" step="1000" min="0"></label>
-      <label>Lieu de travail fixe (au moins 40 jours par an) <select id="gi-lieu"><option value="aucun">aucun (je vais chez mes clients)</option><option value="fixe">bureau, atelier ou cabinet hors du domicile</option><option value="client">chez un même client</option></select></label>
+      <label>Lieu de travail fixe (au moins 40 jours par an) <select id="gi-lieu"><option value="aucun">aucun : moins de 40 jours au même endroit</option><option value="fixe">bureau, atelier ou cabinet hors du domicile</option><option value="client">au même endroit chez un client, 40 jours ou plus</option></select></label>
       <label>dont km professionnels (clients, fournisseurs ; hors trajets vers le lieu fixe) <input type="number" id="gi-kmpro" value="14000" step="500" min="0"></label>
       <label>Distance domicile-lieu de travail fixe, aller simple (km) <input type="number" id="gi-dist" value="10" step="1" min="0"></label>
-      <label>Jours de trajet vers le lieu fixe par an <input type="number" id="gi-jours" value="200" step="10" min="0"></label>
+      <label>Jours de présence au lieu fixe par an (40 ou plus) <input type="number" id="gi-jours" value="200" step="10" min="0"></label>
       <label>Méthode pour la TVA <select id="gi-meth"><option value="registre">registre des trajets</option><option value="semi">formule semi-forfaitaire</option><option value="forfait">forfait de 35 %</option></select></label>
       <label>Voiture achetée ou prise en renting en <select id="gi-an"><option value="2026">2026 (ou avant)</option><option value="2027">2027</option><option value="2028">2028</option></select></label>
       <label>TVA <select id="gi-assuj"><option value="1">assujetti avec droit à déduction</option><option value="0">pas de droit à déduction (franchise, activité exemptée)</option></select></label>
       <label>Centimes additionnels de votre commune (%) <input type="number" id="gi-comm" value="7" step="0.1"></label>
     </div>
+    <details class="legende">
+      <summary>Lieu de travail fixe : comment choisir ?</summary>
+      <ul>
+        <li>Un <b>lieu de travail fixe</b> est un même endroit où vous travaillez au moins <b>40 jours par an</b>, consécutifs ou non. Les trajets entre votre domicile et ce lieu sont déduits au forfait de 0,15 €/km ; tous vos autres trajets professionnels le sont aux frais réels.</li>
+        <li>On compte des <b>jours de présence</b>, pas des séances : plusieurs séances le même jour au même endroit comptent pour un jour.</li>
+        <li>On compte <b>par endroit</b>, pas par client : chaque adresse d'un client se compte séparément.</li>
+        <li><b>Moins de 40 jours</b> au même endroit : choisissez « aucun ». Vos trajets vers vos clients sont alors des déplacements professionnels, aux frais réels.</li>
+        <li><b>40 jours ou plus</b> chez un même client, par exemple une visite par semaine (environ 50 jours) : choisissez « au même endroit chez un client ». Le forfait s'applique alors à l'impôt, mais en TVA ces trajets restent professionnels : l'établissement d'un client n'est jamais un lieu de travail (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/a3fd23cf-1017-4fc1-a8cc-99041b69dcea" target="_blank" rel="noopener">circulaire 36/2015</a>, n° 100).</li>
+        <li>Plusieurs lieux fixes dans l'année : entrez leur distance moyenne (aller simple) et le nombre total de jours.</li>
+        <li>Limites : la règle des 40 jours vient d'une <a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/7b8cc41e-c83f-4b09-b4ab-76aea9e6e3fa" target="_blank" rel="noopener">circulaire de 2007</a> écrite pour les salariés ; selon l'<a href="https://blog.oeccbb.be/fr/article/deplacements-domiciletravail-en-2026-la-fin-progressive-du-forfait-de-015-km-pour-les-vehicules-thermiques/29929" target="_blank" rel="noopener">Ordre des experts-comptables</a>, l'administration l'applique aussi aux indépendants, avec une distance maximale de 100 km (aller simple). Aucun texte ne règle les visites régulières au domicile d'un même client : faites valider ce cas par votre comptable.</li>
+      </ul>
+    </details>
     <div class="table-wrap"><table class="data" id="gi-table"></table></div>
     <p class="small" id="gi-note"></p>
     <p class="small">Barèmes : les mêmes que pour le calcul du dirigeant (IPP revenus 2026, cotisations INASTI 2026). Cotisations sociales : le calcul donne les cotisations <b>définitives</b>, calculées sur les revenus de l'année même ; vous payez d'abord des cotisations provisoires sur vos revenus d'il y a trois ans, régularisées ensuite (<a href="https://www.inasti.be/fr/faq/combien-de-cotisations-sociales-dois-je-payer" target="_blank" rel="noopener">INASTI</a>). Les réductions d'impôt personnelles (épargne-pension, titres-services…) ne dépendent pour la plupart pas du revenu : elles ne changent pas l'économie due à la voiture, sauf si elles effacent presque tout votre impôt. Simplifications : frais réels (pas de frais forfaitaires), cotisations sociales déduites l'année où elles sont dues, TVA à 21 % sur les loyers et frais. Vérifiez avec votre comptable.</p>
@@ -578,6 +590,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=31"></script>
+<script src="app.js?v=32"></script>
 </body>
 </html>
