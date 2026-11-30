@@ -784,6 +784,11 @@ function preremplirTco(nouveau) {
     else { $("#t-mode").value = "taux"; $("#t-loyer").value = ""; $("#t-acompte").value = 0; S.tcoOffre = null; }
     $("#t-catval").value = Math.round(v.prix_tvac || v.prix_htva * TVA);
     const op = offreOperationnelle(v); S.opOffre = op;
+    if (op && $("#f-op-assur")) { // services inclus d'après le texte publié de l'offre
+      const r = `${op.remarque || ""} ${op.version || ""}`.toLowerCase();
+      $("#f-op-ent").checked = /entretien/.test(r); $("#f-op-pneus").checked = /pneu/.test(r);
+      $("#f-op-assur").checked = /assurance|\brc\b|perfecta/.test(r) && !/assurance (non comprise|en option)/.test(r); $("#f-op-taxes").checked = /tax|tmc/.test(r);
+    }
     if ($("#f-op-loyer")) { $("#f-op-loyer").value = op ? op.loyer_htva : ""; $("#f-op-loyer").title = op ? `offre publiée : ${op.organisme || op.marque} – ${op.version_offre || op.version || ""} (${op.duree_mois || "?"} mois)` : "aucune offre de leasing opérationnel publiée pour ce modèle"; }
     $("#t-conso").value = v.conso_kwh_100km || 17;
     $("#t-conso").title = v.conso_kwh_100km ? "consommation WLTP officielle" : "consommation non publiée : 17 kWh/100 km (hypothèse)";
@@ -959,8 +964,9 @@ function comparerFinancements(c) {
   const lo = mk("lo", "Leasing opérationnel"), lop = val("#f-op-loyer");
   if (lop == null) { lo.ok = false; lo.fin_lbl = "saisissez le loyer d'un devis"; }
   else {
-    const incE = $("#f-op-ent").checked, incP = $("#f-op-pneus").checked;
-    const exclu = (incE ? T.ent : 0) + (incP ? T.pneus : 0); const exclTva = exclu * vnr;
+    const incE = $("#f-op-ent").checked, incP = $("#f-op-pneus").checked, incA = !!$("#f-op-assur")?.checked, incT = !!$("#f-op-taxes")?.checked;
+    const exclTva = ((incE ? T.ent : 0) + (incP ? T.pneus : 0)) * vnr; // l'assurance et les taxes ne portent pas de TVA
+    const exclu = (incE ? T.ent : 0) + (incP ? T.pneus : 0) + (incA ? T.assur : 0) + (incT ? T.taxes : 0);
     lo.manque = [incE && !T.ent ? "l'entretien" : "", incP && !T.pneus ? "les pneus" : ""].filter(Boolean);
     for (let t = 1; t <= n; t++) { lo.cash[t] += lop * (1 + vnr); lo.ded[t] += lop * (1 + vnr) * deduc; }
     lo.fin = lop * n * (1 + vnr); frais(lo, exclu + exclTva); lo.fin_lbl = "restitution de la voiture"; lo.fin_mt = 0;

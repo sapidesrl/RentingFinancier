@@ -205,7 +205,7 @@
     <p class="hint">Zelfde wagen, zelfde looptijd, zelfde kilometers en zelfde kosten (energie, belastingen, verzekering, CO2-bijdrage) als hierboven. Het VAA van de bestuurder hangt niet af van de financieringsformule. De bedragen zijn excl. btw, niet-recupereerbare btw inbegrepen.</p>
     <div class="calc" id="f-params">
       <label>Operationele leasing: huur excl. btw/maand (offerte) <input type="number" id="f-op-loyer" step="5" placeholder="in te vullen"></label>
-      <div class="fchk">Inbegrepen in deze huur:<label class="inline"><input type="checkbox" id="f-op-ent" checked> onderhoud</label><label class="inline"><input type="checkbox" id="f-op-pneus" checked> banden</label><span class="small">verzekering apart gerekend</span></div>
+      <div class="fchk">Inbegrepen in deze huur:<label class="inline"><input type="checkbox" id="f-op-ent" checked> onderhoud</label><label class="inline"><input type="checkbox" id="f-op-pneus" checked> banden</label><label class="inline"><input type="checkbox" id="f-op-assur"> verzekering</label><label class="inline"><input type="checkbox" id="f-op-taxes"> belastingen</label><span class="small">aangevinkt volgens het gekozen gepubliceerde aanbod; controleer ze met uw offerte</span></div>
       <label>Krediet: jaarlijkse rentevoet (%) <input type="number" id="f-cr-taux" step="0.1" value="5"></label>
       <label>Krediet: eigen inbreng (€) <input type="number" id="f-cr-apport" step="500" value="0"></label>
       <label>Afschrijving van de wagen (jaren) <input type="number" id="f-amort" step="1" min="1" value="5"></label>
@@ -527,6 +527,6 @@
 <footer class="wrap foot">
   Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>

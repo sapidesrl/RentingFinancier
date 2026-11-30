@@ -204,7 +204,7 @@
     <p class="hint">Même véhicule, même durée, mêmes kilomètres et mêmes frais (énergie, taxes, assurance, cotisation CO2) que ci-dessus. L'ATN du conducteur ne dépend pas de la formule de financement. Les montants sont HTVA, TVA non récupérable comprise.</p>
     <div class="calc" id="f-params">
       <label>Leasing opérationnel : loyer HTVA/mois (devis) <input type="number" id="f-op-loyer" step="5" placeholder="à saisir"></label>
-      <div class="fchk">Inclus dans ce loyer :<label class="inline"><input type="checkbox" id="f-op-ent" checked> entretien</label><label class="inline"><input type="checkbox" id="f-op-pneus" checked> pneus</label><span class="small">assurance comptée à part</span></div>
+      <div class="fchk">Inclus dans ce loyer :<label class="inline"><input type="checkbox" id="f-op-ent" checked> entretien</label><label class="inline"><input type="checkbox" id="f-op-pneus" checked> pneus</label><label class="inline"><input type="checkbox" id="f-op-assur"> assurance</label><label class="inline"><input type="checkbox" id="f-op-taxes"> taxes</label><span class="small">cochées selon l'offre publiée retenue ; vérifiez-les avec votre devis</span></div>
       <label>Crédit : taux annuel (%) <input type="number" id="f-cr-taux" step="0.1" value="5"></label>
       <label>Crédit : apport (€) <input type="number" id="f-cr-apport" step="500" value="0"></label>
       <label>Amortissement de la voiture (années) <input type="number" id="f-amort" step="1" min="1" value="5"></label>
@@ -526,6 +526,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=24"></script>
+<script src="app.js?v=25"></script>
 </body>
 </html>

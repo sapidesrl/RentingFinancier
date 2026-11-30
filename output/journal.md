@@ -548,3 +548,51 @@ Objectif : une seule voiture par image, au format horizontal, de préférence d�
   - prix des voitures en stock (« stock deals ») ;
   - Volvo DC max (non publié) ;
   - temps 10-80 % Tesla (non publié).
+
+## Sociétés de leasing belges – 30/11/2026
+
+Demande : relever les offres publiées par les sociétés de leasing connues en Belgique. Sources : sites belges officiels uniquement. Aucun formulaire envoyé, aucune connexion.
+
+**Constat général** : les loueurs indépendants (Ayvens, Arval, Alphabet, Leasys, Athlon) ne publient **que du leasing opérationnel** tout compris, avec assurance, taxes, entretien et pneus. Aucun ne publie de loyer en **renting financier**.
+- Le renting financier publié vient des captives des marques (D'Ieteren Lease, BMW FS, Mercedes FS, Stellantis FS, Alpha Credit/Mobilize, Toyota FS), déjà relevées marque par marque.
+- Les banques (KBC, Belfius, ING, BNP Paribas Fortis, Crelan, Beobank) proposent le renting financier sur devis seulement.
+- Les offres ajoutées sont toutes typées `leasing_operationnel`. Le comparateur de financement les utilise comme « loyer opérationnel publié ».
+
+| Organisme | Lignes | Source | Conditions | Validité |
+|---|---|---|---|---|
+| Ayvens (Axus SA), ex-LeasePlan/ALD | 406 | catalogue Business Lease : API publique de la page `ayvens.com/api2/cars/queries/carCatalog`, 1 743 versions électriques, copie dans `sources/ayvens_business_ev_2026-11-30.tsv` | 72 mois, 10 000 km/an, sans acompte | relevé le 30/11/2026 ; prix garanti 30 jours sur devis |
+| Arval Belgium SA | 17 | `arval.be` (offres PME) et campagne BNP Paribas Fortis | 60 mois, 10 000 km/an, avec ou sans prépaiement de 3 000 € | Autumn Deals du 14/09 au 18/12/2026 ; stock |
+| Alphabet Belgium | 5 | page « stock & deals » (Black Friday) | 60 mois, 10 000 km/an, prix indicatifs | 23/11 – 06/12/2026 |
+| Leasys Belgium | 25 | liste des offres `leasys.com/be/francais/offres` | 60 mois, 50 000 km au total, sans apport | non précisée (voir ci-dessous) |
+
+**Ayvens**
+- Pour chaque motorisation du classeur, je garde la version la moins chère (181 motorisations rattachées).
+- Les autres versions des modèles du site sont regroupées par motorisation, sans `ligne_classeur` (225 lignes).
+- Rattachement :
+  - automatique, par nom du modèle, batterie, kW, transmission et codes (60/85/85x, 200/250/250+, P5/P8, xDrive40…), puis vérifié ligne par ligne ;
+  - pour les versions Stellantis configurables, je me fonde sur la puissance en ch (e-3008 210 = 73 kWh, 230 = 97 kWh, 325 = Dual Motor ; e-208 136 = 50 kWh, 156 = 54 kWh) ;
+  - les cas ambigus (Volvo « Single Motor », Inster Standard Range, ID.4 GTX…) ne sont pas rattachés.
+- Non repris :
+  - utilitaires et camionnettes ;
+  - modèles absents du site : EQE SUV, XPENG G9, Geely, Suzuki, Mazda, Lancia, Abarth, Subaru, NIO, etc. (environ 100 versions).
+
+**Arval**
+- 6 lignes Autumn Deals Mercedes (GLA 200, GLB 200, C 300 4MATIC), avec et sans prépaiement.
+- 6 lignes pour le canal BNP Paribas Fortis / Fintro, moins chères (GLA 495 €, GLB 519 €, C 569 € avec prépaiement), réservées aux clients professionnels de la banque.
+- 5 véhicules électriques en stock.
+- Petit écart : la page Autumn Deals affiche 534 € (GLB) et 584 € (C), la liste des offres 535 € et 585 €. Je retiens la liste.
+- Exclus : Mercedes C 300 e Break (hybride rechargeable), Mitsubishi Grandis et Audi Q3 (thermiques).
+
+**Alphabet**
+- 5 voitures électriques. Le Ford Transit Custom (utilitaire) est exclu.
+- Le CX-6e (Mazda) est hors du site, et le Countryman E n'est pas rattaché au classeur.
+
+**Leasys**
+- Validité **non affichée** sur la liste. La seule mention légale lisible (Leapmotor T03) indique « valable jusqu'au 31-08-2025 » : ces offres sont donc peut-être périmées et à confirmer par devis.
+- La plupart des cartes n'ont pas de page détaillée.
+
+**Rien à reprendre**
+- **Athlon** : les « Lease Deals » électriques ne donnent qu'une remise supplémentaire (500 à 2 000 €), sans loyer, et ont expiré le 26/06/2026.
+- **KBC Autolease, Belfius Car Lease/Auto Lease, ING Lease, Crelan, Beobank** : aucun loyer publié par modèle, seulement des formules sur devis.
+- **D'Ieteren Lease** : pas de site d'offres propre ; ses loyers (renting financier et « Location Long Terme ») sont publiés sur les pages Business de VW, Audi, Škoda et Cupra, déjà dans le fichier.
+- **Toyota FS** : la liste des offres professionnelles (bZ4X 359 €, Urban Cruiser 309 €, C-HR+ 329 €, bZ4X Touring 409 €, « valable du 01.11.2026 au 30.11.2026 ») contredit les fiches (319, 319, 399, 499 €) et les mentions légales (renting financier, offre valable jusqu'au 31/07/2026). Rien n'est repris à cause de ces contradictions ; à relire à la mise à jour de décembre.

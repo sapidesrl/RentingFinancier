@@ -123,6 +123,15 @@ test("leasing opérationnel : entretien et pneus inclus ne sont pas comptés deu
   proche(lo.fin, 700 * 60 * (1 + 0.21 * 0.5), 0.05);
 });
 
+test("leasing opérationnel tout compris : assurance et taxes incluses retirées des frais (sans TVA)", () => {
+  const P = P0(), T_ = T.simuler(P).T;
+  el("f-op-assur").checked = true; el("f-op-taxes").checked = true;
+  const lo = comparer(P, { "f-op-loyer": "700" }).F.find(f => f.cle === "lo");
+  el("f-op-assur").checked = false; el("f-op-taxes").checked = false;
+  const lo0 = comparer(P, { "f-op-loyer": "700" }).F.find(f => f.cle === "lo");
+  proche(lo0.autres - lo.autres, T_.assur + T_.taxes, 0.05);
+});
+
 test("renting : option levée seulement si la revente dépasse l'option", () => {
   const oa = 40000 * 0.2;
   const haut = comparer(P0({ revente: oa + 5000 })).F.find(f => f.cle === "rf");

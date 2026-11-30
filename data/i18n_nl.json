@@ -852,7 +852,10 @@
   "Shell": "Shell",
   "Volkswagen Insurance (VW, Audi, Škoda, Cupra)": "Volkswagen Insurance (VW, Audi, Škoda, Cupra)",
   "boutique BMW": "BMW-webshop",
-  "boutique Tesla Belgique": "Tesla-webshop België"
+  "boutique Tesla Belgique": "Tesla-webshop België",
+  "assurance": "verzekering",
+  "taxes": "belastingen",
+  "cochées selon l'offre publiée retenue ; vérifiez-les avec votre devis": "aangevinkt volgens het gekozen gepubliceerde aanbod; controleer ze met uw offerte"
  },
  "regles": [
   [
