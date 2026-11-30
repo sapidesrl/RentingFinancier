@@ -439,12 +439,13 @@ function entretienPourDuree(e, n) {
   if (!e || e.periodicite !== "total" || e.duree_mois === n) return e;
   return S.entretien.find(x => x.fournisseur === e.fournisseur && x.produit === e.produit && x.modeles === e.modeles && x.km_an === e.km_an && x.duree_mois === n) || null;
 }
-function simuler(P, n = P.n, forcerTaux = false) {
+function simuler(P, n = P.n, forcerTaux = false, autoEntretien = false) {
   const prix = P.v.prix_htva, oa = prix * P.oaPct / 100;
   const calc = forcerTaux || P.mode === "taux";
   const loyer = calc ? loyerCalcule(prix, P.ac, oa, n, P.taux) : P.loyer;
-  const e = P.entManuel != null ? null : entretienPourDuree(P.entSel, n);
-  const entM = P.entManuel != null ? P.entManuel : e ? entretienMensuelHtva(e, n) || 0 : (P.entSel && n !== P.n ? null : 0);
+  let e = P.entManuel != null ? null : entretienPourDuree(P.entSel, n);
+  if (!e && P.entManuel == null && autoEntretien) e = formulesPour(P.v.marque, P.v.modele).find(x => x.prix != null && (!x.km_an || x.km_an === P.km) && (x.periodicite !== "total" || x.duree_mois === n)) || null;
+  const entM = P.entManuel != null ? P.entManuel : e ? entretienMensuelHtva(e, n) || 0 : ((P.entSel && n !== P.n) || autoEntretien ? null : 0);
   const coefs = COEF_AGE(), atnMin = fisc("atn_min_an_2026", 0), atnPct = fisc("atn_pct_ev", 4) / 100;
   const fiscOk = P.deduc != null && P.isoc != null;
   const annees = [];
@@ -467,8 +468,8 @@ function simuler(P, n = P.n, forcerTaux = false) {
     annees.push({ y, m, fin, ent, pneus, assur, taxes, energie, tvaNr, co2, tco1, coef, atnCalc: atnCalc * m / 12, atnBrut, atnMinApplique: atnMin > atnCalc, atn, impotConducteur: atn * P.marginal, contrib: P.contrib * m, nonDeduc, atnTax, tco2, tco3 });
   }
   const tot = k => annees.reduce((a, x) => a + (x[k] || 0), 0);
-  const T = {}; ["fin", "ent", "pneus", "assur", "taxes", "energie", "tvaNr", "co2", "tco1", "atn", "impotConducteur", "contrib", "nonDeduc", "atnTax", "tco2", "tco3"].forEach(k => T[k] = tot(k));
-  return { n, loyer, calc, oa, entM, entIncomplet: entM == null, annees, T, fiscOk };
+  const T = {}; ["fin", "ent", "pneus", "assur", "taxes", "energie", "tvaNr", "co2", "tco1", "atnCalc", "atnBrut", "atn", "impotConducteur", "contrib", "nonDeduc", "atnTax", "tco2", "tco3"].forEach(k => T[k] = tot(k));
+  return { n, loyer, calc, oa, entM, entForm: e, entIncomplet: entM == null, annees, T, fiscOk };
 }
 function calculTco() {
   const P = parametresTco(); if (!P) return null;
@@ -504,17 +505,17 @@ function rendreTco() {
   $("#t-atn").innerHTML = `<tr><th></th>${R.annees.map(a => `<th class="n">Année ${a.y}</th>`).join("")}<th class="n">Total</th></tr>` +
     `<tr><th>Coefficient d'âge</th>${R.annees.map(a => `<td class="n">${nb(a.coef * 100)} %</td>`).join("")}<td></td></tr>` +
     L("ATN calculé (catalogue × 6/7 × 4 % × âge)", "atnCalc") +
-    `<tr><th>ATN retenu (minimum légal appliqué ?)</th>${R.annees.map(a => `<td class="n">${eur(a.atnBrut)}${a.atnMinApplique ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}<td></td></tr>` +
+    `<tr><th>ATN retenu (minimum légal appliqué ?)</th>${R.annees.map(a => `<td class="n">${eur(a.atnBrut)}${a.atnMinApplique ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}<td class="n"><b>${eur(R.T.atnBrut)}</b></td></tr>` +
     L("− contribution personnelle", "contrib") + L("ATN imposable du conducteur", "atn") + L(`Impôt estimé du conducteur (${nb(P.marginal * 100)} %)`, "impotConducteur") +
     (R.fiscOk ? L(`Employeur : impôt sur la part rejetée (${nb(P.atnRej * 100)} %)`, "atnTax") : "");
   $("#t-atn-note").innerHTML = `ATN = valeur catalogue (TVAC, options comprises, remises non déduites) × 6/7 × ${nb(fisc("atn_pct_ev", 4))} % (électrique) × coefficient d'âge ; minimum légal ${eur(fisc("atn_min_an_2026", 0))}/an en 2026 (appliqué aussi aux années suivantes faute de valeur publiée). La contribution personnelle du conducteur est déduite de l'ATN. L'impôt du conducteur est une estimation au taux marginal saisi (cotisations sociales non comprises).`;
   // Comparaison 3-4-5-6 ans
-  const D = [36, 48, 60, 72].map(n => ({ n, R: simuler(P, n, n !== P.n || P.mode === "taux") }));
+  const D = [36, 48, 60, 72].map(n => ({ n, R: simuler(P, n, n !== P.n || P.mode === "taux", true) }));
   const best = f => Math.min(...D.map(d => f(d)).filter(x => x != null && isFinite(x)));
   const ligne = (lbl, f, fmt = x => eur(x)) => { const b = best(f); return `<tr><th>${lbl}</th>${D.map(d => { const x = f(d); return `<td class="n ${x === b ? "best" : ""}">${x == null || !isFinite(x) ? "—" : fmt(x)}</td>`; }).join("")}</tr>`; };
   $("#t-durees").innerHTML = `<tr><th></th>${D.map(d => `<th class="n">${d.n / 12} ans</th>`).join("")}</tr>` +
     `<tr><th>Loyer mensuel HTVA</th>${D.map(d => `<td class="n">${eur(d.R.loyer)}${d.R.calc ? "" : " <span class='badge'>devis</span>"}</td>`).join("")}</tr>` +
-    `<tr><th>Entretien €/mois</th>${D.map(d => `<td class="n">${d.R.entIncomplet ? "<span class='small'>pas de prix publié pour cette durée</span>" : eur(d.R.entM, 2)}</td>`).join("")}</tr>` +
+    `<tr><th>Entretien €/mois</th>${D.map(d => `<td class="n">${d.R.entIncomplet ? "<span class='small'>pas de prix publié pour cette durée et ce kilométrage</span>" : eur(d.R.entM, 2) + (d.R.entForm ? `<br><span class="small">${esc(d.R.entForm.produit)}</span>` : "")}</td>`).join("")}</tr>` +
     ligne("TCO1 par mois", d => d.R.T.tco1 / d.n) + ligne("TCO2 par mois", d => d.R.fiscOk ? d.R.T.tco2 / d.n : null) + ligne("TCO3 par mois", d => d.R.fiscOk ? d.R.T.tco3 / d.n : null) +
     ligne("TCO1 par km", d => d.R.T.tco1 / (P.km * d.n / 12), x => eur(x, 3)) +
     ligne("TCO1 total", d => d.R.T.tco1) + `<tr><th>Option d'achat en fin de contrat</th>${D.map(d => `<td class="n">${eur(d.R.oa)}</td>`).join("")}</tr>` +
