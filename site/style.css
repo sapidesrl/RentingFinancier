@@ -471,3 +471,8 @@ input:disabled, select:disabled { opacity: .45; cursor: not-allowed; }
   .top h1, .top.compact h1 { padding-right: 96px; }
   html[data-profil="independant"] #profil-btn { background: var(--accent); color: var(--on-accent); }
 }
+/* tableau des offres : défilement dans son cadre (en-tête figé), jamais de débordement de la page */
+@media (min-width: 701px) {
+  .table-wrap:has(#t-offres) { overflow: auto; max-height: min(78vh, 900px); }
+  #t-offres tr.entete th, #t-offres tr:first-child th { top: 0; }
+}
