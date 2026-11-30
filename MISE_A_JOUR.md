@@ -114,3 +114,14 @@ Le site prend automatiquement, pour chaque paramètre annuel, la clé `…_AAAA`
 - `python3 scripts/surveiller_listes.py` lit l'en-tête (date de modification, taille) de chaque PDF de prix cité comme source et le compare à `data/listes_prix_etat.json`. Résultat dans `output/listes.md` ; chaque lundi, le workflow « Contrôles » ouvre une issue « Nouvelle liste de prix détectée » s'il y a du nouveau.
 - La plupart des sites de marques (Mercedes, Peugeot, Citroën, Jeep, Alfa Romeo, Ford) bloquent les robots : depuis GitHub, seules les listes Nissan sont vérifiables. Pour les autres, demander à Claude Code « vérifie les listes de prix » : il ouvre la page d'accueil de chaque marque dans Chrome, lit l'en-tête des PDF du même site (`fetch(url, {method: "HEAD"})`), écrit un fichier `url <TAB> statut <TAB> Last-Modified <TAB> taille`, puis lance `python3 scripts/surveiller_listes.py --importer fichier.tsv`. Le script signale les fichiers modifiés depuis la dernière collecte (`_collecte`).
 - Après la mise à jour mensuelle : `python3 scripts/surveiller_listes.py --maj` mémorise le nouvel état et la date de collecte.
+
+## 13. Version néerlandaise
+
+- `site/nl/index.html` est **généré** par `scripts/traduire_nl.py` (appelé par `build_site.py`) à partir de `site/index.html` et du dictionnaire `data/i18n_nl.json` : ne pas l'éditer à la main.
+- Après une modification de texte dans `site/index.html`, lancer `python3 scripts/build_site.py` : les textes fixes sans traduction sont listés dans `output/i18n_manquants.md`. Ajoutez-les dans `data/i18n_nl.json` → `textes`.
+- Les textes générés par `app.js` sont traduits à l'affichage : correspondance exacte dans `textes`, sinon les règles `regles` (expressions régulières JavaScript, appliquées dans l'ordre). Les données (noms de versions, remarques des sources) restent dans la langue de la source.
+
+## 14. Dossier de décision, calculateurs du guide
+
+- Bouton « 📄 Dossier de décision » (onglet TCO) : document imprimable / PDF avec la synthèse, les hypothèses, les tableaux, la comparaison des financements, l'ATN, les devis et les sources.
+- Calculateurs : recharge (guide 10 et onglet Bornes « Panneaux solaires »), voiture de société ou rémunération du dirigeant (guide 12), électrique ou thermique (guide 13). Les paramètres (IPP, INASTI, forfait CREG, taxes d'assurance…) sont dans `data/fiscalite.csv` : à revoir en janvier (barèmes 2027) et à chaque trimestre (forfait CREG).

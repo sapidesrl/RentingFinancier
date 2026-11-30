@@ -521,3 +521,30 @@ Objectif : une seule voiture par image, au format horizontal, de préférence d�
   - flux Atom `flux.xml` ;
   - modèles suivis ;
   - vue flotte.
+
+## Lot « 2, 3, données, décision, néerlandais » – 30/11/2026
+
+- **Nouvelles listes de prix** : `scripts/surveiller_listes.py`, avec le contrôle du lundi.
+  - Depuis GitHub, seules 3 listes sur 29 sont vérifiables (Nissan) : les autres sites bloquent les robots.
+  - Les 26 autres sont contrôlées dans Chrome avec `--importer`.
+  - Premier contrôle : **la liste Peugeot 2008 a été modifiée le 30/11/2026 à 13 h 14 (GMT)**, après notre relevé du 1er novembre ; elle est à relire lors de la mise à jour de décembre.
+- **Dossier de décision** imprimable (onglet TCO) et lien « ✉ demander le prix » pour les formules d'entretien non publiées.
+- **Caractéristiques complétées** :
+  - Škoda (18 lignes, configurateur : kW, 0-100, consommation ; le temps « jusqu'à 80 % » est en remarque, car le niveau de départ n'est pas précisé) ;
+  - listes PDF Alfa, Citroën, Ford, Jeep, Mercedes GLA et Nissan (24 lignes) ;
+  - Toyota (10-80 % par modèle).
+  - Non repris : le DC 30 kW de l'ë-C3 Urban Range, qui est une option payante.
+- **Calculateurs** :
+  - panneaux solaires et recharge remboursée par l'employeur : circulaire 2024/C/77, forfait CREG, compteur de classe B, ONSS jusqu'à fin 2026 ; aucun texte officiel sur le solaire ;
+  - voiture de société ou rémunération du dirigeant : IPP 2026, INASTI 2026, taux réduit ISOC (minimum de rémunération et ATN ≤ 20 %, secondaire).
+- **Bornes** : 17 offres publiées ajoutées (Kia/Pluginvest, Hyundai/Eneco, BMW, KBC Autolease/50five, Ayvens, Frank Energie). Écartés : la fourchette Easee (pays non confirmé) et l'ordre de grandeur Arval de 2024.
+- **Repères publiés** :
+  - assurance : aucune prime publiée ; taxe de 9,6 % depuis le 01/07/2026 et cotisation INAMI de 10 % ; le chiffre de « 24 % » n'est pas confirmé ;
+  - pneus : packs Tesla et BMW ;
+  - tarifs publics des cartes de recharge.
+- **Version néerlandaise complète** du site (`/nl/`) : 850 textes fixes et 196 règles pour les textes générés. Les données restent dans la langue de la source.
+- **Reste à faire** :
+  - caractéristiques Porsche (DC, 10-80), MG, BYD, Lotus, Leapmotor, Cupra par version, Opel, Mini, Zeekr ;
+  - prix des voitures en stock (« stock deals ») ;
+  - Volvo DC max (non publié) ;
+  - temps 10-80 % Tesla (non publié).
