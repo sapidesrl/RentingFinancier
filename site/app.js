@@ -399,12 +399,18 @@ function preremplirTco(nouveau) {
     const o = offrePour(v);
     if (o) { $("#t-mode").value = "loyer"; $("#t-loyer").value = o.loyer_htva; $("#t-acompte").value = o.acompte_htva || 0; if (o.oa_pct) $("#t-oa").value = o.oa_pct; if (o.duree_mois && [36, 48, 60].includes(o.duree_mois)) $("#t-duree").value = o.duree_mois; S.tcoOffre = o; }
     else { $("#t-mode").value = "taux"; $("#t-loyer").value = ""; $("#t-acompte").value = 0; S.tcoOffre = null; }
-    $("#t-conso").value = v.conso_kwh_100km || "";
+    $("#t-conso").value = v.conso_kwh_100km || 17;
+    $("#t-conso").title = v.conso_kwh_100km ? "consommation WLTP officielle" : "consommation non publiée : 17 kWh/100 km (hypothèse)";
   }
-  const fs = formulesPour(v.marque, v.modele);
-  const pertinentes = fs.filter(e => !e.km_an || e.km_an === km);
-  $("#t-entretien").innerHTML = `<option value="">— saisie manuelle —</option>` + pertinentes.map(e => `<option value="${e.id}">${esc(e.fournisseur)} – ${esc(e.produit)}${e.km_an ? " – " + nb(e.km_an) + " km/an" : ""} (${eur(entretienMensuelHtva(e, +$("#t-duree").value), 2)}/mois HTVA)</option>`).join("");
-  if (pertinentes.length) $("#t-entretien").value = pertinentes[0].id;
+  const n = +$("#t-duree").value;
+  const chiffre = e => e.prix != null && (!e.km_an || e.km_an === km) && (!e.duree_mois || e.periodicite !== "total" || e.duree_mois === n);
+  const fs = formulesPour(v.marque, v.modele).filter(chiffre);
+  const autres = S.entretien.filter(chiffre).filter(e => !fs.includes(e));
+  const opt = e => `<option value="${e.id}">${esc(e.fournisseur)} – ${esc(e.produit)}${e.modeles && e.modeles !== "*" ? " (" + esc(e.modeles.replace(/\|/g, ", ")) + ")" : ""}${e.km_an ? " – " + nb(e.km_an) + " km/an" : ""}${e.duree_mois ? " – " + e.duree_mois + " mois" : ""} : ${eur(entretienMensuelHtva(e, n), 2)}/mois HTVA</option>`;
+  $("#t-entretien").innerHTML = `<option value="">— saisie manuelle / aucune —</option>` +
+    (fs.length ? `<optgroup label="Formules publiées pour ${esc(v.marque)}">${fs.map(opt).join("")}</optgroup>` : "") +
+    (autres.length ? `<optgroup label="Autres marques (pour comparaison)">${autres.map(opt).join("")}</optgroup>` : "");
+  $("#t-entretien").value = fs.length ? fs[0].id : "";
   rendreTco();
 }
 function calculTco() {
