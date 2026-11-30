@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Voitures électriques – prix et offres de renting en Belgique : changements</title>
+  <id>https://sapidesrl.github.io/RentingFinancier/flux.xml</id>
+  <link href="https://sapidesrl.github.io/RentingFinancier/"/>
+  <link rel="self" href="https://sapidesrl.github.io/RentingFinancier/flux.xml"/>
+  <updated>2026-11-30T06:00:00Z</updated>
+  <entry>
+    <id>https://sapidesrl.github.io/RentingFinancier/#maj-2026-11-30</id>
+    <title>Relevé du 2026-11-30 : pas de changement détecté par rapport au relevé précédent (premier relevé)</title>
+    <updated>2026-11-30T06:00:00Z</updated>
+    <link href="https://sapidesrl.github.io/RentingFinancier/"/>
+  </entry>
+</feed>

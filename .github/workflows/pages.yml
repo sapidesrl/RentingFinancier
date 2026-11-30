@@ -24,6 +24,11 @@ jobs:
           python-version: "3.12"
       - name: Générer les données du site
         run: python scripts/build_site.py
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Tester les calculs (TCO, ATN, financement) – bloque la publication en cas d'erreur
+        run: node --test tests/
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

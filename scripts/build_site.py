@@ -187,13 +187,18 @@ def main():
         "dates_tarif": sorted({v["date_tarif"] for v in versions if v["date_tarif"]}),
     }
 
+    # Évolution par modèle, changements depuis le relevé précédent, flux Atom
+    import evolution
+    rel = evolution.releves()
+    evol = {"modeles": evolution.series_modeles(rel), "changements": evolution.changements(rel), "releves": [r[0] for r in rel]}
     SORTIE.mkdir(parents=True, exist_ok=True)
-    for nom, data in (("versions", versions), ("offres", offres), ("bornes", bornes),
+    evolution.flux_atom(evol["changements"], RACINE / "site" / "flux.xml")
+    for nom, data in (("versions", versions), ("offres", offres), ("bornes", bornes), ("evolution", evol),
                       ("historique", historique), ("meta", meta), ("entretien", entretien),
                       ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco), ("regions", regions)):
         (SORTIE / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"site/data : {len(versions)} versions, {len(offres)} offres, {len(bornes)} bornes, "
-          f"{len(historique)} séries d'historique")
+          f"{len(historique)} séries d'historique, {len(evol['releves'])} relevé(s), {len(evol['changements']['liste'])} changement(s)")
 
 
 if __name__ == "__main__":

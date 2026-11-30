@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=13">
+<link rel="stylesheet" href="style.css?v=14">
 </head>
 <body>
 <header class="top">
@@ -56,6 +56,8 @@
         <li><b>4 roues motrices (« AWD », 4MOTION, quattro, xDrive, 4MATIC, Dual Motor)</b> : deux moteurs, un par essieu. Plus de puissance et de motricité (neige, remorque), mais plus cher et un peu moins d'autonomie.</li>
       </ul>
     </details>
+    <div id="suivis-banner"></div>
+    <details id="nouveautes" class="nouveautes"></details>
     <div id="grid-modeles" class="grid"></div>
   </section>
 
@@ -275,7 +277,7 @@
       <li><b>Prévoir</b> la recharge à domicile : <a href="#bornes" data-goto="bornes">onglet Bornes de recharge</a>.</li>
     </ol>
     <nav class="sommaire">Sommaire :
-      <a href="#g-formules">Les formules</a> · <a href="#g-renting">Pourquoi le renting financier</a> · <a href="#g-fiscal">Avantages fiscaux</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">ATN</a> · <a href="#g-optim">Optimiser prix et mensualité</a> · <a href="#g-offre">Lire une offre</a> · <a href="#g-check">Avant de signer</a> · <a href="#g-fin">Fin de contrat</a> · <a href="#g-glossaire">Glossaire</a>
+      <a href="#g-formules">Les formules</a> · <a href="#g-renting">Pourquoi le renting financier</a> · <a href="#g-fiscal">Avantages fiscaux</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">ATN</a> · <a href="#g-optim">Optimiser prix et mensualité</a> · <a href="#g-offre">Lire une offre</a> · <a href="#g-check">Avant de signer</a> · <a href="#g-fin">Fin de contrat</a> · <a href="#g-recharge">Recharge</a> · <a href="#g-exemple">Exemple chiffré</a> · <a href="#g-glossaire">Glossaire</a>
     </nav>
 
     <h2 id="g-formules">1. Les façons de financer une voiture de société</h2>
@@ -372,7 +374,22 @@
     <h2 id="g-fin">9. En fin de contrat : lever l'option ou restituer ?</h2>
     <p>Comparez l'option d'achat à la valeur de marché de la voiture à ce moment (offre de reprise d'un garage, cote du marché). Si la voiture vaut plus que l'option, la lever puis la garder ou la revendre crée une valeur pour la société ; sinon, restituez-la si le contrat le permet. Saisissez votre estimation dans le champ « valeur de revente » du calculateur : il chiffre le gain ou la perte.</p>
 
-    <h2 id="g-glossaire">10. Glossaire</h2>
+    <h2 id="g-recharge">10. Recharge : combien coûtent 100 km ?</h2>
+    <p>Le coût de l'énergie dépend surtout de l'endroit où vous rechargez. À domicile, l'employeur rembourse le conducteur au forfait par kWh publié chaque trimestre ; au bureau, la société paie son propre tarif ; sur une borne publique, le prix par kWh est en général bien plus élevé.</p>
+    <div class="calc" id="g-rc">
+      <label>Consommation de la voiture (kWh/100 km, WLTP) <input type="number" id="g-rc-conso" value="17" step="0.1"></label>
+      <label>Région du domicile <select id="g-rc-reg"><option value="bru">Bruxelles</option><option value="wal">Wallonie</option><option value="fla">Flandre</option></select></label>
+      <label>Tarif du bureau (€/kWh HTVA, votre contrat) <input type="number" id="g-rc-bur" value="0.25" step="0.01"></label>
+      <label>Borne publique (€/kWh TVAC, votre fournisseur) <input type="number" id="g-rc-pub" value="0.55" step="0.01"></label>
+    </div>
+    <div class="table-wrap"><table class="data" id="g-rc-table"></table></div>
+    <p class="small">Le forfait de remboursement du domicile vient de <code>data/fiscalite.csv</code> (source CREG / SPF Finances) ; les tarifs du bureau et des bornes publiques sont des exemples à remplacer par les vôtres. La consommation réelle dépasse souvent la valeur WLTP en hiver et sur autoroute.</p>
+
+    <h2 id="g-exemple">11. Exemple chiffré pas à pas</h2>
+    <p>Exemple calculé avec la voiture et les hypothèses actuellement choisies dans le <a href="#tco" data-goto="tco">calculateur TCO</a> (changez-les là-bas, cet exemple suit).</p>
+    <ol class="criteres" id="g-ex"></ol>
+
+    <h2 id="g-glossaire">12. Glossaire</h2>
     <dl class="glossaire">
       <dt>HTVA / TVAC</dt><dd>Hors TVA / TVA comprise (21 %).</dd>
       <dt>Valeur catalogue</dt><dd>Prix officiel TVAC avec options, sans remise ; sert au calcul de l'ATN.</dd>
@@ -430,6 +447,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=17"></script>
+<script src="app.js?v=18"></script>
 </body>
 </html>

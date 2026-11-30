@@ -29,10 +29,12 @@ async function charger() {
   const get = n => fetch(`data/${n}.json`, { cache: "no-cache" }).then(r => r.json());
   [S.versions, S.offres, S.bornes, S.historique, S.meta] = await Promise.all(["versions", "offres", "bornes", "historique", "meta"].map(get));
   [S.entretien, S.organismes, S.fiscalite, S.tco, S.regions] = await Promise.all(["entretien", "organismes", "fiscalite", "tco", "regions"].map(n => get(n).catch(() => n === "fiscalite" ? {} : [])));
+  S.evolution = await get("evolution").catch(() => ({ modeles: {}, changements: { liste: [] }, releves: [] }));
+  try { S.suivis = JSON.parse(localStorage.getItem("suivis") || "{}"); } catch { S.suivis = {}; }
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initVoitures(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
+  initVoitures(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
 }
 
 /* ---------------- Onglets ---------------- */
@@ -93,7 +95,7 @@ function rendreVoitures() {
     return `<article class="card" data-cle="${esc(m.cle)}" tabindex="0">
       <div class="img">${img(m.url_image, `${m.marque} ${m.modele}`)}</div>
       <div class="body">
-        <span class="marque">${esc(m.marque)}</span>
+        <span class="marque">${esc(m.marque)}${S.suivis && S.suivis[m.cle] ? ' <span class="suivi" title="Modèle suivi">★</span>' : ""}</span>
         <span class="nom">${esc(m.modele)}</span>
         <span class="prix">dès <b>${eur(m.vmin)}</b> TVAC</span>
         <span class="meta">${eur(m.vmin / TVA)} HTVA · coût société ${eur(m.vmin / TVA * COUT_SOC)}</span>
@@ -136,6 +138,7 @@ function ouvrirModele(cle) {
         <h2 style="margin:2px 0 6px">${esc(m.modele)}</h2>
         <p>De <b>${eur(m.min)}</b> à <b>${eur(m.max)}</b> TVAC · ${vs.length} version(s)</p>
         <p>${m.url_page ? `Page de référence : ${lien(m.url_page, m.url_page.replace(/^https?:\/\//, "").slice(0, 70))}` : ""}</p>
+        <p><button class="btn small ${S.suivis[cle] ? "" : "ghost"}" data-suivre="${esc(cle)}">${S.suivis[cle] ? "★ Modèle suivi" : "☆ Suivre ce modèle"}</button> <span class="small">Vous verrez ses changements de prix et d'offres à votre prochaine visite.</span></p>
       </div>
     </div>
     <div class="table-wrap"><table class="data">
@@ -151,14 +154,80 @@ function ouvrirModele(cle) {
         <td class="small">${lien(v.url_source, SRC[v.type_source] || v.type_source)}<br><span title="${esc(v.remarque)}">ⓘ</span></td>
         <td>${tendance(v)}</td></tr>`).join("")}
     </table></div>
+    <h2>Évolution</h2>${evolutionModele(cle)}
     ${offres.length ? `<h2>Offres de loyer publiées</h2>${tableOffres(offres)}` : `<p class="hint">Aucune offre de loyer publiée relevée pour ce modèle.</p>`}
     <h2>Formules d'entretien (5 000 à 25 000 km/an)</h2>${tableEntretien(formulesPour(m.marque, m.modele), true)}
     <p><button class="btn small" data-tco="${esc(cle)}">Calculer le TCO de ce modèle</button></p>`;
+  $$("#dlg-contenu [data-suivre]").forEach(b => b.addEventListener("click", () => { basculerSuivi(cle); ouvrirModele(cle); }));
   $$("#dlg-contenu [data-tco]").forEach(b => b.addEventListener("click", () => { $("#dlg-modele").close(); ouvrirTco(vs[0].id); }));
   $$("#dlg-contenu [data-devis]").forEach(b => b.addEventListener("click", () => { $("#dlg-modele").close(); ouvrirDemande({ version: +b.dataset.devis }); }));
   $$("#dlg-contenu [data-cmp]").forEach(b => b.addEventListener("click", () => { basculerCmp(+b.dataset.cmp); ouvrirModele(cle); }));
   brancherSimuler($("#dlg-contenu"));
   const d = $("#dlg-modele"); if (!d.open) d.showModal();
+}
+
+/* ---------------- Évolution, suivi des modèles, nouveautés ---------------- */
+function courbe(points, fmt, titre) {
+  const W = 330, H = 130, g = 36, d = 10, b = 22;
+  const xs = points.map(p => Date.parse(p[0])), ys = points.map(p => p[1]);
+  let y0 = Math.min(...ys), y1 = Math.max(...ys); if (y0 === y1) { y0 *= 0.95; y1 *= 1.05; }
+  const pad = (y1 - y0) * 0.15; y0 -= pad; y1 += pad;
+  const X = t => g + (xs.length > 1 ? (t - xs[0]) / (xs[xs.length - 1] - xs[0]) : 0.5) * (W - g - d);
+  const Y = v => d + (1 - (v - y0) / (y1 - y0)) * (H - d - b);
+  const grille = [y0 + (y1 - y0) * 0.2, y0 + (y1 - y0) * 0.8].map(v => `<line x1="${g}" x2="${W - d}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${g - 4}" y="${Y(v) + 3}" class="ax" text-anchor="end">${esc(fmt(v).replace(/\s?€/, ""))}</text>`).join("");
+  const ligne = points.map((p, i) => `${X(xs[i])},${Y(p[1])}`).join(" ");
+  const pts = points.map((p, i) => `<g class="pt"><circle cx="${X(xs[i])}" cy="${Y(p[1])}" r="4" class="mk"/><circle cx="${X(xs[i])}" cy="${Y(p[1])}" r="12" class="hit"><title>${dateFr(p[0])} : ${fmt(p[1])}</title></circle></g>`).join("");
+  const dates = [points[0], points[points.length - 1]].map((p, i) => `<text x="${X(Date.parse(p[0]))}" y="${H - 6}" class="ax" text-anchor="${i ? "end" : "start"}">${dateFr(p[0])}</text>`).join("");
+  const der = points[points.length - 1];
+  return `<figure class="courbe"><figcaption>${esc(titre)}</figcaption><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(titre)}">${grille}<polyline points="${ligne}" class="ln"/>${pts}${dates}
+    <text x="${X(Date.parse(der[0])) - 6}" y="${Y(der[1]) - 8}" class="lab" text-anchor="end">${esc(fmt(der[1]))}</text></svg>
+    <details><summary class="small">Valeurs</summary><table class="data">${points.map(p => `<tr><td>${dateFr(p[0])}</td><td class="n">${fmt(p[1])}</td></tr>`).join("")}</table></details></figure>`;
+}
+function evolutionModele(cle) {
+  const e = (S.evolution.modeles || {})[cle], nr = (S.evolution.releves || []).length;
+  if (!e || (e.prix.length < 2 && e.loyer.length < 2))
+    return `<p class="hint">Un seul relevé pour l'instant (${dateFr((S.evolution.releves || [])[nr - 1])}). Les courbes du prix d'entrée et du loyer le plus bas apparaîtront après la prochaine mise à jour mensuelle.</p>`;
+  return `<div class="courbes">${e.prix.length >= 2 ? courbe(e.prix, v => eur(v), "Prix d'entrée TVAC") : ""}${e.loyer.length >= 2 ? courbe(e.loyer, v => eur(v), "Renting financier le moins cher (HTVA/mois)") : ""}</div>`;
+}
+function etatModele(cle) {
+  const [ma, mo] = cle.split("|");
+  const prix = S.versions.filter(v => v.marque === ma && v.modele === mo).map(v => v.prix_tvac).filter(Boolean);
+  const loy = S.offres.filter(o => o.marque === ma && o.modele === mo && o.type_contrat === "renting_financier" && o.loyer_htva).map(o => o.loyer_htva);
+  return { prix: prix.length ? Math.min(...prix) : null, loyer: loy.length ? Math.min(...loy) : null, nbv: prix.length, date: AUJ };
+}
+function basculerSuivi(cle) {
+  if (S.suivis[cle]) delete S.suivis[cle]; else S.suivis[cle] = etatModele(cle);
+  localStorage.setItem("suivis", JSON.stringify(S.suivis));
+  rendreSuivis(); rendreVoitures();
+}
+function rendreSuivis() {
+  const box = $("#suivis-banner"); if (!box) return;
+  const cles = Object.keys(S.suivis || {});
+  if (!cles.length) { box.innerHTML = ""; return; }
+  const diff = (a, b) => a == null || b == null || a === b ? "" : `<span class="${b > a ? "up" : "down"}">${b > a ? "▲" : "▼"} ${eur(Math.abs(b - a))}</span>`;
+  const lignes = cles.map(cle => {
+    const ref = S.suivis[cle], now = etatModele(cle), [ma, mo] = cle.split("|");
+    const ch = [ref.prix !== now.prix ? `prix d'entrée ${eur(ref.prix)} → <b>${eur(now.prix)}</b> ${diff(ref.prix, now.prix)}` : "",
+      ref.loyer !== now.loyer ? `renting ${ref.loyer ? eur(ref.loyer) : "aucune offre"} → <b>${now.loyer ? eur(now.loyer) : "aucune offre"}</b> ${diff(ref.loyer, now.loyer)}` : "",
+      ref.nbv !== now.nbv ? `${now.nbv - ref.nbv > 0 ? "+" : ""}${now.nbv - ref.nbv} version(s)` : ""].filter(Boolean);
+    return { cle, html: `<li><a href="#" data-ouvrir="${esc(cle)}">${esc(ma)} ${esc(mo)}</a> : ${ch.length ? ch.join(" · ") : `<span class="small">pas de changement depuis le ${dateFr(ref.date)}</span>`}</li>`, change: ch.length > 0 };
+  });
+  const n = lignes.filter(l => l.change).length;
+  box.innerHTML = `<div class="suivis ${n ? "alerte" : ""}"><b>★ Modèles suivis</b> ${n ? `<span class="badge relance">${n} changement(s)</span>` : ""}<ul>${lignes.map(l => l.html).join("")}</ul>
+    ${n ? `<button class="btn small ghost" id="suivis-vu">Marquer comme vu</button>` : ""}</div>`;
+  $$("#suivis-banner [data-ouvrir]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); ouvrirModele(a.dataset.ouvrir); }));
+  $("#suivis-vu")?.addEventListener("click", () => { cles.forEach(c => S.suivis[c] = etatModele(c)); localStorage.setItem("suivis", JSON.stringify(S.suivis)); rendreSuivis(); });
+}
+function rendreNouveautes() {
+  const box = $("#nouveautes"); if (!box) return;
+  const ch = S.evolution.changements || { liste: [] }, L = ch.liste || [];
+  const LIB = { prix: "Prix modifiés", nouvelle_version: "Nouvelles versions", version_retiree: "Versions retirées", nouvelle_offre: "Nouvelles offres de loyer", loyer: "Loyers modifiés" };
+  const flux = `<a href="flux.xml" target="_blank" rel="noopener">flux Atom</a>`;
+  if (!ch.de) { box.innerHTML = `<summary>Nouveautés : premier relevé le ${dateFr(ch.a)} ; les changements apparaîtront après la prochaine mise à jour mensuelle (abonnez-vous au ${flux} pour être averti).</summary>`; return; }
+  const groupes = Object.keys(LIB).map(t => [t, L.filter(c => c.type === t)]).filter(([, l]) => l.length);
+  box.innerHTML = `<summary><b>Nouveautés du relevé du ${dateFr(ch.a)}</b> (par rapport au ${dateFr(ch.de)}) : ${L.length} changement(s) · ${flux}</summary>` +
+    (groupes.map(([t, l]) => `<h4>${LIB[t]} (${l.length})</h4><ul>${l.slice(0, 60).map(c => `<li><a href="#" data-ouvrir="${esc(c.marque + "|" + c.modele)}">${esc(c.marque)} ${esc(c.modele)}</a> – ${esc(c.detail)} : ${c.avant != null && c.apres != null ? `${eur(c.avant)} → <b>${eur(c.apres)}</b>` : eur(c.apres ?? c.avant)}</li>`).join("")}${l.length > 60 ? `<li class="small">… et ${l.length - 60} autre(s)</li>` : ""}</ul>`).join("") || "<p>Aucun changement.</p>");
+  $$("#nouveautes [data-ouvrir]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (modeles().some(m => m.cle === a.dataset.ouvrir)) ouvrirModele(a.dataset.ouvrir); }));
 }
 
 /* ---------------- Comparateur ---------------- */
@@ -755,6 +824,7 @@ function calculTco() {
 }
 function rendreTco() {
   const c = calculTco(); if (!c) return;
+  if (typeof exempleGuide === "function") exempleGuide();
   const kmMois = c.km / 12, R = c.R, P = c.P;
   const k = (v, l, s = "") => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${s ? `<div class="small">${s}</div>` : ""}</div>`;
   const o = S.tcoOffre;
@@ -917,10 +987,14 @@ function rendreScen() {
   const t = $("#t-scen");
   if (!SCEN.length) { t.innerHTML = `<tr><td class="small">Aucun scénario gardé. Réglez le calculateur puis cliquez « + Garder ce scénario ».</td></tr>`; return; }
   const best = k => Math.min(...SCEN.map(x => x[k]).filter(x => x != null));
-  t.innerHTML = `<tr><th>Scénario</th><th class="n">km/an</th><th class="n">Durée</th><th class="n">Loyer</th><th class="n">Entretien</th><th class="n">TCO1</th><th class="n">TCO2</th><th class="n">TCO3</th><th class="n">TCO1 / km</th><th></th></tr>` +
-    SCEN.map((x, i) => `<tr><td>${esc(x.nom)}</td><td class="n">${nb(x.km)}</td><td class="n">${x.n} mois</td><td class="n">${eur(x.loyer)}</td><td class="n">${eur(x.ent)}</td>
+  const tot = k => SCEN.reduce((a, x) => a + (x[k] || 0) * (x.qte || 1), 0), nbv = SCEN.reduce((a, x) => a + (x.qte || 1), 0);
+  t.innerHTML = `<tr><th>Scénario</th><th class="n">Véhicules</th><th class="n">km/an</th><th class="n">Durée</th><th class="n">Loyer</th><th class="n">Entretien</th><th class="n">TCO1</th><th class="n">TCO2</th><th class="n">TCO3</th><th class="n">TCO1 / km</th><th></th></tr>` +
+    SCEN.map((x, i) => `<tr><td>${esc(x.nom)}</td><td class="n"><input type="number" min="1" step="1" value="${x.qte || 1}" data-sqte="${i}" class="qte" aria-label="Nombre de véhicules"></td><td class="n">${nb(x.km)}</td><td class="n">${x.n} mois</td><td class="n">${eur(x.loyer)}</td><td class="n">${eur(x.ent)}</td>
       ${["tco1", "tco2", "tco3"].map(kk => `<td class="n ${x[kk] === best(kk) && SCEN.length > 1 ? "best" : ""}">${eur(x[kk])}</td>`).join("")}
-      <td class="n">${eur(x.parKm, 3)}</td><td><button class="btn small ghost" data-sdel="${i}">✕</button></td></tr>`).join("");
+      <td class="n">${eur(x.parKm, 3)}</td><td><button class="btn small ghost" data-sdel="${i}">✕</button></td></tr>`).join("") +
+    `<tr class="total"><th>Flotte : ${nbv} véhicule(s), par mois</th><td></td><td></td><td></td><td class="n">${eur(tot("loyer"))}</td><td class="n">${eur(tot("ent"))}</td><td class="n">${eur(tot("tco1"))}</td><td class="n">${SCEN.every(x => x.tco2 != null) ? eur(tot("tco2")) : "—"}</td><td class="n">${SCEN.every(x => x.tco3 != null) ? eur(tot("tco3")) : "—"}</td><td></td><td></td></tr>` +
+    `<tr class="total"><th>Flotte, par an</th><td></td><td></td><td></td><td class="n">${eur(tot("loyer") * 12)}</td><td class="n">${eur(tot("ent") * 12)}</td><td class="n">${eur(tot("tco1") * 12)}</td><td class="n">${SCEN.every(x => x.tco2 != null) ? eur(tot("tco2") * 12) : "—"}</td><td class="n">${SCEN.every(x => x.tco3 != null) ? eur(tot("tco3") * 12) : "—"}</td><td></td><td></td></tr>`;
+  $$("#t-scen [data-sqte]").forEach(inp => inp.addEventListener("change", () => { SCEN[+inp.dataset.sqte].qte = Math.max(1, Math.round(+inp.value || 1)); localStorage.setItem("tco", JSON.stringify(SCEN)); rendreScen(); }));
   $$("#t-scen [data-sdel]").forEach(b => b.addEventListener("click", () => { SCEN.splice(+b.dataset.sdel, 1); localStorage.setItem("tco", JSON.stringify(SCEN)); rendreScen(); }));
 }
 function rendreEntretien() {
@@ -989,7 +1063,35 @@ function remplirGuide() {
     const cible = id && !["voitures", "renting", "tco", "bornes", "guide"].includes(id) ? document.getElementById(id) : null;
     (cible || document.getElementById("tab-" + a.dataset.goto)).scrollIntoView();
   }));
+  ["#g-rc-conso", "#g-rc-reg", "#g-rc-bur", "#g-rc-pub"].forEach(id => $(id)?.addEventListener("input", rendreRechargeGuide));
+  rendreRechargeGuide(); exempleGuide();
   $$(".sommaire a").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView(); }));
+}
+
+function rendreRechargeGuide() {
+  if (!$("#g-rc-table")) return;
+  const c = (+$("#g-rc-conso").value || 0) / 100, reg = $("#g-rc-reg").value;
+  const creg = fisc(`creg_tarif_kwh_tvac_${reg}`), bur = +$("#g-rc-bur").value || 0, pub = +$("#g-rc-pub").value || 0;
+  const L = [["Domicile (remboursé au forfait, TVAC, sans TVA récupérable)", creg, creg, "forfait max. du trimestre"],
+    ["Bureau (tarif de la société, HTVA)", bur, bur, "TVA partiellement récupérable"],
+    ["Borne publique (TVAC payé, coût société HTVA)", pub, pub / TVA, "TVA partiellement récupérable"]];
+  $("#g-rc-table").innerHTML = `<tr><th>Où</th><th class="n">€/kWh</th><th class="n">Coût pour 100 km</th><th class="n">20 000 km/an</th><th>Remarque</th></tr>` +
+    L.map(([o, aff, cout, r]) => `<tr><th>${o}</th><td class="n">${aff == null ? "—" : nb(aff, 4)}</td><td class="n">${cout == null ? "—" : eur(cout * c * 100, 2)}</td><td class="n">${cout == null ? "—" : eur(cout * c * 20000)}</td><td class="small">${r}</td></tr>`).join("");
+}
+function exempleGuide() {
+  const ol = $("#g-ex"); if (!ol) return;
+  const c = calculTco(); if (!c) { ol.innerHTML = "<li>Choisissez une voiture dans le calculateur TCO.</li>"; return; }
+  const v = c.v, R = c.R, P = c.P, n = c.n;
+  ol.innerHTML = [
+    `<b>La voiture</b> : ${esc(v.marque)} ${esc(v.modele)} ${esc(v.finition || v.motorisation)}, prix catalogue ${eur(v.prix_tvac)} TVAC, soit ${eur(v.prix_htva)} HTVA.`,
+    `<b>Le financement</b> : ${R.calc ? "loyer calculé avec un taux de " + nb(P.taux, 1) + " %" : "loyer de l'offre ou du devis"} de <b>${eur(R.loyer)}/mois HTVA</b> sur ${n} mois${P.ac ? `, après un 1<sup>er</sup> loyer majoré de ${eur(P.ac)}` : ""} ; option d'achat ${eur(R.oa)} HTVA à la fin.`,
+    `<b>La TVA</b> : ${nb(P.rec * 100)} % de la TVA est récupérée ; le reste, ${eur(R.T.tvaNr / n)}/mois en moyenne, est un coût.`,
+    `<b>Les autres frais</b> par mois : entretien ${eur(R.T.ent / n)}, pneus ${eur(R.T.pneus / n)}, assurance ${eur(R.T.assur / n)}, taxes ${eur(R.T.taxes / n)}, énergie ${eur(R.T.energie / n)}, cotisation CO2 ${eur(R.T.co2 / n, 2)}.`,
+    `<b>TCO1</b> (tout ce que la société paie) : <b>${eur(R.T.tco1 / n)}/mois</b>, soit ${eur(R.T.tco1 / (P.km * n / 12), 3)} par km.`,
+    R.fiscOk ? `<b>TCO2</b> : on ajoute l'impôt sur ce que le fisc refuse (frais non déductibles et part rejetée de l'ATN) : <b>${eur(R.T.tco2 / n)}/mois</b>.` : `<b>TCO2 et TCO3</b> : renseignez la déductibilité et le taux d'impôt dans le calculateur.`,
+    R.fiscOk ? `<b>TCO3</b> : on retire l'économie d'impôt sur tout ce qui est déductible (${nb(P.isoc * 100)} % d'ISOC) : <b>${eur(R.T.tco3 / n)}/mois</b>, le coût net réel pour la société.` : "",
+    `<b>L'ATN du conducteur</b> : ${eur(R.annees[0].atnBrut / R.annees[0].m * 12)} la 1<sup>re</sup> année (${eur(R.annees[0].atnBrut / R.annees[0].m)}/mois imposable), soit un impôt estimé de ${eur(R.annees[0].impotConducteur / R.annees[0].m)}/mois au taux marginal de ${nb(P.marginal * 100)} %.`,
+  ].filter(Boolean).map(x => `<li>${x}</li>`).join("");
 }
 
 /* ---------------- Démarrage ---------------- */

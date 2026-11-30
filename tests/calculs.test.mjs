@@ -1,0 +1,136 @@
+// Tests des calculs du site (TCO, ATN, loyers, comparaison des financements).
+// Lancer : node --test tests/
+// Le script du site est chargé dans un contexte isolé avec un faux DOM minimal.
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import vm from "node:vm";
+
+const RACINE = new URL("..", import.meta.url);
+const code = readFileSync(new URL("site/app.js", RACINE), "utf8");
+const fiscalite = JSON.parse(readFileSync(new URL("site/data/fiscalite.json", RACINE), "utf8"));
+
+// Faux DOM : chaque sélecteur « #id » renvoie un élément dont on peut régler value / checked.
+const champs = {};
+const el = id => (champs[id] ??= { id, value: "", checked: false, innerHTML: "", textContent: "", title: "", hidden: false, dataset: {}, options: [], style: {},
+  addEventListener() {}, setAttribute() {}, scrollIntoView() {}, querySelector: () => null, querySelectorAll: () => [], classList: { add() {}, remove() {} } });
+const documentStub = {
+  querySelector: s => (s.startsWith("#") ? el(s.slice(1)) : null),
+  querySelectorAll: () => [],
+  getElementById: id => el(id),
+  createElement: () => el("__tmp"),
+  body: el("body"),
+};
+const ctx = vm.createContext({
+  document: documentStub, window: {}, location: { hash: "", origin: "", pathname: "/" },
+  history: { replaceState() {} }, localStorage: { getItem: () => null, setItem() {} },
+  fetch: () => new Promise(() => {}), console, Intl, Math, Date, JSON, URL, Promise, setTimeout,
+  btoa: s => Buffer.from(s, "binary").toString("base64"), atob: s => Buffer.from(s, "base64").toString("binary"),
+  unescape, escape, encodeURIComponent, decodeURIComponent, alert() {}, prompt() {}, navigator: {},
+});
+vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite };", ctx);
+const T = ctx.__T;
+T.S.fiscalite = fiscalite;
+T.S.entretien = [];
+
+const V = { marque: "Test", modele: "Modèle", prix_htva: 40000, prix_tvac: 48400 };
+const P0 = (o = {}) => ({
+  v: V, km: 20000, n: 60, mode: "loyer", loyer: 600, ac: 0, oaPct: 20, taux: 5,
+  entSel: null, entManuel: 30, pneus: 400, assur: 1200, taxes: 100, tmc: 0,
+  conso: 18, kwh: 0.25, rec: 0.5, pdom: 0.7, ppub: 0.2, creg: 0.32, kwhpub: 0.55, revente: null,
+  deduc: 1, isoc: 0.25, co2: 42.34, atnRej: 0.4, catval: 48400, contrib: 0, marginal: 0.5, ...o,
+});
+const proche = (a, b, eps = 0.01, msg) => assert.ok(Math.abs(a - b) <= eps, `${msg || ""} ${a} ≠ ${b}`);
+
+test("loyer calculé à taux zéro = (prix − acompte − option) / durée", () => {
+  proche(T.loyerCalcule(36000, 0, 0, 36, 0), 1000);
+  proche(T.loyerCalcule(36000, 6000, 6000, 24, 0), 1000);
+});
+
+test("loyer calculé avec taux : la valeur actuelle des loyers + option = prix − acompte (loyers payés d'avance)", () => {
+  const prix = 40000, ac = 2000, oa = 8000, n = 48, taux = 6;
+  const loyer = T.loyerCalcule(prix, ac, oa, n, taux);
+  const r = (1 + taux / 100) ** (1 / 12) - 1;
+  let va = 0; for (let t = 0; t < n; t++) va += loyer / (1 + r) ** t;
+  va += oa / (1 + r) ** n;
+  proche(va, prix - ac, 0.01);
+});
+
+test("ATN : 6/7 × 4 % × coefficient d'âge, avec le minimum légal", () => {
+  const R = T.simuler(P0({ catval: 50000 }));
+  const mini = T.fiscAn("atn_min_an", 0);
+  proche(R.annees[0].atnBrut, Math.max(mini, 50000 * 6 / 7 * 0.04));          // 1re année : 1 714,29 €
+  proche(R.annees[1].atnBrut, Math.max(mini, 50000 * 6 / 7 * 0.04 * 0.94));   // 2e année : minimum
+  assert.equal(R.annees[1].atnMinApplique, mini > 50000 * 6 / 7 * 0.04 * 0.94);
+});
+
+test("contribution personnelle déduite de l'ATN", () => {
+  const R = T.simuler(P0({ catval: 70000, contrib: 50 }));
+  proche(R.annees[0].atn, R.annees[0].atnBrut - 50 * 12);
+});
+
+test("TCO : TCO1 = somme des postes, TCO3 = TCO2 − ISOC × TCO1", () => {
+  const R = T.simuler(P0());
+  for (const a of R.annees) {
+    proche(a.tco1, a.fin + a.ent + a.pneus + a.assur + a.taxes + a.energie + a.tvaNr + a.co2);
+    proche(a.tco3, a.tco2 - 0.25 * a.tco1);
+  }
+  proche(R.T.fin, 600 * 60);
+});
+
+test("déductibilité 100 % : seul l'impôt sur l'ATN rejeté sépare TCO2 de TCO1", () => {
+  const R = T.simuler(P0());
+  proche(R.T.nonDeduc, 0);
+  proche(R.T.tco2 - R.T.tco1, 0.25 * 0.4 * R.T.atn);
+});
+
+test("TVA non récupérable : 21 % × (1 − récupération) sur loyer, entretien, pneus et énergie hors domicile", () => {
+  const P = P0({ rec: 0.5 }), R = T.simuler(P);
+  const a = R.annees[0];
+  proche(a.tvaNr, (a.fin + a.ent + a.pneus + a.ePub + a.eBur) * 0.21 * 0.5);
+});
+
+function comparer(P, f = {}) {
+  const d = { "f-actu": "0", "f-amort": "5", "f-cr-taux": "0", "f-cr-apport": "0", "f-op-loyer": "", ...f };
+  for (const [k, v] of Object.entries(d)) el(k).value = v;
+  el("f-op-ent").checked = true; el("f-op-pneus").checked = true; el("f-int-100").checked = true;
+  const R = T.simuler(P);
+  return T.comparerFinancements({ P, R, n: R.n });
+}
+
+test("achat comptant : décaissement et économie d'impôt vérifiables à la main", () => {
+  const P = P0({ revente: 15000 }), X = comparer(P), T_ = T.simuler(P).T;
+  const vnr = 0.21 * 0.5, base = 40000 * (1 + vnr);
+  const commun = T_.ent + T_.pneus + T_.assur + T_.taxes + T_.energie + T_.co2 + (T_.ent + T_.pneus + T_.ePub + T_.eBur) * vnr;
+  const ac = X.F.find(f => f.cle === "ac");
+  proche(ac.decaisse, base + commun - 15000 + 0.25 * 15000, 0.05, "décaissement");
+  proche(ac.ecoImpot, 0.25 * (base + commun), 0.05, "économie d'impôt");
+});
+
+test("crédit à 0 % sans apport = achat comptant (taux d'actualisation nul)", () => {
+  const P = P0({ revente: 12000 }), X = comparer(P);
+  const cr = X.F.find(f => f.cle === "cr"), ac = X.F.find(f => f.cle === "ac");
+  proche(cr.net, ac.net, 0.05);
+  proche(cr.interets, 0);
+});
+
+test("leasing opérationnel : entretien et pneus inclus ne sont pas comptés deux fois", () => {
+  const P = P0(), X = comparer(P, { "f-op-loyer": "700" }), T_ = T.simuler(P).T;
+  const lo = X.F.find(f => f.cle === "lo"), rf = X.F.find(f => f.cle === "rf");
+  proche(rf.autres - lo.autres, (T_.ent + T_.pneus) * (1 + 0.21 * 0.5), 0.05);
+  proche(lo.fin, 700 * 60 * (1 + 0.21 * 0.5), 0.05);
+});
+
+test("renting : option levée seulement si la revente dépasse l'option", () => {
+  const oa = 40000 * 0.2;
+  const haut = comparer(P0({ revente: oa + 5000 })).F.find(f => f.cle === "rf");
+  const bas = comparer(P0({ revente: oa - 5000 })).F.find(f => f.cle === "rf");
+  proche(haut.fin_mt, oa - (oa + 5000));
+  proche(bas.fin_mt, 0);
+});
+
+test("paramètres fiscaux annuels : la clé la plus récente ≤ année en cours est utilisée", () => {
+  T.S.fiscalite = { ...fiscalite, atn_min_an_2099: { valeur: 9999 } };
+  assert.notEqual(T.fiscAn("atn_min_an", 0), 9999);
+  T.S.fiscalite = fiscalite;
+});

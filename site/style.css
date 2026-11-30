@@ -124,3 +124,24 @@ table.data tr.total td, table.data tr.total th { font-weight: 650; border-top: 2
 .guide .glossaire dd { margin: 0; color: var(--muted); }
 .guide-table td, .guide-table th { font-size: 13px; vertical-align: top; }
 @media (max-width: 700px) { .guide .glossaire { grid-template-columns: 1fr; } .guide .glossaire dd { margin-bottom: 6px; } }
+
+/* Évolution, suivi, nouveautés, flotte */
+.courbes { display: flex; flex-wrap: wrap; gap: 16px; }
+.courbe { margin: 0; width: 340px; max-width: 100%; }
+.courbe figcaption { font-size: 13px; color: var(--muted); margin-bottom: 2px; }
+.courbe svg { width: 100%; height: auto; overflow: visible; }
+.courbe .grid { stroke: var(--line, #8883); stroke-width: 1; }
+.courbe .ax { font-size: 10px; fill: var(--muted); }
+.courbe .lab { font-size: 11px; fill: var(--text, currentColor); font-weight: 600; }
+.courbe .ln { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.courbe .mk { fill: var(--accent); stroke: var(--panel, #fff); stroke-width: 2; }
+.courbe .hit { fill: transparent; cursor: default; }
+.courbe .pt:hover .mk { r: 6; }
+.suivis { border: 1px solid var(--line, #8884); border-radius: 10px; padding: 8px 14px; margin: 8px 0; font-size: 14px; }
+.suivis.alerte { border-color: var(--warn); }
+.suivis ul { margin: 6px 0; padding-left: 18px; }
+.suivi { color: var(--warn); }
+.nouveautes { margin: 8px 0 14px; font-size: 14px; }
+.nouveautes summary { cursor: pointer; }
+.nouveautes h4 { margin: 10px 0 4px; }
+input.qte { width: 64px; text-align: right; }
