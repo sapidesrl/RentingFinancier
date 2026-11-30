@@ -434,3 +434,36 @@ Sur demande de l'utilisateur, ce volet dépasse les sites des marques : sociét�
   - **Wallonie** : TMC selon la formule MB × MMA/1 838 × C, entre 50 et 9 000 € (coefficient C non confirmé, car le dépliant SPW et le décret ne concordent pas) ; taxe annuelle 102,96 € (2025-26 ; montant 2026-27 non confirmé) ; éco-malus supprimé.
   - Le régime des sociétés de leasing reste partiellement non confirmé (Bruxelles, Wallonie, Flandre) ; c'est indiqué dans le tableau.
 - **Simulation** : année par année pour 3, 4, 5 ou 6 ans (TCO1, TCO2, TCO3, ATN, impôt du conducteur estimé au taux marginal saisi), plus une comparaison des 4 durées (le loyer est recalculé au taux saisi, l'entretien est adapté à la durée quand un prix est publié).
+
+## Améliorations « go tout implémenter » – 30/11/2026
+
+**Corrections**
+- **Lexus ES** : le prix relevé précédemment comme « ES électrique à partir de 61 125 € » était celui de l'**ES 300h hybride** (le menu Modellen classe l'ES en « Elektrisch »). Remplacé par les finitions électriques du sélecteur de versions (`/nieuwe-autos/es/grade-selector`) : 350e Executive 65 800 €, 350e Privilege 77 700 €, 500e Executive 70 900 € TVAC (prix catalogue ; prix « Black Deals » −5 000 € en remarque).
+- Paramètres fiscaux : le site arrondissait les valeurs à 2 décimales (tarif CREG 0,3225 → 0,32) ; corrigé (4 décimales).
+
+**Prix par finition**
+- Lexus RZ : 5 finitions (350e Executive/Privilege, 500e Executive/Privilege, 550e F Sport) avec autonomie, consommation, AC 22 kW et 10-80 % en 28 min. Lexus TZ : pas encore de sélecteur de finitions → prix « à partir de » conservé.
+- Smart : 16 finitions via le configurateur (`/fr/customizer/?pn18=…`) : #1 (Pure → BRABUS), #3 (Pro → BRABUS), #5 (Pro+ → BRABUS). **Nouveau modèle smart #2** (biplace, à partir de 19 990 €, 290 km, données d'homologation préliminaires) ; ses finitions (Pure, Pure+, Premium, Couture Edition) ne sont tarifées que via le formulaire de commande (non utilisé). Batterie et puissance non affichées par Smart.
+
+**Offres**
+- Lotus Eletre et Emeya : renting financier « à partir de 990 €/mois HTVA, 60 mois, 10 000 km/an », première facture majorée 20 346,36 € (Eletre) / 18 811,93 € (Emeya). Organisme et option d'achat non publiés ; les notes de bas de page ne correspondent pas aux en-têtes (Eletre : ancienne offre LOA particuliers CA Auto Bank échue le 30/09/2026 ; Emeya : premier loyer 19 200 €) → signalé en remarque.
+
+**Caractéristiques techniques** (`data/caracteristiques.csv`)
+- BMW (23 lignes, toutes les motorisations) : configurateur belge, panneau « Données techniques ».
+- Mercedes (29) : tableaux techniques des listes de prix PDF ; VW (22) : pages « Caractéristiques techniques » de volkswagen.be ; Škoda (12) : pages modèles ; Audi/Cupra : puissance reprise du nom de motorisation du configurateur.
+- Kia (20, listes de prix PDF), Polestar (12, pages spécifications fr-be), Peugeot (13, PDF de `sources/`), Renault (9), Hyundai (17 ; Ioniq 3/6/9 et Ioniq 6 N d'après les sites Hyundai Europe/Espagne, signalé en remarque).
+- Zeekr (8 versions : tableaux « Comparer » des pages modèles) ; Lotus : autonomie maximale annoncée par gamme (600/900), pas par finition.
+- **Non repris** : valeurs Volvo et Tesla trouvées seulement via des résumés de moteur de recherche (pages officielles bloquées pour les robots) → à relever dans Chrome lors de la prochaine mise à jour. Peugeot publie la recharge 20-80 % et Renault 15-80 % : non converties en 10-80 % (valeur publiée en remarque).
+- Couverture : puissance 293/397 lignes, 0-100 265, consommation 256, AC 175, DC 173, temps 10-80 % 158.
+
+**Recharge à domicile et budget mobilité** (`data/fiscalite.csv`)
+- Forfait maximal de remboursement T4 2026 (circulaire 2026/C/86, base CREG) : Flandre 0,3225 €, Wallonie 0,3779 €, Bruxelles 0,3688 €/kWh TVAC ; le site prend la valeur de la région choisie. T1 2027 annoncé par la CREG (0,3616 / 0,4188 / 0,4136) mais pas encore confirmé par circulaire → non utilisé. Position ONSS après 2026 non confirmée.
+- Budget mobilité 2026 : minimum 3 233 €, maximum 17 244 € (ONSS) et au plus 1/5 de la rémunération brute ; calcul forfaitaire AR 10/09/2023 (coût de leasing annuel employeur, ou valeur catalogue × 25 % + CO2). Le site affiche les deux méthodes.
+- Électricité domestique remboursée = « carburant » pour la règle 40 %/17 % d'ATN rejeté : **non confirmé** par un texte officiel (paramètre laissé à 40 % modifiable).
+
+**Images** : 31 images officielles ajoutées. Restent sans image propre au modèle : Škoda Peaq, Kia EV4 Fastback, Alfa Romeo Junior Elettrica, Lexus ES, Smart #1/#3/#5/#2, Porsche Taycan Cross Turismo, Cayenne Electric et Cayenne Coupé Electric, Leapmotor T03 (pages sans visuel spécifique ou visuels communs à plusieurs modèles).
+
+**Toujours bloqué – action utilisateur requise**
+- Listes de prix PDF Ford (Explorer, Mustang Mach-E), Citroën (ë-C3 Aircross, ë-C5 Aircross), Jeep Avenger, Alfa Romeo Junior : Chrome bloque les téléchargements automatiques répétés sur ces sites. Il faut autoriser les téléchargements automatiques pour fr.ford.be / nl.ford.be, citroen.be, jeep.be et alfaromeo.be (icône dans la barre d'adresse), puis relancer la collecte de ces marques.
+- 16 lignes du classeur sans prix belge : motorisations non vendues ou non tarifées en Belgique (détail dans les sections de marque ci-dessus) — rien à ajouter tant que les marques ne les proposent pas.
+- Autonomie non relevée : DS N°7 (FWD 230 ch), Opel Grandland 73 kWh, Zeekr 001 Sport Edition, Lotus Emeya 900.

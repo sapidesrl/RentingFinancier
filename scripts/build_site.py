@@ -23,7 +23,7 @@ def lire(chemin):
         return list(csv.DictReader(f))
 
 
-def num(v):
+def num(v, dec=2):
     if v is None:
         return None
     s = str(v).strip().replace("€", "").replace(" ", "").replace(" ", "").replace(" ", "")
@@ -34,7 +34,7 @@ def num(v):
     elif "," in s:
         s = s.replace(",", ".")
     try:
-        return round(float(s), 2)
+        return round(float(s), dec)
     except ValueError:
         return None
 
@@ -158,7 +158,7 @@ def main():
     for i, r in enumerate(lire("data/entretien.csv")):
         entretien.append({**r, "id": i, "km_an": num(r["km_an"]), "duree_mois": num(r["duree_mois"]), "prix": num(r["prix"])})
     organismes = lire("data/organismes.csv")
-    fiscalite = {r["cle"]: {**r, "valeur": num(r["valeur"]) if num(r["valeur"]) is not None else r["valeur"]} for r in lire("data/fiscalite.csv")}
+    fiscalite = {r["cle"]: {**r, "valeur": num(r["valeur"], 4) if num(r["valeur"], 4) is not None else r["valeur"]} for r in lire("data/fiscalite.csv")}
     tco = lire("data/tco_definitions.csv")
     regions = [{**r, "valeur": num(r["valeur"]) if num(r["valeur"]) is not None else r["valeur"]} for r in lire("data/regions_fiscalite.csv")]
 

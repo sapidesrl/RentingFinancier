@@ -20,6 +20,7 @@ a { color: var(--accent); }
 h2 { font-size: 18px; margin: 28px 0 10px; }
 .filters, .sim-params, .calc { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 16px 0 8px; }
 .calc { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); }
+.calc label, .calc select, .calc input { min-width: 0; max-width: 100%; }
 .calc label { display: flex; flex-direction: column; gap: 4px; font-size: 13px; color: var(--muted); }
 input, select, button { font: inherit; color: inherit; }
 input, select { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 7px 9px; }
@@ -84,7 +85,8 @@ table.data tr.total td, table.data tr.total th { font-weight: 650; border-top: 2
   .filters input[type=search] { min-width: 0; width: 100%; }
   .filters label, .filters select, .filters input { width: 100%; }
   .filters input[type=number] { width: 100%; }
-  .calc { grid-template-columns: 1fr; }
+  .calc { grid-template-columns: minmax(0, 1fr); }
+  select, input, textarea { max-width: 100%; min-width: 0; }
   .kpis { grid-template-columns: 1fr 1fr; }
   .kpi .v { font-size: 18px; }
   table.data { font-size: 12.5px; }
