@@ -200,6 +200,9 @@ def main():
         fin = o.get("fin_validite")
         f["sans_date" if not fin else "expirees" if fin < auj else "valides"] += 1
     meta["fraicheur"] = [{"marque": k, **v} for k, v in sorted(fr.items())]
+    relecture = RACINE / "data" / "relecture.json"
+    if relecture.exists():
+        meta["relecture"] = {k: v for k, v in json.loads(relecture.read_text(encoding="utf-8")).items() if k != "remarque"}
     etat_liens = RACINE / "data" / "liens_etat.json"
     if etat_liens.exists():
         meta["liens"] = json.loads(etat_liens.read_text(encoding="utf-8"))

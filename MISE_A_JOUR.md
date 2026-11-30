@@ -126,3 +126,8 @@ Le site prend automatiquement, pour chaque paramètre annuel, la clé `…_AAAA`
 
 - Bouton « 📄 Dossier de décision » (onglet TCO) : document imprimable / PDF avec la synthèse, les hypothèses, les tableaux, la comparaison des financements, l'ATN, les devis et les sources.
 - Calculateurs : recharge (guide 10 et onglet Bornes « Panneaux solaires »), voiture de société ou rémunération du dirigeant (guide 12), électrique ou thermique (guide 13). Les paramètres (IPP, INASTI, forfait CREG, taxes d'assurance…) sont dans `data/fiscalite.csv` : à revoir en janvier (barèmes 2027) et à chaque trimestre (forfait CREG).
+
+## Relecture fiscale par un professionnel
+
+- `python3 scripts/relecture.py` produit `docs/relecture_fiscale.md` : questions ouvertes, formules des calculateurs, tous les paramètres fiscaux avec leur source et le texte publié des sections fiscales du guide, avec des cases à cocher. À envoyer au comptable ou au conseiller fiscal ; à régénérer après chaque changement fiscal.
+- Après la relecture, et avec l'accord du relecteur, remplir `data/relecture.json` (`relu_par`, `qualite`, `date` au format AAAA-MM-JJ, `perimetre`) puis lancer le build : le guide et l'onglet Méthode affichent « Partie fiscale relue par … ». Tant que le fichier est vide, le site indique « non relu ».

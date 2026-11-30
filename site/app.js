@@ -66,7 +66,7 @@ async function charger() {
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initProfil(); initVoitures(); rendreFraicheur(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
+  initProfil(); initVoitures(); rendreFraicheur(); rendreRelecture(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
   if (LANG === "nl" && $("#d-lang")) $("#d-lang").value = "nl";
   if ($("#meta-pied")) $("#meta-pied").textContent = $("#meta").textContent;
   initUX();
@@ -1482,6 +1482,13 @@ function rendreProfils(c) {
 }
 
 /* ---------------- Fraîcheur et fiabilité des données (onglet Méthode) ---------------- */
+function rendreRelecture() {
+  const r = S.meta.relecture || {};
+  const html = r.relu_par
+    ? `<span class="badge ok">relu</span> Partie fiscale relue par <b>${esc(r.relu_par)}</b>${r.qualite ? ` (${esc(r.qualite)})` : ""}${r.date ? ` le ${dateFr(r.date)}` : ""}${r.perimetre ? ` : ${esc(r.perimetre)}` : ""}.`
+    : `<span class="badge warn">non relu</span> La partie fiscale n'a pas encore été relue par un comptable ou un conseiller fiscal. Les règles sont tirées des textes officiels cités ; vérifiez votre cas avec votre comptable.`;
+  ["#relecture-guide", "#relecture-infos"].forEach(s => { if ($(s)) $(s).innerHTML = html; });
+}
 function rendreFraicheur() {
   const F = S.meta.fraicheur, L = S.meta.liens; if (!F || !$("#fr-table")) return;
   const k = (v, l, s = "") => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${s ? `<div class="small">${s}</div>` : ""}</div>`;
