@@ -1,7 +1,7 @@
 """Génère les données JSON du site (site/data/) à partir des CSV du projet.
 
 Usage : python3 scripts/build_site.py
-Entrées : data/a_chiffrer.csv, data/modeles_ref.csv, data/bornes.csv,
+Entrées : data/a_chiffrer.csv, data/modeles_ref.csv, data/bornes.csv, data/caracteristiques.csv,
           output/prix_be.csv, output/offres_renting.csv, output/historique/ (facultatif)
 """
 import csv
@@ -62,12 +62,19 @@ def deduire_transmission(txt):
 def main():
     ref = {r["ligne_classeur"]: r for r in lire("data/a_chiffrer.csv")}
     modeles = {(r["marque"], r["modele"]): r for r in lire("data/modeles_ref.csv")}
+    # Caractéristiques techniques : par ligne du classeur, sinon par marque|modèle|motorisation
+    carac_ligne, carac_nom = {}, {}
+    for r in lire("data/caracteristiques.csv"):
+        if r["ligne_classeur"].strip():
+            carac_ligne[r["ligne_classeur"].strip()] = r
+        carac_nom["|".join([r["marque"], r["modele"], r["motorisation"]])] = r
 
     versions = []
     for i, r in enumerate(lire("output/prix_be.csv")):
         lc = r["ligne_classeur"].strip()
         base = ref.get(lc, {})
         m = modeles.get((r["marque"], r["modele"]), {})
+        au = carac_ligne.get(lc) or carac_nom.get("|".join([r["marque"], r["modele"], r["motorisation"]]), {})
         versions.append({
             "id": i,
             "ligne": lc or None,
@@ -76,8 +83,17 @@ def main():
             "motorisation": r["motorisation"],
             "motorisation_classeur": base.get("motorisation"),
             "finition": r["finition"],
-            "transmission": base.get("transmission") or deduire_transmission(r["motorisation"] + " " + r["finition"]),
-            "batterie_kwh": num(base.get("batterie_kwh")),
+            "transmission": base.get("transmission") or au.get("transmission") or deduire_transmission(r["motorisation"] + " " + r["finition"]),
+            "batterie_kwh": num(base.get("batterie_kwh")) or num(au.get("batterie_kwh")),
+            "puissance_kw": num(au.get("puissance_kw")),
+            "conso_kwh_100km": num(au.get("conso_kwh_100km")),
+            "charge_dc_max_kw": num(au.get("charge_dc_max_kw")),
+            "charge_ac_kw": num(au.get("charge_ac_kw")),
+            "recharge_10_80_min": num(au.get("recharge_10_80_min")),
+            "acceleration_0_100_s": num(au.get("acceleration_0_100_s")),
+            "autonomie_min_km": num(au.get("autonomie_min_km")),
+            "autonomie_max_km": num(au.get("autonomie_max_km")),
+            "url_carac": au.get("url_source") or "",
             "prix_tvac": num(r["prix_tvac"]),
             "prix_htva": num(r["prix_htva"]),
             "date_tarif": r["date_tarif"],

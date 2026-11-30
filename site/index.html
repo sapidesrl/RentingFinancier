@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <header class="top">
@@ -35,15 +35,17 @@
       </select>
       <label>Prix max TVAC <input type="number" id="f-prix" step="1000" min="0" placeholder="ex. 60000"></label>
       <label>Batterie min (kWh) <input type="number" id="f-batt" step="5" min="0" placeholder="ex. 70"></label>
+      <label>Autonomie min (km WLTP) <input type="number" id="f-auto" step="25" min="0" placeholder="ex. 450"></label>
       <select id="f-tri">
         <option value="prix">Tri : prix d'entrée croissant</option>
         <option value="prix-desc">Tri : prix d'entrée décroissant</option>
         <option value="marque">Tri : marque / modèle</option>
         <option value="batt">Tri : batterie décroissante</option>
+        <option value="auto">Tri : autonomie décroissante</option>
       </select>
       <label class="chk"><input type="checkbox" id="f-avec-offre"> Avec offre de renting</label>
     </div>
-    <p class="hint">Coût société = prix HTVA + 50 % de TVA non récupérable (HTVA × 1,105). Cliquez sur un modèle pour voir toutes les finitions et en ajouter au comparateur (4 maximum).</p>
+    <p class="hint">Coût société = prix HTVA + 50 % de TVA non récupérable (HTVA × 1,105). Cliquez sur un modèle pour voir toutes les finitions et en ajouter au comparateur (4 maximum).<br>Autonomie : valeur WLTP officielle (cycle mixte) relevée sur le site belge de la marque ; la fourchette dépend des jantes et options. Le filtre « Autonomie min » retient les versions dont l'autonomie maximale atteint la valeur et masque celles dont l'autonomie n'est pas encore relevée.</p>
     <details class="hint legende">
       <summary>Transmission : que signifient traction, propulsion et 4 roues motrices ?</summary>
       <ul>
@@ -161,6 +163,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

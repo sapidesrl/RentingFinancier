@@ -54,6 +54,7 @@ function modeles() {
     const prix = x.versions.map(v => v.prix_tvac).filter(Boolean);
     x.min = Math.min(...prix); x.max = Math.max(...prix);
     x.batt = Math.max(0, ...x.versions.map(v => v.batterie_kwh || 0));
+    x.auto = Math.max(0, ...x.versions.map(v => v.autonomie_max_km || 0));
     x.trans = ["FWD", "RWD", "AWD"].filter(t => x.versions.some(v => v.transmission === t));
     x.offres = S.offres.filter(o => o.marque === x.marque && o.modele === x.modele);
   }
@@ -69,11 +70,12 @@ function initVoitures() {
 
 function filtreVersion(v) {
   const t = $("#f-texte").value.trim().toLowerCase();
-  const pm = +$("#f-prix").value || 0, bm = +$("#f-batt").value || 0;
+  const pm = +$("#f-prix").value || 0, bm = +$("#f-batt").value || 0, am = +$("#f-auto").value || 0;
   if ($("#f-marque").value && v.marque !== $("#f-marque").value) return false;
   if ($("#f-trans").value && v.transmission !== $("#f-trans").value) return false;
   if (pm && !(v.prix_tvac <= pm)) return false;
   if (bm && !((v.batterie_kwh || 0) >= bm)) return false;
+  if (am && !((v.autonomie_max_km || 0) >= am)) return false;
   if (t && !`${v.marque} ${v.modele} ${v.motorisation} ${v.finition}`.toLowerCase().includes(t)) return false;
   return true;
 }
@@ -81,9 +83,9 @@ function filtreVersion(v) {
 function rendreVoitures() {
   let liste = modeles().map(m => ({ ...m, vis: m.versions.filter(filtreVersion) })).filter(m => m.vis.length);
   if ($("#f-avec-offre").checked) liste = liste.filter(m => m.offres.length);
-  liste.forEach(m => { m.vmin = Math.min(...m.vis.map(v => v.prix_tvac || Infinity)); });
+  liste.forEach(m => { m.vmin = Math.min(...m.vis.map(v => v.prix_tvac || Infinity)); m.vauto = Math.max(0, ...m.vis.map(v => v.autonomie_max_km || 0)); });
   const tri = $("#f-tri").value;
-  liste.sort((a, b) => tri === "prix-desc" ? b.vmin - a.vmin : tri === "marque" ? a.cle.localeCompare(b.cle) : tri === "batt" ? b.batt - a.batt : a.vmin - b.vmin);
+  liste.sort((a, b) => tri === "prix-desc" ? b.vmin - a.vmin : tri === "marque" ? a.cle.localeCompare(b.cle) : tri === "batt" ? b.batt - a.batt : tri === "auto" ? b.vauto - a.vauto : a.vmin - b.vmin);
   $("#grid-modeles").innerHTML = liste.map(m => {
     const rf = m.offres.filter(o => o.type_contrat === "renting_financier" && o.loyer_htva);
     const minRf = rf.length ? Math.min(...rf.map(o => o.loyer_htva)) : null;
@@ -95,6 +97,7 @@ function rendreVoitures() {
         <span class="prix">dès <b>${eur(m.vmin)}</b> TVAC</span>
         <span class="meta">${eur(m.vmin / TVA)} HTVA · coût société ${eur(m.vmin / TVA * COUT_SOC)}</span>
         <span class="meta">${m.vis.length} version(s) · ${m.trans.map(t => trans(t, true)).join(" / ") || "—"}${m.batt ? ` · jusqu'à ${nb(m.batt, 1)} kWh` : ""}</span>
+        <span class="meta">Autonomie WLTP : ${m.vauto ? `jusqu'à <b>${nb(m.vauto)} km</b>` : "non relevée"}</span>
         <span>${minRf ? `<span class="badge ok">Renting dès ${eur(minRf)}/mois HTVA</span>` : m.offres.length ? `<span class="badge">${m.offres.length} offre(s) de loyer</span>` : ""}</span>
       </div></article>`;
   }).join("") || `<p>Aucun modèle ne correspond aux filtres.</p>`;
@@ -102,6 +105,12 @@ function rendreVoitures() {
     c.addEventListener("click", () => ouvrirModele(c.dataset.cle));
     c.addEventListener("keydown", e => e.key === "Enter" && ouvrirModele(c.dataset.cle));
   });
+}
+
+function autonomie(v) {
+  if (!v.autonomie_max_km) return `<span class="small" title="Pas encore relevée sur le site officiel belge">—</span>`;
+  const t = v.autonomie_min_km && v.autonomie_min_km !== v.autonomie_max_km ? `${nb(v.autonomie_min_km)}–${nb(v.autonomie_max_km)} km` : `${nb(v.autonomie_max_km)} km`;
+  return v.url_carac ? `<a href="${esc(v.url_carac)}" target="_blank" rel="noopener" title="Source officielle de l'autonomie">${t}</a>` : t;
 }
 
 function tendance(v) {
@@ -129,12 +138,13 @@ function ouvrirModele(cle) {
       </div>
     </div>
     <div class="table-wrap"><table class="data">
-      <tr><th></th><th>Motorisation</th><th>Finition</th><th>Transmission</th><th class="n">Batterie</th><th class="n">Prix TVAC</th><th class="n">HTVA</th><th class="n">Coût société</th><th>Tarif</th><th>Source</th><th>Évol.</th></tr>
+      <tr><th></th><th>Motorisation</th><th>Finition</th><th>Transmission</th><th class="n">Batterie</th><th class="n">Autonomie WLTP</th><th class="n">Prix TVAC</th><th class="n">HTVA</th><th class="n">Coût société</th><th>Tarif</th><th>Source</th><th>Évol.</th></tr>
       ${vs.map(v => `<tr>
         <td><button class="btn small ${S.cmp.has(v.id) ? "ghost" : ""}" data-cmp="${v.id}">${S.cmp.has(v.id) ? "✓ Comparé" : "+ Comparer"}</button></td>
         <td>${esc(v.motorisation)}${v.ligne ? "" : ' <span class="badge warn" title="Version absente du classeur">nouveau</span>'}</td>
         <td>${esc(v.finition)}</td><td>${trans(v.transmission)}</td>
         <td class="n">${v.batterie_kwh ? nb(v.batterie_kwh, 1) + " kWh" : "—"}</td>
+        <td class="n">${autonomie(v)}</td>
         <td class="n"><b>${eur(v.prix_tvac)}</b></td><td class="n">${eur(v.prix_htva)}</td><td class="n">${eur(v.prix_htva * COUT_SOC)}</td>
         <td class="small">${dateFr(v.date_tarif)}</td>
         <td class="small">${lien(v.url_source, SRC[v.type_source] || v.type_source)}<br><span title="${esc(v.remarque)}">ⓘ</span></td>
@@ -171,6 +181,13 @@ $("#cmp-ouvrir").addEventListener("click", () => {
     ${ligne("Motorisation", v => v.motorisation, x => esc(x))}
     ${ligne("Transmission", v => v.transmission, x => trans(x))}
     ${ligne("Batterie", v => v.batterie_kwh, x => x ? nb(x, 1) + " kWh" : "—", false)}
+    ${ligne("Autonomie WLTP (max)", v => v.autonomie_max_km, (x, v) => autonomie(v), false)}
+    ${ligne("Puissance", v => v.puissance_kw, x => x ? nb(x) + " kW" : "—", false)}
+    ${ligne("Consommation WLTP", v => v.conso_kwh_100km, x => x ? nb(x, 1) + " kWh/100 km" : "—")}
+    ${ligne("Recharge rapide DC max", v => v.charge_dc_max_kw, x => x ? nb(x) + " kW" : "—", false)}
+    ${ligne("Recharge 10 → 80 %", v => v.recharge_10_80_min, x => x ? nb(x) + " min" : "—")}
+    ${ligne("Chargeur embarqué AC", v => v.charge_ac_kw, x => x ? nb(x, 1) + " kW" : "—", false)}
+    ${ligne("0 → 100 km/h", v => v.acceleration_0_100_s, x => x ? nb(x, 1) + " s" : "—")}
     ${ligne("Prix TVAC", v => v.prix_tvac, x => eur(x))}
     ${ligne("Prix HTVA", v => v.prix_htva, x => eur(x))}
     ${ligne("Coût société (TVA 50 %)", v => v.prix_htva * COUT_SOC, x => eur(x))}

@@ -54,7 +54,7 @@ for i, r in enumerate(lire("output/prix_be.csv"), start=2):
             prix = tvac or (htva * 1.21 if htva else None)
             if ancien and prix and abs(prix / ancien - 1) > 0.35:
                 AVERTISSEMENTS.append(f"{ou} : {prix:.0f} € vs {ancien:.0f} € actuel (écart > 35 %), vérifier la correspondance")
-    cle = (lc, r.get("finition", "").strip().lower(), r.get("motorisation", "").strip().lower())
+    cle = (lc, r.get("marque", ""), r.get("modele", ""), r.get("finition", "").strip().lower(), r.get("motorisation", "").strip().lower())
     if cle in vus:
         AVERTISSEMENTS.append(f"{ou} : doublon {cle}")
     vus.add(cle)

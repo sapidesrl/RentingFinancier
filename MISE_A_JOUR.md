@@ -30,6 +30,7 @@ Pour chaque marque :
 2. recollecte ses prix (liste PDF datée > configurateur > page d'offre) et ses offres de loyer, en réutilisant les sources du journal (section de la marque) ;
 3. lance `python3 scripts/valider.py` et corrige ;
 4. ajoute au journal une section « <Marque> – mise à jour du JJ/MM/AAAA ».
+Pour chaque version, complète data/caracteristiques.csv (autonomie WLTP min–max, consommation, puissance, batterie, transmission, recharge DC/AC, 10→80 %, 0→100) avec ce qu'affiche la même page : pas de second passage.
 Les offres de bornes sont dans data/bornes.csv : mets à jour celles qui ont un prix publié et ajoute les fournisseurs qui en publient un.
 À la fin : `python3 scripts/maj_prix.py ecarts`, puis montre-moi les hausses / baisses principales avant de publier.
 Rappels : sites officiels belges uniquement, aucun formulaire, aucune connexion, rien d'inventé.
@@ -42,6 +43,12 @@ Conseils tirés du premier relevé (novembre 2026) :
 - **Hyundai** : configurateur lent ; le prix catalogue figure dans l'étape « Résumé ».
 - **Kia** : offres pro sur `b2b.kia-showroom.be/fr/cars/<modèle>`.
 - **Tesla** : configurateur, mode « Business : Renting Financier ».
+- **BYD** (importateur Inchcape) : configurateur `bydauto.be/fr/configurator/models` (prix catalogue, autonomie, puissance par finition) ; offres pro sur `drive.bydauto.be/fr/professional/financial-renting` (bouton « info » de chaque carte).
+
+Où lire l'autonomie WLTP (et les autres caractéristiques) :
+- Mercedes, Peugeot : liste de prix PDF ; VW, Audi, Cupra : liste des motorisations du configurateur (« Afficher les détails ») ;
+- Škoda : `cc.skoda-auto.com/bel/fr-BE/engine-scenic` (« Gamme WLTP combinée de/à ») ; BMW : cartes Moteurs du configurateur (« WLTP de la gamme électrique ») ;
+- Hyundai : Motorisation > Caractéristiques techniques ; Renault : étape Moteur ; Polestar : `/configure/<modèle>/specifications` ; Tesla : en-tête du configurateur.
 
 ## 4. Vérifier et publier
 
@@ -53,6 +60,10 @@ git add -A && git commit -m "Mise à jour des prix – $(date +%m/%Y)" && git pu
 
 Le push déclenche le workflow GitHub Pages (`.github/workflows/pages.yml`), qui régénère `site/data` et publie le site en 1 à 2 minutes.
 
-## 5. Images et pages de référence
+## 5. Caractéristiques techniques
+
+`data/caracteristiques.csv` : une ligne par motorisation (clé `ligne_classeur`, ou `marque|modele|motorisation` pour les versions hors classeur). Le site s'en sert pour le filtre « Autonomie min », les cartes et le comparateur. Valeur absente = vide (rien d'estimé).
+
+## 6. Images et pages de référence
 
 `data/modeles_ref.csv` : une ligne par modèle (page officielle et image). Les images sont affichées depuis le site du constructeur, sans copie. Si une image casse, la carte affiche une silhouette : remplacez l'URL par l'`og:image` de la page modèle, ou par la plus grande image de la page.

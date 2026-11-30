@@ -18,5 +18,8 @@ Commence par une recherche « liste de prix » / « prijslijst » / « tarifs »
 | 11 | Tesla | 6 | https://www.tesla.com/fr_be (configurateurs Model 3 et Model Y) |
 | 12 | Kia | offres seulement | https://www.kia.com/be/fr |
 | 13 | Volvo | 2 (EX30 Cross Country) + offres | https://www.volvocars.com/be/fr |
+| 14 | BYD | hors classeur (versions à ajouter) | https://www.bydauto.be/fr/configurator/models (importateur Inchcape) ; offres pro : https://drive.bydauto.be/fr/professional/financial-renting |
 
 Pour les offres de renting, regarde surtout les pages « Business », « Professionnels », « Fleet » ou « Offres ».
+
+Pour chaque version relevée, note aussi ses caractéristiques dans `data/caracteristiques.csv` (autonomie WLTP min–max, consommation, puissance, batterie, transmission, recharge DC max / AC, 10→80 %, 0→100) quand la page officielle les affiche : un seul passage par page.

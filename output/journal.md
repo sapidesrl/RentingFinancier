@@ -233,3 +233,19 @@
 **Manque / remarques**
 - Ligne 117 (EX30 Cross Country P8 AWD) : seule la motorisation P5 Long Range est proposée dans le configurateur belge → pas de prix.
 - **Aucune offre de loyer publiée** : les filtres « Renting financier » et « Leasing opérationnel » de la page promotions ne renvoient aucune offre ; seules des offres d'achat (prix nets remisés) sont publiées, par ex. EX30 Cross Country P5 LR Plus Business Edition dès 34.606,12 € HTVA pour les professionnels.
+
+## Autonomie WLTP et caractéristiques – relevé du 30/11/2026
+
+- Nouveau fichier `data/caracteristiques.csv` (une ligne par motorisation) : autonomie WLTP min–max relevée sur les sites officiels belges pour 541 versions sur 556 (191 lignes du classeur + versions hors classeur).
+- Sources par marque : listes de prix PDF (Mercedes, Peugeot), configurateurs (VW, Audi, Cupra, Škoda, BMW, Hyundai, Renault, Polestar, Tesla, Volvo). Fourchette min–max = selon jantes / finitions quand le site la donne, sinon valeur unique.
+- Sans autonomie officielle trouvée : ID.4 Pure (ligne 12, page d'offre sans autonomie, modèle plus configurable), ID. Buzz sauf Pro court (lignes 27, 29–33 : le configurateur utilitaires n'affiche pas l'autonomie ; la page modèle ne donne que 470 km pour la Pro 77 kWh net), ID.5 Pro 79 kWh (stock), BMW iX5 (non affichée).
+- Remarques : Škoda Enyaq 85x et Enyaq Coupé 85x affichent la même plage que la version 85 RWD (valeur reprise telle quelle). Renault Mégane : valeur unique « selon l'équipement » de la fiche caractéristiques. Hyundai Ioniq 6 84 kWh RWD : relevé en Balance Sunroof seulement.
+- Les autres colonnes (puissance, consommation, recharge, 0→100) sont remplies quand la page parcourue les affichait (Tesla, BYD, Cupra…) ; elles seront complétées lors des prochaines mises à jour, en même temps que les prix (un seul passage par page).
+
+## BYD – relevé du 30/11/2026 (marque hors classeur)
+
+- BYD n'est pas dans `data/a_chiffrer.csv` : toutes les lignes ont `ligne_classeur` vide (versions à ajouter au classeur).
+- Source : configurateur belge de l'importateur Inchcape https://www.bydauto.be/fr/configurator/models (prix catalogue TVAC par finition, hors remise commerciale ; HTVA calculé). byd.com/fr-be n'est qu'une page institutionnelle.
+- 17 finitions 100 % électriques : Dolphin Surf (Active, Boost, Comfort), Dolphin (Comfort, Design), Atto 2 (Comfort), Atto 3 EVO (Design RWD 230 kW, Excellence AWD 330 kW), Seal (Comfort 170 kW, Design 230 kW, Excellence AWD 390 kW), Seal U (Comfort, Design), Sealion 7 (Comfort RWD, Design et Excellence AWD), Tang (AWD 380 kW, 7 places). Hybrides DM-i exclus.
+- Caractéristiques : autonomie WLTP, puissance, 0→100, recharge DC selon ce que montre chaque carte de finition. Capacité de batterie non publiée sur le site belge (brochure derrière un formulaire, non utilisée).
+- 6 offres de **renting financier** (Alpha Credit s.a., 60 mois, OA 30–35 %, du 01/11 au 30/11/2026 ; la page indique « 31/11/2026 ») : Dolphin Surf Active 149 €, Atto 2 249 €, Atto 3 EVO 309 €, Seal 289 €, Seal U 320 €, Sealion 7 339 € HTVA/mois, avec acompte (5 259 à 11 700 €). L'offre Dolphin (229 €/mois) de la page modèle date de septembre 2026 : non retenue.
