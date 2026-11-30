@@ -74,3 +74,27 @@ Le push déclenche le workflow GitHub Pages (`.github/workflows/pages.yml`), qui
 ## 7. Images et pages de référence
 
 `data/modeles_ref.csv` : une ligne par modèle (page officielle et image). Les images sont affichées depuis le site du constructeur, sans copie. Si une image casse, la carte affiche une silhouette : remplacez l'URL par l'`og:image` de la page modèle, ou par la plus grande image de la page.
+
+## 8. Contrôles automatiques (GitHub Actions)
+
+`.github/workflows/controles.yml` tourne tout seul :
+- **le 1er de chaque mois** : `scripts/maj_prix.py etat` (offres expirées, prix anciens) + vérification des liens → issue GitHub « Mise à jour mensuelle à faire » avec le rapport ;
+- **chaque lundi** : `scripts/verifier_liens.py` → issue « Liens à vérifier » seulement s'il y a des liens en erreur (404, 410, 5xx, DNS).
+
+Lancer à la main : onglet Actions > « Contrôles automatiques » > *Run workflow*, ou en local `python3 scripts/verifier_liens.py` (résultat dans `output/liens.md`). Les statuts 401/403/429 sont listés à part : beaucoup de constructeurs bloquent les robots alors que le lien marche dans un navigateur (VW, DS, Porsche…).
+
+## 9. Paramètres fiscaux à revoir
+
+| Quand | Quoi | Clés de `data/fiscalite.csv` |
+|---|---|---|
+| chaque trimestre (circulaire SPF Finances) | forfait max. de remboursement de la recharge à domicile, par région | `creg_tarif_kwh_tvac_fla` / `_wal` / `_bru` |
+| 1er janvier | minimum ATN, cotisation CO2 minimum, budget mobilité min/max, taxes de circulation | `atn_min_an_AAAA`, `co2_solidarite_min_mois_AAAA`, `budget_mobilite_min_AAAA` / `max_AAAA`, `taxe_circulation_ev_*` |
+| quand la loi change | déductibilité ISOC par année de commande | `deductibilite_ev_AAAA_pct` |
+
+Le site prend automatiquement, pour chaque paramètre annuel, la clé `…_AAAA` la plus récente qui ne dépasse pas l’année en cours : en janvier, il suffit d’ajouter les lignes de la nouvelle année (ex. `atn_min_an_2027`) puis de publier.
+
+## 10. Partage, export et suivi des devis (rappel)
+
+- « 🔗 Lien de partage » (onglets TCO et Renting) encode les paramètres dans l'URL (`#p=…`) : rien n'est envoyé à un serveur.
+- « CSV » exporte le tableau (séparateur `;`, ouvrable dans Excel) ; « Imprimer / PDF » utilise l'impression du navigateur.
+- Les devis saisis restent dans le navigateur (localStorage) ; badge « à relancer » après 7 jours sans réponse, alerte quand la date de validité de l'offre approche ou est dépassée.

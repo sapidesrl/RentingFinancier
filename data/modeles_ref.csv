@@ -1,10 +1,10 @@
 marque,modele,url_page,url_image
 Volkswagen,ID. Polo,https://www.volkswagen.be/fr/modeles/id-polo.html,https://assets.volkswagen.com/is/image/volkswagenag/ID_Polo_price_FR?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD04NjQmYmZjPW9mZiY0MDVm
-Volkswagen,ID. Polo GTI,https://www.volkswagen.be/fr/modeles/id-polo-gti.html,
+Volkswagen,ID. Polo GTI,https://www.volkswagen.be/fr/modeles/id-polo-gti.html,https://assets.volkswagen.com/is/image/volkswagenag/IDP0166_id-polo-gti_front-view-driving-shot_16-9?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD04NjQmYmZjPW9mZiY0MDVm
 Volkswagen,ID. Cross,https://www.volkswagen.be/fr/modeles/id-cross.html,https://assets.volkswagen.com/is/image/volkswagenag/IDCross_FR?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD02ODAmYmZjPW9mZiY0MTRm
 Volkswagen,ID.3 Neo,https://www.volkswagen.be/fr/modeles/id-3-neo.html,https://assets.volkswagen.com/is/image/volkswagenag/FR_ID.3-NEO_864x432?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD04NjQmYmZjPW9mZiY0MDVm
 Volkswagen,ID.4,https://www.volkswagen.be/fr/modeles/id4.html,https://assets.volkswagen.com/is/image/volkswagenag/FR_ID.4_864x432-2?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD04NjQmYmZjPW9mZiY0MDVm
-Volkswagen,ID.5,https://www.volkswagen.be/fr/modeles/id5.html,
+Volkswagen,ID.5,https://www.volkswagen.be/fr/modeles/id5.html,https://assets.volkswagen.com/is/image/volkswagenag/IC1258_ID5_interior_exterior_overview_fallback?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD04NjQmYmZjPW9mZiY0MDVm
 Volkswagen,ID. Tiguan,https://www.volkswagen.be/fr/modeles/id-tiguan.html,https://assets.volkswagen.com/is/image/volkswagenag/ID%20Tiguan%20Starting%20Price%20FR?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD04NjQmYmZjPW9mZiY0MDVm
 Volkswagen,ID.7,https://www.volkswagen.be/fr/modeles/id7.html,https://assets.volkswagen.com/is/image/volkswagenag/NL_ID.7_864x432-2?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD04NjQmYmZjPW9mZiY0MDVm
 Volkswagen,ID.7 Tourer,https://www.volkswagen.be/fr/modeles/id7-tourer.html,https://assets.volkswagen.com/is/image/volkswagenag/FR_ID.7%20Tourer_864x432-1?Zm10PXdlYnAtYWxwaGEmcWx0PTc5JndpZD04NjQmYmZjPW9mZiY0MDVm
@@ -12,7 +12,7 @@ Volkswagen,ID. Buzz (empatt. court),https://www.volkswagen-commercial-vehicles.b
 Volkswagen,ID. Buzz (empatt. long),https://www.volkswagen-commercial-vehicles.be/fr/modeles/id-buzz.html,https://assets.volkswagen.com/is/image/volkswagenag/ID-Buzz-header-2?Zml0PWNyb3AsMSZmbXQ9d2VicC1hbHBoYSZxbHQ9Nzkmd2lkPTE5MjAmaGVpPTEwODAmYWxpZ249MC4wMCwwLjAwJmJmYz1vZmYmNjdkZQ==
 Audi,A2 e-tron,https://www.audi.be/fr/modeles/a2-e-tron/a2-e-tron/,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:2d5f2575-113d-4a10-8d7a-03ec943ba06c/as/A2e_2026_9666-L.jpg
 Audi,Q4 e-tron,https://www.audi.be/fr/modeles/q4-e-tron/nouvelle-q4-e-tron/,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9aa438ab-0325-46e6-924a-d221dd83a0be/as/Q4_e_tron_PA_SUV_AU316_Alpha_A_3_000_3D3D_Light-L.png
-Audi,Q4 Sportback e-tron,https://www.audi.be/fr/modeles/q4-e-tron/nouvelle-q4-sportback-e-tron/,
+Audi,Q4 Sportback e-tron,https://www.audi.be/fr/modeles/q4-e-tron/nouvelle-q4-sportback-e-tron/,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:55d1db4c-3516-40e1-ad48-b5f6f8176687/as/Q4_e_tron_PA_SB_AU316_Alpha_A_8_000_V6V6-L.png
 Audi,Q6 e-tron,https://www.audi.be/fr/modeles/q6-e-tron/q6-suv-e-tron/,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:33144299-74c1-48ec-80d5-3b0a9b639ba1/as/Q6_2023_5202_3_Cast-L.jpg
 Audi,Q6 Sportback e-tron,https://www.audi.be/fr/modeles/q6-e-tron/q6-sportback-e-tron/,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:9a3b456a-4f3d-4453-a6c7-3e4d330df44f/as/Q6_SB_2023_5221_2-L.jpg
 Audi,A6 Sportback e-tron,https://www.audi.be/fr/modeles/a6-e-tron/a6-sportback-e-tron/,https://emea-dam.audi.com/adobe/assets/urn:aaid:aem:f3373fce-620a-4f57-989c-1da799f87e6c/as/A6e_2023_5913_4-L.jpg
@@ -52,10 +52,10 @@ Peugeot,e-308 SW,https://www.peugeot.be/fr/gamme/nouvelle-peugeot-308-sw/electri
 Peugeot,e-408,https://www.peugeot.be/fr/gamme/nouvelle_408/electrique.html,https://www.peugeot.be/content/dam/peugeot/master/b2c/our-range/showroom/new-408/immersive-update/e-408/PEUGEOT_E408_REVEAL_GAUGE_M_1600x1200.jpg
 Peugeot,e-3008,https://www.peugeot.be/fr/gamme/nouveau-peugeot-3008/3008-electrique.html,https://www.peugeot.be/content/dam/peugeot/master/b2c/our-range/showroom/3008/2023-new-e-3008-/3008-white-label/e-3008-white-label-/NEW_E_3008_NO_BACKGROUND_Mobile_1600x1200.jpg
 Peugeot,e-5008,https://www.peugeot.be/fr/gamme/nouveau-peugeot-5008/5008-electrique.html,https://www.peugeot.be/content/dam/peugeot/master/b2c/our-range/showroom/5008/immersive-update/e-5008/PEUGEOT_E5008_M.jpg
-Škoda,Epiq,https://fr.skoda.be/modeles/epiq/epiq,
+Škoda,Epiq,https://fr.skoda.be/modeles/epiq/epiq,https://cdn.skoda-auto.com/images/sites/enmaster-v2/dcdf9252-143e-40a1-b1a3-b659327d1814/01dfced315374ee096941feec8b3aefc/DerivativeIntroductionModule/7b60ce5d2e2dd9924bc5ccf53f259c88/517a7c8aa96236dc9d8954f4916e42718d6bf87515b75d7ab74272b3bc3277bf/Default_bp1920_1.webp
 Škoda,Elroq,https://fr.skoda.be/modeles/elroq/elroq,https://cdn.skoda-auto.com/images/sites/enmaster-v2/cae3c893-eaa9-4b06-9964-c3dfcf5c93b5/8ce8390a49cddc6c2bdca3ac4ac79058/ModelCharacterGalleryModule/7632a1f0aa516594d6a0e94356eefae7250acf63669750b30971a08237c5496b/Default_bp1920_1.webp
 Škoda,Enyaq,https://fr.skoda.be/modeles/enyaq/enyaq,https://cdn.skoda-auto.com/images/sites/enmaster-v2/d54af62f-991c-42ea-b623-eff925daf250/f8d7dfe6d5c50f0d1ded2335af50eddc/ModelCharacterGalleryModule/7632a1f0aa516594d6a0e94356eefae7250acf63669750b30971a08237c5496b/Default_bp1920_1.webp
-Škoda,Enyaq Coupé,https://fr.skoda.be/modeles/enyaq/enyaq-coupe,
+Škoda,Enyaq Coupé,https://fr.skoda.be/modeles/enyaq/enyaq-coupe,https://cdn.skoda-auto.com/images/sites/enmaster-v2/4070aebb-8ea3-4387-b865-e7398036c493/075f8253f18a70a1d191a88268cf84af/DerivativeIntroductionModule/7b60ce5d2e2dd9924bc5ccf53f259c88/517a7c8aa96236dc9d8954f4916e42718d6bf87515b75d7ab74272b3bc3277bf/Default_bp1920_1.webp
 Škoda,Peaq,https://fr.skoda.be/modeles/peaq/peaq,
 Renault,Twingo E-Tech,https://fr.renault.be/vehicules-electriques/twingo-e-tech-electric.html,https://cdn.group.renault.com/ren/master/renault-new-cars/product-plans/rs1b2-htb-ph1/overview/renault-rs1b2-095-desktop-fr.jpg.ximg.large.webp/6068fc61fd.webp
 Renault,R5 E-Tech,https://fr.renault.be/vehicules-electriques/r5-e-tech-electric.html,https://cdn.group.renault.com/ren/master/renault-new-cars/product-plans/r5/my26/overview/renault-5-htb-ph1-my26-overview-desktop-001.jpg.ximg.large.webp/2eb6dfe2b7.webp
@@ -129,45 +129,46 @@ Fiat,500e,https://www.fiat.be/fr/modeles/fiat-500-electrique,https://www.fiat.be
 Jeep,Avenger Electric,https://www.jeep.be/fr/nouvelle-jeep-avenger/electrique,https://www.jeep.be/content/dam/jeep/crossmarket/avenger-mca/bev/12-menu/oct-26/bev/JEEP-AVENGER-BEV-MY27-268x160-FIGURINE_HEADER_MENU.png
 Jeep,Compass Full Electric,https://www.jeep.be/fr/nouvelle-jeep-compass/full-electric,https://www.jeep.be/content/dam/jeep/crossmarket/wl-header-new-figurines/compass-j4u-bev/legacy/oct-26/JEEP-COMPASS-MHEV-MY26-268x160-FIGURINE.png
 Alfa Romeo,Junior Elettrica,https://www.alfaromeo.be/fr/modeles/junior-elettrica,
-DS,DS 3 E-Tense,https://www.dsautomobiles.be/fr/electric-hybrid/100-electric.html,
-DS,DS N°4 E-Tense,https://www.dsautomobiles.be/fr/electric-hybrid/100-electric.html,
-DS,DS N°7 E-Tense,https://www.dsautomobiles.be/fr/electric-hybrid/100-electric.html,
-DS,DS N°8,https://www.dsautomobiles.be/fr/electric-hybrid/100-electric.html,
-Nissan,Leaf,https://fr.nissan.be/cf/vehicules/neufs/leaf,
-Nissan,Ariya,https://fr.nissan.be/vehicules/neufs/ariya.html,
-Nissan,Micra,https://micra-fr.nissan.be/,
-Toyota,bZ4X,https://nl.toyota.be/modellen/bz4x,
-Toyota,bZ4X Touring,https://nl.toyota.be/modellen/bz4x-touring,
-Toyota,Urban Cruiser,https://nl.toyota.be/modellen/urban-cruiser,
-Toyota,C-HR+,https://nl.toyota.be/modellen/toyota-c-hr-plus,
-Lexus,RZ,https://nl.lexus.be/nieuwe-autos/rz,
+DS,DS 3 E-Tense,https://www.dsautomobiles.be/fr/electric-hybrid/100-electric.html,https://www.dsautomobiles.be/content/dam/ds/master/ds-range/ds-3-midlife/thumbnails/ds3_etoile_e-tense.png
+DS,DS N°4 E-Tense,https://www.dsautomobiles.be/fr/electric-hybrid/100-electric.html,https://www.dsautomobiles.be/content/dam/ds/master/ds-range/ds-n4/thumbnails/N4_E-TENSE.png
+DS,DS N°7 E-Tense,https://www.dsautomobiles.be/fr/electric-hybrid/100-electric.html,https://www.dsautomobiles.be/content/dam/ds/master/ds-range/ds-n%C2%B07/thumbnails/N7_E-TENSE-Cristal_Pearl.png
+DS,DS N°8,https://www.dsautomobiles.be/fr/electric-hybrid/100-electric.html,https://www.dsautomobiles.be/content/dam/ds/master/ds-range/ds-n8/thumbnails/D85.png
+Nissan,Leaf,https://fr.nissan.be/cf/vehicules/neufs/leaf,https://www-europe.nissan-cdn.net/cf/api/assets/f/288274551197823/2560x1440/bbc06f4e85/25tdieulhd_pz1d_ybr_h_000.png/m/2560x0/filters:quality(75):format(webp)
+Nissan,Ariya,https://fr.nissan.be/vehicules/neufs/ariya.html,https://www-europe.nissan-cdn.net/content/dam/Nissan/nissan_europe/vehicles/ariya_refresh/885263a-F275-23TDIEULHD_PZ1A_L2_ENGAGE_PS_LHD_XGU_001_CMJN.jpg
+Nissan,Micra,https://micra-fr.nissan.be/,https://a.storyblok.com/f/298759/3000x1600/ee8b8c29fa/l-drive-with-more-confidence.png
+Toyota,bZ4X,https://nl.toyota.be/modellen/bz4x,https://scene7.toyota.eu/is/image/toyotaeurope/TOY_bZ4X_2025_TME_Shot4_0001:Large-Landscape
+Toyota,bZ4X Touring,https://nl.toyota.be/modellen/bz4x-touring,https://scene7.toyota.eu/is/image/toyotaeurope/2025_bZ4X+Touring_MAIN_01:Large-Landscape
+Toyota,Urban Cruiser,https://nl.toyota.be/modellen/urban-cruiser,https://scene7.toyota.eu/is/image/toyotaeurope/UC0011a_25_WEB:Large-Landscape
+Toyota,C-HR+,https://nl.toyota.be/modellen/toyota-c-hr-plus,https://scene7.toyota.eu/is/image/toyotaeurope/CSUV0004a_25:Large-Landscape
+Dacia,Spring,https://fr.dacia.be/gamme-electrique-et-hybride/spring.html,https://cdn.group.renault.com/dac/master/dacia-vn/vehicules/evader-twd-ph1/order-opening/herozone/dacia-spring-twd-ph1-herozone-001-desktop.jpg.ximg.large.webp/ee0ff7d747.webp
+Alpine,A290,https://fr.alpinecars.be/modeles-electriques/a290.html,https://cdn.group.renault.com/alp/master/alpine-new-cars/product-plans/a290/editorial-overview/hero-zone/alpine-a290-001-background-desktop.jpg.ximg.large.webp/299cfa39b4.webp
+Alpine,A390,https://fr.alpinecars.be/modeles-electriques/a390.html,https://cdn.group.renault.com/alp/master/alpine-new-cars/product-plans/a390/herozone/alpine-a390-herozone-001-desktop.jpg.ximg.large.webp/7e17613c72.webp
+Porsche,Taycan,https://www.porsche.com/belgium/fr/models/taycan/,https://images.porsche.com/f/285489813253582/3435x976/760c082f65/series-taycan-models-model-variant-image.png
+Porsche,Taycan Sport Turismo,https://www.porsche.com/belgium/fr/models/taycan/,https://images.porsche.com/f/285489813253582/3435x976/ea76022a85/series-taycan-sport-turismo-models-model-variant-image.png
+Porsche,Taycan Cross Turismo,https://www.porsche.com/belgium/fr/models/taycan/,
+Porsche,Macan Electric,https://www.porsche.com/belgium/fr/models/macan/,https://images.porsche.com/f/285489813253582/3493x1123/73bd651635/series-macan-electric-models-model-variant-image.png
+Porsche,Cayenne Electric,https://www.porsche.com/belgium/fr/models/cayenne/,
+Porsche,Cayenne Coupé Electric,https://www.porsche.com/belgium/fr/models/cayenne/,
+Zeekr,001,https://www.zeekr.eu/fr-be/models/001,https://www.datocms-assets.com/128969/1756813410-2025_08_zeekr001_0013_v002_fa_srgb.jpg
+Zeekr,7X,https://www.zeekr.eu/fr-be/models/7x,https://www.datocms-assets.com/128969/1791289381-7x_facelift-2.jpg
+Zeekr,7GT,https://www.zeekr.eu/fr-be/models/7gt,https://www.datocms-assets.com/128969/1774277656-cc1e_ext_3qf_mysticlillac_rimb.png
+Zeekr,X,https://www.zeekr.eu/fr-be/models/x,https://www.datocms-assets.com/128969/1729822965-value3-pc.jpg
+Xpeng,G6,https://www.xpeng.com/be/nl-BE/model/g6,https://s-cdn.xpeng.com/commoncms/prod/2025-07-08/23fa362849db4e7f931a4e228c327900.jpg
+Xpeng,P7+,https://www.xpeng.com/be/nl-BE/model/p7plus,https://s-cdn.xpeng.com/commoncms/prod/2025-12-26/22640d929ddc451a88cf46586722124c.jpg
+Xpeng,L03,https://www.xpeng.com/be/nl-BE/model/L03,https://s-cdn.xpeng.com/commoncms/prod/2026-07-03/299ea4e8fe5c42f3a91f551afb087d1f.jpg?name=PC-P1%401.5x
+Xpeng,G9L,https://www.xpeng.com/be/nl-BE/model/G9L,https://s-cdn.xpeng.com/commoncms/prod/2026-10-08/e7cd1e0d35b94339a815701a96fd75a2.jpg
+Leapmotor,T03,https://www.leapmotor.net/fr-be/modeles/t03,
+Leapmotor,B03X,https://www.leapmotor.net/fr-be/modeles/b03x,https://www.leapmotor.net/images/default-source/b03x/leap_motor_b03x_rgb_02_hires-16c1fa2e5fb784421afd6535279680f1d.jpg
+Leapmotor,B05,https://www.leapmotor.net/fr-be/modeles/b05,https://www.leapmotor.net/images/default-source/b05/260225_leapmotors-car_exterior-0150-1.jpg
+Leapmotor,B10,https://www.leapmotor.net/fr-be/modeles/b10,https://www.leapmotor.net/images/default-source/b10/b10_hero.jpg
+Leapmotor,C10,https://www.leapmotor.net/fr-be/modeles/c10,https://www.leapmotor.net/images/default-source/c10/lm_c10_forest(3).jpg
+Lynk & Co,02,https://www.lynkco.com/fr-be/cars/02,https://fde-web-prd-001-gdegamg8eeebbuf9.z01.azurefd.net/-/jssmedia/lynkco-global-portal/media-library-2025/02/02-new/02-hero-feel-electric.jpg
+Lotus,Eletre,https://www.lotuscars.com/fr-BE/eletre,https://wlt-p-001.sitecorecontenthub.cloud/api/public/content/0dd1d2fd81e241d79c4b18380ecb6f8d
+Lotus,Emeya,https://www.lotuscars.com/fr-BE/emeya,https://wlt-p-001.sitecorecontenthub.cloud/api/public/content/d325fc2de33748b3ae23e95e14ca465e
+Lexus,RZ,https://nl.lexus.be/nieuwe-autos/rz,https://scene7.toyota.eu/is/image/toyotaeurope/2026-lexus-rz-comparison-1920x1080-161130
 Lexus,ES,https://nl.lexus.be/nieuwe-autos/es,
-Lexus,TZ,https://nl.lexus.be/nieuwe-autos/tz,
-Dacia,Spring,https://fr.dacia.be/gamme-electrique-et-hybride/spring.html,
-Alpine,A290,https://fr.alpinecars.be/modeles-electriques/a290.html,
-Alpine,A390,https://fr.alpinecars.be/modeles-electriques/a390.html,
+Lexus,TZ,https://nl.lexus.be/nieuwe-autos/tz,https://scene7.toyota.eu/is/image/toyotaeurope/2026-TZ-Model-Page-Hero-02-1920x1080-00
 Smart,#1,https://be.smart.com/fr/models/hashtag-one/,
 Smart,#3,https://be.smart.com/fr/models/hashtag-three/,
 Smart,#5,https://be.smart.com/fr/models/hashtag-five/,
-Porsche,Taycan,https://www.porsche.com/belgium/fr/models/taycan/,
-Porsche,Taycan Sport Turismo,https://www.porsche.com/belgium/fr/models/taycan/,
-Porsche,Taycan Cross Turismo,https://www.porsche.com/belgium/fr/models/taycan/,
-Porsche,Macan Electric,https://www.porsche.com/belgium/fr/models/macan/,
-Porsche,Cayenne Electric,https://www.porsche.com/belgium/fr/models/cayenne/,
-Porsche,Cayenne Coupé Electric,https://www.porsche.com/belgium/fr/models/cayenne/,
-Zeekr,001,https://www.zeekr.eu/fr-be/models/001,
-Zeekr,7X,https://www.zeekr.eu/fr-be/models/7x,
-Zeekr,7GT,https://www.zeekr.eu/fr-be/models/7gt,
-Zeekr,X,https://www.zeekr.eu/fr-be/models/x,
-Xpeng,G6,https://www.xpeng.com/be/nl-BE/model/g6,
-Xpeng,P7+,https://www.xpeng.com/be/nl-BE/model/p7plus,
-Xpeng,L03,https://www.xpeng.com/be/nl-BE/model/L03,
-Xpeng,G9L,https://www.xpeng.com/be/nl-BE/model/G9L,
-Leapmotor,T03,https://www.leapmotor.net/fr-be/modeles/t03,
-Leapmotor,B03X,https://www.leapmotor.net/fr-be/modeles/b03x,
-Leapmotor,B05,https://www.leapmotor.net/fr-be/modeles/b05,
-Leapmotor,B10,https://www.leapmotor.net/fr-be/modeles/b10,
-Leapmotor,C10,https://www.leapmotor.net/fr-be/modeles/c10,
-Lynk & Co,02,https://www.lynkco.com/fr-be/cars/02,
-Lotus,Eletre,https://www.lotuscars.com/fr-BE/eletre,
-Lotus,Emeya,https://www.lotuscars.com/fr-BE/emeya,
+Smart,#2,https://be.smart.com/fr/models/hashtag-two/,

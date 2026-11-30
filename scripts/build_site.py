@@ -105,6 +105,29 @@ def main():
             "remarque": r["remarque"],
         })
 
+    # Lignes du classeur déjà chiffrées avec un prix belge (Kia, Volvo…) et absentes de prix_be.csv
+    deja = {v["ligne"] for v in versions if v["ligne"]}
+    for lc, base in ref.items():
+        if lc in deja or not base.get("source_actuelle", "").startswith("BE") or not num(base.get("prix_tvac_actuel")):
+            continue
+        m = modeles.get((base["marque"], base["modele"]), {})
+        au = carac_ligne.get(lc) or carac_nom.get("|".join([base["marque"], base["modele"], base["motorisation"]]), {})
+        tvac = num(base["prix_tvac_actuel"])
+        versions.append({
+            "id": len(versions), "ligne": lc, "marque": base["marque"], "modele": base["modele"],
+            "motorisation": base["motorisation"], "motorisation_classeur": base["motorisation"], "finition": "",
+            "transmission": base.get("transmission") or au.get("transmission") or deduire_transmission(base["motorisation"]),
+            "batterie_kwh": num(base.get("batterie_kwh")) or num(au.get("batterie_kwh")),
+            "puissance_kw": num(au.get("puissance_kw")), "conso_kwh_100km": num(au.get("conso_kwh_100km")),
+            "charge_dc_max_kw": num(au.get("charge_dc_max_kw")), "charge_ac_kw": num(au.get("charge_ac_kw")),
+            "recharge_10_80_min": num(au.get("recharge_10_80_min")), "acceleration_0_100_s": num(au.get("acceleration_0_100_s")),
+            "autonomie_min_km": num(au.get("autonomie_min_km")), "autonomie_max_km": num(au.get("autonomie_max_km")),
+            "url_carac": au.get("url_source") or "",
+            "prix_tvac": tvac, "prix_htva": round(tvac / 1.21, 2), "date_tarif": "", "type_source": "classeur",
+            "url_source": "", "url_page": m.get("url_page") or "", "url_image": m.get("url_image") or "",
+            "remarque": f"prix belge repris du classeur ({base['source_actuelle']}) ; HTVA calculé",
+        })
+
     offres = []
     for i, r in enumerate(lire("output/offres_renting.csv")):
         lc = r["ligne_classeur"].strip()

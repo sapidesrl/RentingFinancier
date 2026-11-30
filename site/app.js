@@ -22,7 +22,7 @@ const TRANS = { FWD: "Traction (roues avant)", RWD: "Propulsion (roues arrière)
 const TRANS_COURT = { FWD: "Traction", RWD: "Propulsion", AWD: "4 roues motrices" };
 const trans = (c, court = false) => c ? `<span title="${esc(TRANS[c] || c)} (${esc(c)})">${esc((court ? TRANS_COURT : TRANS)[c] || c)}</span>` : "—";
 const TYPES = { renting_financier: "Renting financier", leasing_operationnel: "Leasing opérationnel", leasing_financier: "Leasing financier", credit: "Crédit" };
-const SRC = { liste_pdf: "Liste de prix PDF", configurateur: "Configurateur", page_modele: "Page modèle", page_offre: "Page d'offre" };
+const SRC = { liste_pdf: "Liste de prix PDF", configurateur: "Configurateur", page_modele: "Page modèle", page_offre: "Page d'offre", classeur: "Classeur (liste de prix BE)" };
 
 /* ---------------- Chargement ---------------- */
 async function charger() {
@@ -32,7 +32,7 @@ async function charger() {
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initVoitures(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); majComparateur();
+  initVoitures(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); majComparateur(); restaurerPartage();
 }
 
 /* ---------------- Onglets ---------------- */
@@ -282,6 +282,7 @@ const CHAMPS = [
   ["km_an", "Kilométrage annuel", "number"], ["entretien", "Entretien / services HTVA par mois (hors loyer)", "number"],
   ["duree", "Durée (mois)", "number"], ["acompte", "Acompte / 1er loyer majoré HTVA", "number"], ["loyer", "Loyer mensuel HTVA", "number"],
   ["oa_pct", "Option d'achat (% du prix)", "number"], ["oa_eur", "ou OA (€ HTVA)", "number"], ["frais", "Frais de dossier HTVA", "number"],
+  ["validite", "Offre valable jusqu'au", "date"],
 ];
 let DEVIS = [];
 function sauverDevis() { localStorage.setItem("devis", JSON.stringify(DEVIS)); }
@@ -293,6 +294,15 @@ function initSimulateur() {
   $("#s-tva").addEventListener("input", rendreSim); $("#s-actu").addEventListener("input", rendreSim);
   rendreSim();
 }
+function joursDepuis(iso) { return iso ? Math.round((new Date(AUJ) - new Date(iso)) / 864e5) : null; }
+function suiviDevis(d) {
+  const out = [];
+  if (d.statut === "demandé") { const j = joursDepuis(d.date_demande); out.push(j != null && j >= 7 ? `<span class="badge relance">à relancer (${j} j)</span>` : `<span class="badge">en attente${j != null ? ` depuis ${j} j` : ""}</span>`); }
+  if (d.validite) { const j = -joursDepuis(d.validite); out.push(j < 0 ? `<span class="badge bad">expirée le ${dateFr(d.validite)}</span>` : j <= 7 ? `<span class="badge warn">expire dans ${j} j</span>` : `<span class="badge ok">valable jusqu'au ${dateFr(d.validite)}</span>`); }
+  if (d.date_reponse) out.push(`réponse du ${dateFr(d.date_reponse)}`);
+  return out.join("<br>") || "—";
+}
+
 function tauxImplicite(pv, acompte, loyer, n, oa) {
   // Loyers payables d'avance : pv = acompte + Σ_{t=0}^{n-1} loyer/(1+r)^t + oa/(1+r)^n
   if (!(pv > 0 && n > 0)) return null;
@@ -332,6 +342,7 @@ function rendreSim() {
        ["Total avec rachat, TVA non récupérée incluse", "netTva", eur], ["Coût actualisé (TVA non récupérée incluse)", "va", eur],
        ["Surcoût vs prix du véhicule", "surcout", eur], ["Taux implicite annuel", "taux", x => x == null ? "—" : nb(x, 2) + " %"]]
       .map(([lbl, k, f]) => { const b = best(k); return `<tr><th>${lbl}</th>${res.map(r => `<td class="n ${r[k] === b && res.length > 1 && ["netTva", "va", "taux", "surcout"].includes(k) ? "best" : ""}">${f(r[k])}</td>`).join("")}</tr>`; }).join("")}
+    <tr><th>Suivi</th>${DEVIS.map(d => `<td class="small">${suiviDevis(d)}</td>`).join("")}</tr>
     <tr><th>Remarques</th>${res.map((r, i) => `<td class="small">${[
       !r.oaConnue ? "⚠ OA inconnue : saisissez-la pour un calcul juste." : r.oaPct != null && r.oaPct <= 15 ? "OA ≤ 15 % : plutôt un leasing financier." : "",
       r.surcout != null && r.surcout < 0 ? "⚠ Total inférieur au prix du véhicule : vérifiez acompte, OA et prix (données incomplètes ?)." : "",
@@ -346,6 +357,61 @@ function rendreSim() {
   $("#sim-synthese").innerHTML = ok.length > 1
     ? `<p>Le devis le moins cher en coût actualisé est le <b>devis ${ok[0].i + 1}</b> (${esc(DEVIS[ok[0].i].organisme || "sans nom")}) : ${eur(ok[0].r.va)}, soit ${eur(ok[1].r.va - ok[0].r.va)} de moins que le suivant.</p><p class="small">Les loyers sont supposés payables d'avance. Comparez des devis à durée, kilométrage et véhicule identiques.</p>`
     : `<p class="small">Les loyers sont supposés payables d'avance. Ajoutez au moins deux devis pour les classer.</p>`;
+}
+
+function budgetMobilite(c) {
+  const f = S.fiscalite.budget_mobilite_formule;
+  const mn = fiscAn("budget_mobilite_min"), mx = fiscAn("budget_mobilite_max");
+  if (!c.fiscOk && !f) return "";
+  // AR 10/09/2023, méthode forfaitaire : (1) voiture en leasing = coût annuel employeur (loyer, frais, TVA non déductible, impôt sur frais non admis, cotisation CO2) ;
+  // (2) voiture achetée / leasing financier = valeur catalogue × 25 % + cotisation CO2. Part variable « carburant » non incluse.
+  const an = c.n / 12, T = c.R.T;
+  const m1 = (c.fiscOk ? T.tco2 : T.tco1) / an;
+  const m2 = (+$("#t-catval").value || 0) * 0.25 + (T.co2 || 0) / an;
+  const borne = x => Math.min(mx ?? Infinity, Math.max(mn ?? 0, x));
+  return `<div class="kpi"><div class="v">${eur(borne(m1))}</div><div class="l">budget mobilité annuel indicatif (voiture en leasing/renting)</div><div class="small">coût annuel employeur ${eur(m1)} ; méthode « valeur catalogue × 25 % + CO2 » (achat, leasing financier) : ${eur(borne(m2))}${mn != null ? `. Borné entre ${eur(mn)} et ${eur(mx)} (${(fiscAnCle("budget_mobilite_min") || "").slice(-4)}), et au plus 1/5 de la rémunération brute annuelle` : ""}. Part variable carburant/recharge non incluse. ${f ? lien(f.url, "AR 10/09/2023") : ""} ${fiscAnCle("budget_mobilite_min") ? lien(S.fiscalite[fiscAnCle("budget_mobilite_min")].url, "ONSS") : ""}</div></div>`;
+}
+
+/* ---------------- Partage, export, impression ---------------- */
+const b64e = o => btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+const b64d = t => JSON.parse(decodeURIComponent(escape(atob(t.replace(/-/g, "+").replace(/_/g, "/")))));
+function etatTco() { const o = {}; $$("#tab-tco .calc input, #tab-tco .calc select").forEach(e => { if (e.id) o[e.id] = e.type === "checkbox" ? e.checked : e.value; }); return o; }
+async function copier(txt, msgSel) { try { await navigator.clipboard.writeText(txt); } catch { prompt("Copiez ce lien :", txt); } if (msgSel) { $(msgSel).textContent = "Lien copié."; setTimeout(() => $(msgSel).textContent = "", 3000); } }
+function lienPartage(etat) { return `${location.origin}${location.pathname}#p=${b64e(etat)}`; }
+function restaurerPartage() {
+  const m = location.hash.match(/^#p=(.+)$/); if (!m) return false;
+  try {
+    const e = b64d(m[1]);
+    if (e.d) { DEVIS = e.d.map(d => ({ ...d })); sauverDevis(); rendreSim(); }
+    if (e.t) {
+      if (e.t["t-version"] != null) { $("#t-version").value = e.t["t-version"]; preremplirTco(true); }
+      Object.entries(e.t).forEach(([id, v]) => { const el = document.getElementById(id); if (el && id !== "t-version") { if (el.type === "checkbox") el.checked = v; else el.value = v; } });
+      if (e.t["t-entretien"] != null) { preremplirTco(false); $("#t-entretien").value = e.t["t-entretien"]; }
+      rendreTco();
+    }
+    onglet(e.t ? "tco" : "renting");
+    alerte("Simulation partagée chargée.");
+    return true;
+  } catch (err) { console.error(err); alerte("Lien de partage illisible."); return false; }
+}
+function csvDe(lignes) { return "﻿" + lignes.map(l => l.map(x => { const t = String(x ?? "").replace(/ | /g, " "); return /[;"\n]/.test(t) ? `"${t.replace(/"/g, '""')}"` : t; }).join(";")).join("\r\n"); }
+function tableEnLignes(t) { return [...t.querySelectorAll("tr")].map(tr => [...tr.children].map(td => td.innerText.replace(/\s+/g, " ").trim())); }
+function telecharger(nom, contenu) { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([contenu], { type: "text/csv;charset=utf-8" })); a.download = nom; document.body.append(a); a.click(); a.remove(); }
+function initPartage() {
+  $("#t-partage").addEventListener("click", () => copier(lienPartage({ t: etatTco() }), "#t-msg"));
+  $("#s-partage").addEventListener("click", () => copier(lienPartage({ d: DEVIS }), "#s-msg"));
+  $("#t-print").addEventListener("click", () => { onglet("tco"); setTimeout(() => window.print(), 100); });
+  $("#t-csv").addEventListener("click", () => {
+    const c = calculTco(); if (!c) return;
+    const L = [[`Simulation TCO – ${c.v.marque} ${c.v.modele} ${c.v.motorisation} ${c.v.finition || ""}`], [`${c.n} mois ; ${c.km} km/an ; générée le ${dateFr(AUJ)}`], [],
+      ["Année par année"], ...tableEnLignes($("#t-annees")), [], ["ATN"], ...tableEnLignes($("#t-atn")), [], ["Comparaison des durées"], ...tableEnLignes($("#t-durees")), [], ["Paramètres"], ...Object.entries(etatTco())];
+    telecharger(`tco_${c.v.marque}_${c.v.modele}_${c.n}m.csv`.replace(/\s+/g, "_"), csvDe(L));
+  });
+  $("#s-csv").addEventListener("click", () => {
+    const H = ["Statut", "Organisme", "Véhicule", "Prix HTVA", "km/an", "Durée", "Acompte", "Loyer", "Entretien/mois", "OA %", "OA €", "Frais", "Validité", "Total avec rachat (HTVA)", "Coût actualisé", "Taux implicite %", "Note"];
+    const L = [H, ...DEVIS.map(d => { const r = calculDevis(d); return [d.statut, d.organisme, d.vehicule, d.prix_htva, d.km_an, d.duree, d.acompte, d.loyer, d.entretien, d.oa_pct, d.oa_eur, d.frais, d.validite, Math.round(r.avecOA), Math.round(r.va), r.taux == null ? "" : r.taux.toFixed(2), d.note]; })];
+    telecharger(`devis_${AUJ}.csv`, csvDe(L));
+  });
 }
 
 /* ---------------- Demande de devis ---------------- */
@@ -394,8 +460,46 @@ function ouvrirDemande(opts = {}) {
   composerDemande();
   $("#devis-demande").scrollIntoView({ behavior: "smooth" });
 }
+const TYPES_NL = { renting_financier: "financiële renting", leasing_financier: "financiële leasing", leasing_operationnel: "operationele leasing (full service)" };
+const LIB_ENT_NL = { "": "", entretien: "periodiek onderhoud", entretien_usure: "periodiek onderhoud en slijtageonderdelen", entretien_pneus: "onderhoud, slijtageonderdelen en banden (zomer/winter)", full: "full service: onderhoud, slijtageonderdelen, banden, pechhulp en vervangwagen" };
+const SERV_NL = { "assurance omnium": "omniumverzekering", "assistance": "pechhulp", "véhicule de remplacement": "vervangwagen", "carte de recharge": "laadkaart", "borne de recharge à domicile installée": "geïnstalleerde laadpaal thuis" };
+const eurNl = v => v == null || isNaN(v) ? "—" : new Intl.NumberFormat("nl-BE", { style: "currency", currency: "EUR", maximumFractionDigits: 0 }).format(v);
+const nbNl = v => new Intl.NumberFormat("nl-BE").format(v);
+function composerDemandeNl(v) {
+  const t = $("#d-type").value, n = +$("#d-duree").value, km = +$("#d-km").value;
+  const org = $("#d-org-autre").value.trim() || $("#d-org").value;
+  const soc = $("#d-societe").value.trim(), bce = $("#d-bce").value.trim(), contact = $("#d-contact").value.trim(), tel = $("#d-tel").value.trim();
+  const ac = $("#d-acompte").value, oa = $("#d-oa").value, ent = $("#d-ent").value;
+  const servs = $$(".d-serv").filter(c => c.checked).map(c => SERV_NL[c.value] || c.value);
+  const nomV = `${v.marque} ${v.modele} – ${v.motorisation}${v.finition ? " – " + v.finition : ""}`;
+  $("#d-objet").value = `Offerteaanvraag ${TYPES_NL[t]} – ${v.marque} ${v.modele}${v.finition ? " " + v.finition : ""} – ${n} maanden / ${nbNl(km)} km per jaar`;
+  const L = [org ? `Geachte mevrouw, geachte heer (${org}),` : "Geachte mevrouw, geachte heer,", "",
+    `${soc ? `Onze onderneming ${soc}${bce ? ` (ondernemingsnummer ${bce})` : ""}` : "Onze onderneming"} wenst een offerte te ontvangen voor ${TYPES_NL[t]} van het volgende voertuig:`, "",
+    `- Voertuig: ${nomV}${$("#d-options").value.trim() ? ` (${$("#d-options").value.trim()})` : ""}`,
+    `- Referentiecatalogusprijs: ${eurNl(v.prix_tvac)} incl. btw / ${eurNl(v.prix_htva)} excl. btw${v.url_source ? ` (${v.url_source})` : ""}`,
+    `- Looptijd: ${n} maanden${$("#d-multi").checked ? "; graag ook de voorwaarden voor 36, 48, 60 en 72 maanden" : ""}`,
+    `- Kilometrage: ${nbNl(km)} km per jaar, of ${nbNl(km * n / 12)} km in totaal`,
+    `- Voorschot / verhoogde eerste huur: ${ac !== "" ? eurNl(+ac) + " excl. btw" : "volgens uw beste voorstel (graag ook een offerte zonder voorschot)"}`];
+  if (t !== "leasing_operationnel") L.push(`- Aankoopoptie op het einde van het contract: ${oa !== "" ? `${oa} % van de prijs excl. btw` : "te bepalen"}${t === "renting_financier" ? " (financiële renting: optie hoger dan 15 %)" : ""}`);
+  L.push(`- Onderhoud: ${ent ? LIB_ENT_NL[ent] + "; graag de maandelijkse kost excl. btw apart van de huurprijs vermelden" : "niet gewenst"}`);
+  if (servs.length) L.push(`- Gewenste diensten: ${servs.join(", ")} (maandelijkse kost excl. btw per dienst apart, a.u.b.)`);
+  if ($("#d-livraison").value.trim()) L.push(`- Gewenste levering: ${$("#d-livraison").value.trim()}`);
+  L.push("", "Om de offertes te kunnen vergelijken, vragen wij u te vermelden:",
+    "1. de maandelijkse huurprijs excl. btw en of die vooraf of achteraf betaalbaar is;",
+    "2. het voorschot of de verhoogde eerste huur excl. btw;",
+    "3. het bedrag van de aankoopoptie (of restwaarde) excl. btw;",
+    "4. de voertuigprijs excl. btw die voor de berekening gebruikt wordt (kortingen afgetrokken);",
+    "5. de dossierkosten en alle andere kosten;",
+    "6. de maandelijkse kost excl. btw van elke dienst (onderhoud, banden, verzekering…) en wat die omvat;",
+    "7. de toegepaste rentevoet, het contractuele kilometrage en de prijs per extra kilometer;",
+    "8. de geldigheidsduur van de offerte en de leveringstermijn.");
+  if ($("#d-remarques").value.trim()) L.push("", $("#d-remarques").value.trim());
+  L.push("", "Alvast bedankt voor uw antwoord.", "", "Met vriendelijke groeten,", "", [contact, soc, tel].filter(Boolean).join("\n") || "[Naam, onderneming, telefoon]");
+  $("#d-corps").value = L.join("\n");
+}
 function composerDemande() {
   const v = S.versions[+$("#d-version").value]; if (!v) return;
+  if ($("#d-lang") && $("#d-lang").value === "nl") return composerDemandeNl(v);
   const type = TYPES[$("#d-type").value], n = +$("#d-duree").value, km = +$("#d-km").value;
   const org = $("#d-org-autre").value.trim() || $("#d-org").value;
   const soc = $("#d-societe").value.trim(), bce = $("#d-bce").value.trim(), contact = $("#d-contact").value.trim(), tel = $("#d-tel").value.trim();
@@ -461,24 +565,26 @@ function extraireReponse(txt) {
   r.frais = cherche("frais de dossier|frais d['’]ouverture|dossierkosten|administratieve kosten");
   r.entretien = cherche("entretien|onderhoud|full service|services");
   r.prix_htva = cherche("prix (?:du v[ée]hicule|catalogue|d['’]achat|net)?[^0-9]{0,15}(?:HTVA|hors TVA)|montant financ[ée]|aankoopprijs|prijs (?:excl|exclusief)");
+  const val = T.match(/(?:valable|validit[ée]|geldig)[^0-9]{0,40}?([0-3]?[0-9])[\/.\-]([01]?[0-9])[\/.\-]((?:20)?[0-9]{2})/i);
+  r.validite = val ? `${val[3].length === 2 ? "20" + val[3] : val[3]}-${val[2].padStart(2, "0")}-${val[1].padStart(2, "0")}` : null;
   if (r.entretien != null && r.loyer != null && r.entretien === r.loyer) r.entretien = null;
   if (r.oa_eur != null && r.oa_pct != null && r.oa_eur === r.oa_pct) r.oa_eur = null;
   return r;
 }
-const R_CHAMPS = [["loyer", "Loyer mensuel HTVA"], ["acompte", "Acompte / 1er loyer majoré HTVA"], ["oa_eur", "Option d'achat (€ HTVA)"], ["oa_pct", "Option d'achat (%)"], ["duree", "Durée (mois)"], ["km_an", "Kilométrage annuel"], ["frais", "Frais de dossier HTVA"], ["entretien", "Entretien / services €/mois HTVA"], ["prix_htva", "Prix véhicule HTVA"]];
+const R_CHAMPS = [["validite", "Offre valable jusqu'au"], ["loyer", "Loyer mensuel HTVA"], ["acompte", "Acompte / 1er loyer majoré HTVA"], ["oa_eur", "Option d'achat (€ HTVA)"], ["oa_pct", "Option d'achat (%)"], ["duree", "Durée (mois)"], ["km_an", "Kilométrage annuel"], ["frais", "Frais de dossier HTVA"], ["entretien", "Entretien / services €/mois HTVA"], ["prix_htva", "Prix véhicule HTVA"]];
 function initReponse() {
   majReponseSelect();
   $("#r-extraire").addEventListener("click", () => {
     const r = extraireReponse($("#r-texte").value);
     const d = DEVIS[+$("#r-devis").value] || {};
     $("#r-table").innerHTML = `<tr><th>Champ</th><th>Valeur actuelle du devis</th><th>Trouvé dans la réponse (modifiable)</th><th>Appliquer</th></tr>` +
-      R_CHAMPS.map(([k, lbl]) => `<tr><th>${lbl}</th><td class="n">${esc(d[k] ?? "")}</td><td><input type="number" step="any" data-rk="${k}" value="${r[k] ?? ""}"></td><td><input type="checkbox" data-rc="${k}" ${r[k] != null ? "checked" : ""}></td></tr>`).join("");
+      R_CHAMPS.map(([k, lbl]) => `<tr><th>${lbl}</th><td class="n">${esc(d[k] ?? "")}</td><td><input type="${k === "validite" ? "date" : "number"}" step="any" data-rk="${k}" value="${r[k] ?? ""}"></td><td><input type="checkbox" data-rc="${k}" ${r[k] != null ? "checked" : ""}></td></tr>`).join("");
     $("#r-actions").hidden = false;
     $("#r-msg").textContent = Object.values(r).some(x => x != null) ? "Vérifiez chaque valeur : l'extraction est automatique et peut se tromper." : "Rien n'a été reconnu : saisissez les valeurs à la main.";
   });
   $("#r-appliquer").addEventListener("click", () => {
     const i = +$("#r-devis").value, d = DEVIS[i]; if (!d) return;
-    $$("#r-table [data-rc]").forEach(c => { if (!c.checked) return; const k = c.dataset.rc, v = $(`#r-table [data-rk="${k}"]`).value; if (v !== "") d[k] = +v; });
+    $$("#r-table [data-rc]").forEach(c => { if (!c.checked) return; const k = c.dataset.rc, v = $(`#r-table [data-rk="${k}"]`).value; if (v !== "") d[k] = k === "validite" ? v : +v; });
     if ($$("#r-table [data-rc]").some(c => c.checked && c.dataset.rc === "oa_eur")) d.oa_pct = "";
     d.statut = "reçu"; d.date_reponse = AUJ;
     d.note = [d.note, `Réponse saisie le ${dateFr(AUJ)}.`].filter(Boolean).join(" ");
@@ -492,6 +598,13 @@ function initReponse() {
 const KMS = [5000, 10000, 15000, 20000, 25000];
 const TYPES_F = { constructeur: "Constructeur", leasing: "Société de leasing", banque: "Banque", plateforme: "Plateforme", captive: "Financière de marque" };
 const fisc = (k, def = null) => { const f = S.fiscalite[k]; return f && typeof f.valeur === "number" ? f.valeur : def; };
+// Paramètre annuel : prend la clé <prefixe>_AAAA la plus récente qui ne dépasse pas l'année en cours (2027 s'applique dès qu'elle est ajoutée).
+function fiscAn(prefixe, def) {
+  const an = new Date().getFullYear();
+  const ks = Object.keys(S.fiscalite).map(k => k.match(new RegExp(`^${prefixe}_(\\d{4})$`))).filter(Boolean).map(m => +m[1]).filter(y => y <= an).sort((a, b) => b - a);
+  return ks.length ? fisc(`${prefixe}_${ks[0]}`, def) : def;
+}
+function fiscAnCle(prefixe) { const an = new Date().getFullYear(); const ks = Object.keys(S.fiscalite).filter(k => k.startsWith(prefixe + "_")).map(k => +k.slice(-4)).filter(y => y <= an).sort((a, b) => b - a); return ks.length ? `${prefixe}_${ks[0]}` : null; }
 function formulesPour(marque, modele) {
   return S.entretien.filter(e => !e.marque || e.marque === "*" || e.marque === marque).filter(e => !e.modeles || e.modeles === "*" || !modele || e.modeles.split("|").some(x => modele.toLowerCase().includes(x.trim().toLowerCase())));
 }
@@ -518,13 +631,18 @@ function initTco() {
   const marques = [...new Set(S.entretien.map(e => e.marque).filter(x => x && x !== "*"))].sort();
   $("#e-marque").insertAdjacentHTML("beforeend", marques.map(m => `<option>${esc(m)}</option>`).join(""));
   // Valeurs fiscales sourcées
-  $("#t-deduc").value = fisc("deductibilite_ev_2026_pct", "");
+  { const an = String(new Date().getFullYear()); if ([...$("#t-annee").options].some(o => o.value === an)) $("#t-annee").value = an; }
+  $("#t-deduc").value = fisc(`deductibilite_ev_${$("#t-annee").value}_pct`, "");
   $("#t-annee").addEventListener("change", () => { $("#t-deduc").value = fisc(`deductibilite_ev_${$("#t-annee").value}_pct`, ""); rendreTco(); });
   $("#t-isoc").value = fisc("isoc_taux_pct", "");
-  $("#t-co2").value = fisc("co2_solidarite_min_mois_2026", "");
+  $("#t-co2").value = fiscAn("co2_solidarite_min_mois", "");
+  const majBur = () => { $("#t-pbur").value = Math.max(0, 100 - (+$("#t-pdom").value || 0) - (+$("#t-ppub").value || 0)); };
+  ["#t-pdom", "#t-ppub"].forEach(x => $(x).addEventListener("input", majBur)); majBur();
   $("#t-version").addEventListener("change", () => preremplirTco(true));
   ["#t-km", "#t-duree"].forEach(s => $(s).addEventListener("change", () => preremplirTco(false)));
-  const remplirRegion = () => { const r = $("#t-region").value; const t = fisc(`taxe_circulation_ev_${r}_an`); if (t != null) $("#t-taxes").value = t; const m = fisc(`tmc_ev_${r}`); $("#t-tmc").value = m != null ? m : 0; };
+  const remplirRegion = () => { const r = $("#t-region").value; const t = fisc(`taxe_circulation_ev_${r}_an`); if (t != null) $("#t-taxes").value = t; const m = fisc(`tmc_ev_${r}`); $("#t-tmc").value = m != null ? m : 0;
+    const c = S.fiscalite[`creg_tarif_kwh_tvac_${r}`]; $("#t-creg").value = c ? fisc(`creg_tarif_kwh_tvac_${r}`) : 0.30;
+    $("#t-creg").title = c ? `${c.libelle} – ${c.periode} – ${c.remarque}` : "hypothèse : tarif CREG non chargé"; };
   $("#t-region").addEventListener("change", () => { remplirRegion(); rendreTco(); });
   $$("#tab-tco .calc input, #tab-tco .calc select").forEach(e => e.addEventListener("input", rendreTco));
   ["#e-km", "#e-marque", "#e-type"].forEach(s => $(s).addEventListener("input", rendreEntretien));
@@ -573,6 +691,8 @@ function parametresTco() {
     entSel: $("#t-entretien").value === "" ? null : S.entretien[+$("#t-entretien").value], entManuel: val("#t-ent-manuel"),
     pneus: val("#t-pneus") || 0, assur: val("#t-assur") || 0, taxes: val("#t-taxes") || 0, tmc: val("#t-tmc") || 0,
     conso: val("#t-conso") || 0, kwh: val("#t-kwh") || 0, rec: Math.min(100, Math.max(0, val("#t-tvarec") || 0)) / 100,
+    pdom: Math.max(0, val("#t-pdom") || 0) / 100, ppub: Math.max(0, val("#t-ppub") || 0) / 100, creg: val("#t-creg") || 0, kwhpub: val("#t-kwhpub") || 0,
+    revente: val("#t-revente"),
     deduc: val("#t-deduc") == null ? null : Math.min(100, Math.max(0, val("#t-deduc"))) / 100, isoc: val("#t-isoc") == null ? null : val("#t-isoc") / 100,
     co2: val("#t-co2") || 0, atnRej: (val("#t-atnrej") || 0) / 100,
     catval: val("#t-catval") || v.prix_tvac || v.prix_htva * TVA, contrib: val("#t-contrib") || 0, marginal: (val("#t-marginal") || 0) / 100,
@@ -594,15 +714,18 @@ function simuler(P, n = P.n, forcerTaux = false, autoEntretien = false) {
   let e = P.entManuel != null ? null : entretienPourDuree(P.entSel, n);
   if (!e && P.entManuel == null && autoEntretien) e = formulesPour(P.v.marque, P.v.modele).find(x => x.prix != null && (!x.km_an || x.km_an === P.km) && (x.periodicite !== "total" || x.duree_mois === n)) || null;
   const entM = P.entManuel != null ? P.entManuel : e ? entretienMensuelHtva(e, n) || 0 : ((P.entSel && n !== P.n) || autoEntretien ? null : 0);
-  const coefs = COEF_AGE(), atnMin = fisc("atn_min_an_2026", 0), atnPct = fisc("atn_pct_ev", 4) / 100;
+  const coefs = COEF_AGE(), atnMin = fiscAn("atn_min_an", 0), atnPct = fisc("atn_pct_ev", 4) / 100;
   const fiscOk = P.deduc != null && P.isoc != null;
   const annees = [];
   for (let y = 1; y <= Math.ceil(n / 12); y++) {
     const m = Math.min(12, n - 12 * (y - 1));
     const fin = loyer * m + (y === 1 ? P.ac : 0);
     const ent = (entM || 0) * m, pneus = P.pneus * m / 12, assur = P.assur * m / 12, taxes = P.taxes * m / 12 + (y === 1 ? P.tmc : 0);
-    const energie = P.km * m / 12 * P.conso / 100 * P.kwh;
-    const tvaNr = (fin + ent + pneus + energie) * 0.21 * (1 - P.rec);
+    const kwhTot = P.km * m / 12 * P.conso / 100, pbur = Math.max(0, 1 - P.pdom - P.ppub);
+    const eDom = kwhTot * P.pdom * P.creg;              // remboursement au conducteur : pas de TVA récupérable
+    const ePub = kwhTot * P.ppub * P.kwhpub / TVA, eBur = kwhTot * pbur * P.kwh;
+    const energie = eDom + ePub + eBur;
+    const tvaNr = (fin + ent + pneus + ePub + eBur) * 0.21 * (1 - P.rec);
     const co2 = P.co2 * m;
     const tco1 = fin + ent + pneus + assur + taxes + energie + tvaNr + co2;
     const coef = coefs[Math.min(y - 1, coefs.length - 1)] / 100;
@@ -613,10 +736,10 @@ function simuler(P, n = P.n, forcerTaux = false, autoEntretien = false) {
     const atnTax = fiscOk ? P.isoc * P.atnRej * atn : null;
     const tco2 = fiscOk ? tco1 + nonDeduc + atnTax : null;
     const tco3 = fiscOk ? tco2 - P.isoc * tco1 : null;
-    annees.push({ y, m, fin, ent, pneus, assur, taxes, energie, tvaNr, co2, tco1, coef, atnCalc: atnCalc * m / 12, atnBrut, atnMinApplique: atnMin > atnCalc, atn, impotConducteur: atn * P.marginal, contrib: P.contrib * m, nonDeduc, atnTax, tco2, tco3 });
+    annees.push({ y, m, fin, ent, pneus, assur, taxes, energie, eDom, ePub, eBur, tvaNr, co2, tco1, coef, atnCalc: atnCalc * m / 12, atnBrut, atnMinApplique: atnMin > atnCalc, atn, impotConducteur: atn * P.marginal, contrib: P.contrib * m, nonDeduc, atnTax, tco2, tco3 });
   }
   const tot = k => annees.reduce((a, x) => a + (x[k] || 0), 0);
-  const T = {}; ["fin", "ent", "pneus", "assur", "taxes", "energie", "tvaNr", "co2", "tco1", "atnCalc", "atnBrut", "atn", "impotConducteur", "contrib", "nonDeduc", "atnTax", "tco2", "tco3"].forEach(k => T[k] = tot(k));
+  const T = {}; ["fin", "ent", "pneus", "assur", "taxes", "energie", "eDom", "ePub", "eBur", "tvaNr", "co2", "tco1", "atnCalc", "atnBrut", "atn", "impotConducteur", "contrib", "nonDeduc", "atnTax", "tco2", "tco3"].forEach(k => T[k] = tot(k));
   return { n, loyer, calc, oa, entM, entForm: e, entIncomplet: entM == null, annees, T, fiscOk };
 }
 function calculTco() {
@@ -644,7 +767,8 @@ function rendreTco() {
   const L = (lbl, key, f = x => eur(x)) => `<tr><th>${lbl}</th>${R.annees.map(a => `<td class="n">${a[key] == null ? "—" : f(a[key])}</td>`).join("")}<td class="n"><b>${R.T[key] == null ? "—" : f(R.T[key])}</b></td></tr>`;
   $("#t-annees").innerHTML = `<tr><th></th>${R.annees.map(a => `<th class="n">Année ${a.y}${a.m < 12 ? ` (${a.m} mois)` : ""}</th>`).join("")}<th class="n">Total</th></tr>` +
     L("Financement (loyers + acompte)", "fin") + L("Entretien", "ent") + L("Pneus", "pneus") + L("Assurance", "assur") + L("Taxes (circulation + TMC/BIV)", "taxes") +
-    L("Énergie", "energie") + L("TVA non récupérable", "tvaNr") + L("Cotisation CO2", "co2") +
+    L("Énergie", "energie") + L("&nbsp;&nbsp;dont domicile (tarif CREG)", "eDom") + L("&nbsp;&nbsp;dont bornes publiques (HTVA)", "ePub") + L("&nbsp;&nbsp;dont bureau (HTVA)", "eBur") +
+    L("TVA non récupérable", "tvaNr") + L("Cotisation CO2", "co2") +
     `<tr class="total"><th>TCO1</th>${R.annees.map(a => `<td class="n">${eur(a.tco1)}</td>`).join("")}<td class="n">${eur(R.T.tco1)}</td></tr>` +
     (R.fiscOk ? L("Impôt sur frais non déductibles", "nonDeduc") + L("Impôt sur ATN rejeté", "atnTax") +
       `<tr class="total"><th>TCO2</th>${R.annees.map(a => `<td class="n">${eur(a.tco2)}</td>`).join("")}<td class="n">${eur(R.T.tco2)}</td></tr>` +
@@ -656,7 +780,16 @@ function rendreTco() {
     `<tr><th>ATN retenu (minimum légal appliqué ?)</th>${R.annees.map(a => `<td class="n">${eur(a.atnBrut)}${a.atnMinApplique ? " <span class='badge'>min.</span>" : ""}</td>`).join("")}<td class="n"><b>${eur(R.T.atnBrut)}</b></td></tr>` +
     L("− contribution personnelle", "contrib") + L("ATN imposable du conducteur", "atn") + L(`Impôt estimé du conducteur (${nb(P.marginal * 100)} %)`, "impotConducteur") +
     (R.fiscOk ? L(`Employeur : impôt sur la part rejetée (${nb(P.atnRej * 100)} %)`, "atnTax") : "");
-  $("#t-atn-note").innerHTML = `ATN = valeur catalogue (TVAC, options comprises, remises non déduites) × 6/7 × ${nb(fisc("atn_pct_ev", 4))} % (électrique) × coefficient d'âge ; minimum légal ${eur(fisc("atn_min_an_2026", 0))}/an en 2026 (appliqué aussi aux années suivantes faute de valeur publiée). La contribution personnelle du conducteur est déduite de l'ATN. L'impôt du conducteur est une estimation au taux marginal saisi (cotisations sociales non comprises).`;
+  $("#t-atn-note").innerHTML = `ATN = valeur catalogue (TVAC, options comprises, remises non déduites) × 6/7 × ${nb(fisc("atn_pct_ev", 4))} % (électrique) × coefficient d'âge ; minimum légal ${eur(fiscAn("atn_min_an", 0))}/an en ${(fiscAnCle("atn_min_an") || "").slice(-4)} (appliqué aussi aux années suivantes tant que la valeur suivante n'est pas publiée dans data/fiscalite.csv). La contribution personnelle du conducteur est déduite de l'ATN. L'impôt du conducteur est une estimation au taux marginal saisi (cotisations sociales non comprises).`;
+  // Fin de contrat et budget mobilité
+  const gain = P.revente != null ? P.revente - R.oa : null;
+  const budget = budgetMobilite(c);
+  $("#t-fin").innerHTML =
+    k(eur(R.oa), "option d'achat à payer en fin de contrat (HTVA)") +
+    (P.revente != null ? k(eur(gain), gain >= 0 ? "gain si vous levez l'option puis revendez" : "perte si vous levez l'option puis revendez", `revente ${eur(P.revente)} − option ${eur(R.oa)}`) +
+      k(eur(R.T.tco1 + R.oa - P.revente), "coût net du contrat (TCO1 + option − revente)", `soit ${eur((R.T.tco1 + R.oa - P.revente) / c.n)}/mois`)
+      : k("—", "lever l'option ou restituer ?", "saisissez une valeur de revente (votre estimation ou une offre de reprise) pour comparer")) +
+    budget;
   // Comparaison 3-4-5-6 ans
   const D = [36, 48, 60, 72].map(n => ({ n, R: simuler(P, n, n !== P.n || P.mode === "taux", true) }));
   const best = f => Math.min(...D.map(d => f(d)).filter(x => x != null && isFinite(x)));

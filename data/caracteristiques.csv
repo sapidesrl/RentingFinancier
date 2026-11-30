@@ -283,14 +283,11 @@ ligne_classeur,marque,modele,motorisation,batterie_kwh,transmission,puissance_kw
 ,Toyota,C-HR+,"57,7 kWh – 123 kW / 167 ch 2WD",57.7,FWD,123,458,458,13.4,,,,,https://nl.toyota.be/modellen/toyota-c-hr-plus,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
 ,Toyota,C-HR+,77 kWh – 165 kW / 224 ch 2WD,77,FWD,165,560,607,13.4,,,,,https://nl.toyota.be/modellen/toyota-c-hr-plus,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
 ,Toyota,C-HR+,77 kWh – 252 kW / 343 ch AWD,77,AWD,252,501,507,15.5,,,,,https://nl.toyota.be/modellen/toyota-c-hr-plus,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
-,Lexus,RZ,"RZ (à partir de, 350e FWD)",,FWD,,,559,,,,28,7.5,https://nl.lexus.be/nieuwe-autos/rz,2026-11-30,"page modèle : « tot 559 km » (versions 350e / 500e / 550e), 10→80 % en 28 min"
 ,Dacia,Spring,"electric 80 – 60 kW (82 ch), 27,5 kWh",27.5,FWD,60,246,251,,,,,12.1,https://fr.dacia.be/gamme-electrique-et-hybride/spring/configurateur.html,2026-11-30,"configurateur, étape Moteur (autonomie cycle combiné : 246 Expression, 251 Journey)"
 ,Alpine,A290,130 kW (180 ch) – 52 kWh,52,FWD,130,382,383,,,,,7.4,https://fr.alpinecars.be/modeles-electriques/a290/configurateur.html,2026-11-30,"configurateur, étape Moteur (autonomie cycle combiné)"
 ,Alpine,A290,160 kW (220 ch) – 52 kWh,52,FWD,160,365,367,,,,,6.4,https://fr.alpinecars.be/modeles-electriques/a290/configurateur.html,2026-11-30,"configurateur, étape Moteur (autonomie cycle combiné)"
 ,Alpine,A390,295 kW (400 ch) – 89 kWh AWD,89,AWD,295,549,549,,,,,4.8,https://fr.alpinecars.be/modeles-electriques/a390/configurateur.html,2026-11-30,"configurateur, étape Moteur (autonomie cycle combiné)"
 ,Alpine,A390,345 kW (470 ch) – 89 kWh AWD,89,AWD,345,502,502,,,,,3.9,https://fr.alpinecars.be/modeles-electriques/a390/configurateur.html,2026-11-30,"configurateur, étape Moteur (autonomie cycle combiné)"
-,Smart,#1,Pro (à partir de),,RWD,,310,310,18.1,,,,,https://be.smart.com/fr/models/hashtag-one/,2026-11-30,mentions WLTP de la page modèle (par ligne de finition)
-,Smart,#3,Pro (à partir de),,RWD,,325,325,17.2,,,,,https://be.smart.com/fr/models/hashtag-three/,2026-11-30,mentions WLTP de la page modèle (par ligne de finition)
 ,Porsche,Taycan,Taycan,,RWD,300,520,608,16.1,,,,4.8,https://www.porsche.com/belgium/fr/models/taycan/configure/,2026-11-30,"page « Modèles et configurateur » (puissance max., WLTP combiné, 0→100 avec Launch Control)"
 ,Porsche,Taycan,Taycan 4,,AWD,300,494,559,17.6,,,,4.6,https://www.porsche.com/belgium/fr/models/taycan/configure/,2026-11-30,"page « Modèles et configurateur » (puissance max., WLTP combiné, 0→100 avec Launch Control)"
 ,Porsche,Taycan,Taycan Black Edition,,RWD,320,598,697,16.5,,,,4.8,https://www.porsche.com/belgium/fr/models/taycan/configure/,2026-11-30,"page « Modèles et configurateur » (puissance max., WLTP combiné, 0→100 avec Launch Control)"
@@ -314,18 +311,18 @@ ligne_classeur,marque,modele,motorisation,batterie_kwh,transmission,puissance_kw
 ,Porsche,Cayenne Coupé Electric,Cayenne S Coupé Electric,,AWD,490,600,669,18.9,,,,3.8,https://www.porsche.com/belgium/fr/models/cayenne/configure/,2026-11-30,"page « Modèles et configurateur » (puissance max., WLTP combiné, 0→100 avec Launch Control)"
 ,Porsche,Cayenne Coupé Electric,Cayenne Turbo Coupé Electric,,AWD,,572,637,19.9,,,,2.5,https://www.porsche.com/belgium/fr/models/cayenne/configure/,2026-11-30,"page « Modèles et configurateur » (puissance max., WLTP combiné, 0→100 avec Launch Control)"
 ,Zeekr,001,Long Range RWD,,RWD,200,620,620,,,,,7.2,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,"configurateur, en-tête de la version par défaut (autonomie moyenne WLTP) ; l'affectation à la version de base est probable mais non garantie"
-,Zeekr,001,Performance AWD,,AWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
-,Zeekr,001,Privilege AWD,,AWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
+,Zeekr,001,Performance AWD,,AWD,400,,594,,200,,30,3.8,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version ; tableau Comparer de la page modèle ; recharge 10-80 % 30 min à 200 kW DC (page modèle)
+,Zeekr,001,Privilege AWD,,AWD,400,,585,,200,,30,3.8,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version ; tableau Comparer de la page modèle ; recharge 10-80 % 30 min à 200 kW DC (page modèle)
 ,Zeekr,001,Sport Edition AWD,,AWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
 ,Zeekr,7X,Core RWD,,RWD,,482,482,,,,,5.6,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,"configurateur, en-tête de la version par défaut (autonomie moyenne WLTP) ; l'affectation à la version de base est probable mais non garantie"
-,Zeekr,7X,Long Range RWD,,RWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
-,Zeekr,7X,Privilege AWD,,AWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
+,Zeekr,7X,Long Range RWD,100,RWD,335,,627,,,,15,5.5,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version ; tableau Comparer de la page modèle (800 V)
+,Zeekr,7X,Privilege AWD,100,AWD,500,,545,,,,15,3.7,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version ; tableau Comparer de la page modèle (800 V)
 ,Zeekr,7GT,Core RWD,,RWD,,519,519,,,,,5.3,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,"configurateur, en-tête de la version par défaut (autonomie moyenne WLTP) ; l'affectation à la version de base est probable mais non garantie"
-,Zeekr,7GT,Long Range RWD,,RWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
-,Zeekr,7GT,Long Range Business Edition RWD,,RWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
-,Zeekr,7GT,Privilege AWD,,AWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
+,Zeekr,7GT,Long Range RWD,100,RWD,310,,655,,,,16,5.3,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version ; fiche version de la page modèle (batterie brute)
+,Zeekr,7GT,Long Range Business Edition RWD,100,RWD,310,,655,,,,16,5.3,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version ; valeurs de la version Long Range RWD (même motorisation) ; fiche version de la page modèle
+,Zeekr,7GT,Privilege AWD,100,AWD,475,,558,,,,16,3.3,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version ; fiche version de la page modèle (batterie brute)
 ,Zeekr,X,Long Range RWD,,RWD,250,405,405,,,,,5.5,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,"configurateur, en-tête de la version par défaut (autonomie moyenne WLTP) ; l'affectation à la version de base est probable mais non garantie"
-,Zeekr,X,Privilege AWD,,AWD,,,,,,,,,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version
+,Zeekr,X,Privilege AWD,,AWD,365,,415,,230,,18,3.7,https://shop.zeekr.eu/fr-BE/configuration/,2026-11-30,transmission d'après le nom de version ; tableau Comparer ; « moins de 18 minutes … 10 à 80 % à 230 kW » (texte de la page modèle)
 ,Xpeng,G6,RWD Standard Range,68.5,RWD,185,470,470,16.9,,,,6.7,https://store.xpeng.com/be/nl-BE/configurator/NEW_G6,2026-11-30,"configurateur, « Belangrijkste specificaties » (WLTP) ; 252 ch ≈ 185 kW"
 ,Xpeng,G6,RWD Long Range,80.8,RWD,218,525,525,17.9,,,,6.7,https://store.xpeng.com/be/nl-BE/configurator/NEW_G6,2026-11-30,"configurateur, « Belangrijkste specificaties » (WLTP) ; 297 ch ≈ 218 kW"
 ,Xpeng,G6,AWD Performance,80.8,AWD,,510,510,18.4,,,,4.1,https://store.xpeng.com/be/nl-BE/configurator/NEW_G6,2026-11-30,"configurateur, « Belangrijkste specificaties » (WLTP)"
@@ -349,14 +346,31 @@ ligne_classeur,marque,modele,motorisation,batterie_kwh,transmission,puissance_kw
 ,Leapmotor,C10,100 % électrique – 460 km WLTP,,,,460,460,,,,,,https://www.leapmotor.net/fr-be/autres-produits/offres/offres-pour-les-entreprises,2026-11-30,carte d'offre (autonomie WLTP)
 ,Lynk & Co,02,Core,,,,435,435,,,,,,https://www.lynkco.com/fr-be/cars/02,2026-11-30,page modèle (« jusqu'à 435 km »)
 ,Lynk & Co,02,More,,,,445,445,,150,,30,5.5,https://www.lynkco.com/fr-be/cars/02,2026-11-30,"page modèle (445 km, 10→80 % en 30 min à 150 kW)"
-,Lotus,Eletre,600,,AWD,,,,,,,,4.5,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,configurateur (0→100) ; autonomie non affichée
-,Lotus,Eletre,600 GT,,AWD,,,,,,,,4.5,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,configurateur (0→100) ; autonomie non affichée
-,Lotus,Eletre,600 GT SE,,AWD,,,,,,,,4.5,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,configurateur (0→100) ; autonomie non affichée
-,Lotus,Eletre,600 Sport SE,,AWD,,,,,,,,4.5,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,configurateur (0→100) ; autonomie non affichée
-,Lotus,Eletre,900 Sport,,AWD,,,,,,,,2.95,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,configurateur (0→100) ; autonomie non affichée
-,Lotus,Eletre,900 Sport Carbon,,AWD,,,,,,,,2.95,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,configurateur (0→100) ; autonomie non affichée
-,Lotus,Emeya,600 GT,,AWD,,,,,,,,4.15,https://www.lotuscars.com/fr-BE/configurator/emeya/emeya,2026-11-30,configurateur (0→100) ; autonomie non affichée
-,Lotus,Emeya,600 GT SE,,AWD,,,,,,,,4.15,https://www.lotuscars.com/fr-BE/configurator/emeya/emeya,2026-11-30,configurateur (0→100) ; autonomie non affichée
-,Lotus,Emeya,600 Sport SE,,AWD,,,,,,,,4.15,https://www.lotuscars.com/fr-BE/configurator/emeya/emeya,2026-11-30,configurateur (0→100) ; autonomie non affichée
+,Lotus,Eletre,600,,AWD,,,600,,,,,4.5,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Eletre 600 (page modèle), pas par finition"
+,Lotus,Eletre,600 GT,,AWD,,,600,,,,,4.5,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Eletre 600 (page modèle), pas par finition"
+,Lotus,Eletre,600 GT SE,,AWD,,,600,,,,,4.5,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Eletre 600 (page modèle), pas par finition"
+,Lotus,Eletre,600 Sport SE,,AWD,,,600,,,,,4.5,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Eletre 600 (page modèle), pas par finition"
+,Lotus,Eletre,900 Sport,,AWD,,,500,,,,,2.95,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Eletre 900 (page modèle), pas par finition"
+,Lotus,Eletre,900 Sport Carbon,,AWD,,,500,,,,,2.95,https://www.lotuscars.com/fr-BE/configurator/eletre/eletre,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Eletre 900 (page modèle), pas par finition"
+,Lotus,Emeya,600 GT,,AWD,,,580,,,,,4.15,https://www.lotuscars.com/fr-BE/configurator/emeya/emeya,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Emeya 600 (page modèle), pas par finition"
+,Lotus,Emeya,600 GT SE,,AWD,,,580,,,,,4.15,https://www.lotuscars.com/fr-BE/configurator/emeya/emeya,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Emeya 600 (page modèle), pas par finition"
+,Lotus,Emeya,600 Sport SE,,AWD,,,580,,,,,4.15,https://www.lotuscars.com/fr-BE/configurator/emeya/emeya,2026-11-30,"configurateur (0→100) ; autonomie non affichée ; autonomie WLTP maximale annoncée pour la gamme Emeya 600 (page modèle), pas par finition"
 ,Lotus,Emeya,900 Sport,,AWD,,,,,,,,2.78,https://www.lotuscars.com/fr-BE/configurator/emeya/emeya,2026-11-30,configurateur (0→100) ; autonomie non affichée
 ,Lotus,Emeya,900 Sport Carbon,,AWD,,,,,,,,2.78,https://www.lotuscars.com/fr-BE/configurator/emeya/emeya,2026-11-30,configurateur (0→100) ; autonomie non affichée
+,Lexus,RZ,350e – 77 kWh – 165 kW FWD,77,FWD,165,507,559,14.7,,22,28,7.5,https://nl.lexus.be/nieuwe-autos/rz/grade-selector,2026-11-30,"grade-selector (NL), fourchette WLTP selon jantes ; Executive 509–559 km, Privilege 507–508 km ; conso 14,7–16,2"
+,Lexus,RZ,500e – 77 kWh – 280 kW AWD,77,AWD,280,457,493,16.8,,22,28,4.6,https://nl.lexus.be/nieuwe-autos/rz/grade-selector,2026-11-30,"grade-selector (NL), fourchette WLTP selon jantes ; Privilege 457–458 km et 4,4 s"
+,Lexus,RZ,550e – 77 kWh – 300 kW AWD,77,AWD,300,462,463,17.9,,22,28,4.4,https://nl.lexus.be/nieuwe-autos/rz/grade-selector,2026-11-30,"grade-selector (NL), fourchette WLTP selon jantes"
+,Lexus,ES,350e – 77 kWh – 165 kW FWD,77,FWD,165,525,581,14.6,,22,,8.0,https://nl.lexus.be/nieuwe-autos/es/grade-selector,2026-11-30,"grade-selector (NL), fourchette WLTP selon jantes ; batterie brute 76,96 kWh, nette 72 kWh"
+,Lexus,ES,"500e – 74,7 kWh – 252 kW AWD",74.7,AWD,252,494,529,15.8,,22,,5.5,https://nl.lexus.be/nieuwe-autos/es/grade-selector,2026-11-30,"grade-selector (NL), fourchette WLTP selon jantes ; batterie nette 71 kWh"
+,Smart,#1,310 km WLTP,,,,310,310,,,,,6.7,https://be.smart.com/fr/customizer/?pn18=HXYH2D3I61EU000001,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#1,420 km WLTP,,,,420,420,17.4,150,,30,6.7,https://be.smart.com/fr/customizer/?pn18=HXYH2D3I61EU000001,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#1,440 km WLTP,,,,440,440,16.8,150,,30,6.7,https://be.smart.com/fr/customizer/?pn18=HXYH2D3I61EU000001,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#1,BRABUS – 400 km WLTP,,,,400,400,18.2,150,,30,3.9,https://be.smart.com/fr/customizer/?pn18=HXYH2D3I61EU000001,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#3,325 km WLTP,,,,325,325,17.2,,,,5.8,https://be.smart.com/fr/customizer/?pn18=HC1ESD2I51EU01285L,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#3,435 km WLTP,,,,435,435,16.8,150,,30,5.8,https://be.smart.com/fr/customizer/?pn18=HC1ESD2I51EU01285L,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#3,455 km WLTP,,,,455,455,16.3,,,,5.8,https://be.smart.com/fr/customizer/?pn18=HC1ESD2I51EU01285L,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#3,BRABUS – 415 km WLTP,,,,415,415,17.6,150,,30,3.7,https://be.smart.com/fr/customizer/?pn18=HC1ESD2I51EU01285L,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#5,590 km WLTP,,,,590,590,18.4,,,,6.5,https://be.smart.com/fr/customizer/?pn18=HY107D3J61EU00000T,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#5,AWD – 540 km WLTP,,AWD,,540,540,19.9,,,,4.9,https://be.smart.com/fr/customizer/?pn18=HY107D3J61EU00000T,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#5,BRABUS – 540 km WLTP,,,,540,540,19.9,,,,3.8,https://be.smart.com/fr/customizer/?pn18=HY107D3J61EU00000T,2026-11-30,configurateur (fiche de finition) ; batterie et puissance non affichées
+,Smart,#2,290 km WLTP,,,,290,290,13.6,,,20,,https://be.smart.com/fr/models/hashtag-two/,2026-11-30,page modèle ; données préliminaires (homologation en cours)

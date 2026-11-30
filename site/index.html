@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=9">
 </head>
 <body>
 <header class="top">
@@ -79,6 +79,7 @@
     <h2 id="devis-demande">Demander un devis</h2>
     <p class="hint">Choisissez l'organisme, le véhicule et vos conditions : l'app rédige l'e-mail. Vous le copiez ou l'ouvrez dans votre messagerie, et vous l'envoyez vous-même : l'app n'envoie rien. Les coordonnées de votre société restent dans votre navigateur. La demande peut aussi être ajoutée au simulateur comme « devis en attente », à compléter quand la réponse arrive.</p>
     <div class="calc">
+      <label>Langue de l'e-mail <select id="d-lang"><option value="fr">Français</option><option value="nl">Nederlands</option></select></label>
       <label>Organisme <select id="d-org"></select></label>
       <label>ou autre organisme <input type="text" id="d-org-autre" placeholder="nom du concessionnaire, banque…"></label>
       <label>E-mail du destinataire (facultatif) <input type="email" id="d-email" placeholder="adresse fournie par l'organisme"></label>
@@ -119,6 +120,8 @@
       <label>Taux d'actualisation annuel (pour le coût actualisé) <input type="number" id="s-actu" value="3" step="0.5"> %</label>
       <button id="s-ajout" class="btn">+ Ajouter un devis vide</button>
       <button id="s-vider" class="btn ghost">Tout effacer</button>
+      <button id="s-csv" class="btn ghost">⬇ Exporter les devis (CSV)</button>
+      <button id="s-partage" class="btn ghost">🔗 Lien de partage des devis</button> <span id="s-msg" class="small"></span>
     </div>
     <div class="table-wrap"><table id="t-sim" class="data sim"></table></div>
     <div id="sim-synthese"></div>
@@ -158,7 +161,12 @@
       <label>Taxe de circulation annuelle (€/an) <input type="number" id="t-taxes" step="10" value="0"></label>
       <label>Taxe de mise en circulation / BIV (unique, €) <input type="number" id="t-tmc" step="10" value="0"></label>
       <label>Consommation (kWh/100 km) <input type="number" id="t-conso" step="0.1"></label>
-      <label>Prix de l'électricité (€/kWh HTVA, hypothèse) <input type="number" id="t-kwh" step="0.01" value="0.25"></label>
+      <label>Recharge à domicile (% des km) <input type="number" id="t-pdom" step="5" value="70"></label>
+      <label>Domicile : remboursement au tarif CREG (€/kWh TVAC) <input type="number" id="t-creg" step="0.0001"></label>
+      <label>Recharge sur bornes publiques (% des km) <input type="number" id="t-ppub" step="5" value="20"></label>
+      <label>Bornes publiques (€/kWh TVAC, hypothèse) <input type="number" id="t-kwhpub" step="0.01" value="0.55"></label>
+      <label>Recharge au bureau (% des km, le reste) <input type="number" id="t-pbur" step="5" value="10" readonly></label>
+      <label>Bureau (€/kWh HTVA, hypothèse) <input type="number" id="t-kwh" step="0.01" value="0.25"></label>
       <label>TVA récupérable (%) <input type="number" id="t-tvarec" step="5" value="50"></label>
       <label>Année de commande <select id="t-annee"><option value="2026">2026 (avant le 01/01/2027)</option><option value="2027">2027</option><option value="2028">2028</option></select></label>
       <label>Déductibilité des frais (%) <input type="number" id="t-deduc" step="5"></label>
@@ -168,6 +176,7 @@
       <label>Valeur catalogue ATN (€ TVAC, options comprises) <input type="number" id="t-catval" step="100"></label>
       <label>Contribution personnelle du conducteur (€/mois) <input type="number" id="t-contrib" step="10" value="0"></label>
       <label>Taux marginal d'impôt du conducteur (%, hypothèse) <input type="number" id="t-marginal" step="1" value="50"></label>
+      <label>Valeur de revente en fin de contrat (€ HTVA, votre estimation ou offre de reprise) <input type="number" id="t-revente" step="500" placeholder="à saisir"></label>
     </div>
     <div id="t-resultat" class="kpis"></div>
     <h3>Simulation année par année</h3>
@@ -175,10 +184,15 @@
     <h3>Avantage de toute nature (ATN) année par année</h3>
     <div class="table-wrap"><table id="t-atn" class="data"></table></div>
     <p class="hint" id="t-atn-note"></p>
+    <h3>Fin de contrat et budget mobilité</h3>
+    <div id="t-fin" class="kpis"></div>
     <h3>Comparer 3, 4, 5 et 6 ans</h3>
     <p class="hint">Mêmes hypothèses pour chaque durée. Le loyer est recalculé avec le taux et l'option d'achat ci-dessus (un loyer de devis ne vaut que pour sa propre durée). La formule d'entretien est adaptée à la durée quand le fournisseur publie un prix pour cette durée.</p>
     <div class="table-wrap"><table id="t-durees" class="data"></table></div>
-    <p><button id="t-ajout" class="btn">+ Garder ce scénario pour comparer</button> <button id="t-vider" class="btn ghost">Effacer les scénarios</button> <button id="t-devis" class="btn ghost">✉ Demander un devis pour ce scénario</button></p>
+    <p><button id="t-ajout" class="btn">+ Garder ce scénario pour comparer</button> <button id="t-vider" class="btn ghost">Effacer les scénarios</button> <button id="t-devis" class="btn ghost">✉ Demander un devis pour ce scénario</button>
+      <button id="t-partage" class="btn ghost">🔗 Copier le lien de cette simulation</button>
+      <button id="t-csv" class="btn ghost">⬇ Exporter en CSV (Excel)</button>
+      <button id="t-print" class="btn ghost">🖨 Imprimer / PDF</button> <span id="t-msg" class="small"></span></p>
     <div class="table-wrap"><table id="t-scen" class="data"></table></div>
     <div id="t-fisc-src" class="hint"></div>
 
@@ -274,6 +288,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=11"></script>
+<script src="app.js?v=13"></script>
 </body>
 </html>

@@ -1,0 +1,47 @@
+name: Contrôles automatiques (offres, prix, liens)
+
+on:
+  schedule:
+    - cron: "0 6 1 * *"   # le 1er de chaque mois : offres expirées, prix anciens, paramètres fiscaux à revoir
+    - cron: "0 6 * * 1"   # chaque lundi : liens et images
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: État des offres et des prix
+        run: python scripts/maj_prix.py etat
+      - name: Vérification des liens
+        run: python scripts/verifier_liens.py
+      - name: Rapport en issue GitHub
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          JOUR=$(date +%d)
+          if [ "$JOUR" = "01" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            TITRE="Mise à jour mensuelle à faire – $(date +%m/%Y)"
+            {
+              echo "Les offres de loyer changent en général le 1er du mois. Procédure : MISE_A_JOUR.md (relancer la collecte avec Claude Code + Chrome)."
+              echo ""
+              echo "Paramètres fiscaux à revoir au 1er janvier et au 1er juillet : data/fiscalite.csv et data/regions_fiscalite.csv (minimum ATN, cotisation CO2, tarif CREG trimestriel, taxes régionales)."
+              echo ""
+              cat output/a_verifier.md
+              echo ""
+              cat output/liens.md
+            } > rapport.md
+          else
+            TITRE="Liens à vérifier – semaine du $(date +%d/%m/%Y)"
+            cp output/liens.md rapport.md
+            # pas d'issue s'il n'y a aucun lien en erreur
+            grep -q "## Liens en erreur" rapport.md || exit 0
+          fi
+          gh issue create --title "$TITRE" --body-file rapport.md
