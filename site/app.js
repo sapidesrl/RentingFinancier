@@ -145,10 +145,15 @@ function rendreVoitures() {
         <span class="marque">${esc(m.marque)}${S.suivis && S.suivis[m.cle] ? ' <span class="suivi" title="Modèle suivi">★</span>' : ""}</span>
         <span class="nom">${esc(m.modele)}</span>
         <span class="prix">dès <b>${eur(m.vmin)}</b> TVAC</span>
-        <span class="meta">${eur(m.vmin / TVA)} HTVA · coût société ${eur(m.vmin / TVA * COUT_SOC)}</span>
-        <span class="meta">${m.vis.length} version(s) · ${m.trans.map(t => trans(t, true)).join(" / ") || "—"}${m.batt ? ` · jusqu'à ${nb(m.batt, 1)} kWh` : ""}</span>
-        <span class="meta">Autonomie WLTP : ${m.vauto ? `jusqu'à <b>${nb(m.vauto)} km</b>` : "non relevée"}</span>
-        <span>${minRf ? `<span class="badge ok">Renting dès ${eur(minRf)}/mois HTVA</span>` : m.offres.length ? `<span class="badge">${m.offres.length} offre(s) de loyer</span>` : ""}</span>
+        <span class="meta">${eur(m.vmin / TVA)} HTVA</span>
+        <span class="meta">coût société ${eur(m.vmin / TVA * COUT_SOC)}</span>
+        <ul class="specs">
+          <li>${m.vis.length} version(s)</li>
+          ${m.trans.length ? `<li>${m.trans.map(t => trans(t, true)).join(" / ")}</li>` : ""}
+          ${m.batt ? `<li title="Batterie">${m.vis.length > 1 ? "jusqu'à " : ""}${nb(m.batt, 1)} kWh</li>` : ""}
+          <li title="Autonomie WLTP"${m.vauto ? "" : ' class="vide"'}>${m.vauto ? `jusqu'à ${nb(m.vauto)} km WLTP` : "Autonomie WLTP : non relevée"}</li>
+        </ul>
+        <span class="pied">${minRf ? `<span class="badge ok">Renting dès ${eur(minRf)}/mois HTVA</span>` : m.offres.length ? `<span class="badge">${m.offres.length} offre(s) de loyer</span>` : ""}</span>
       </div></article>`;
   }).join("") || `<p>Aucun modèle ne correspond aux filtres.</p>`;
   if ($("#res-voitures")) $("#res-voitures").textContent = UX.res(liste.length, liste.reduce((a, m) => a + m.vis.length, 0));
@@ -1341,7 +1346,7 @@ function initUX() {
     if (!compact && scrollY > 120) { compact = true; top.classList.add("compact"); }
     else if (compact && scrollY < 30) { compact = false; top.classList.toggle("compact", false); }
     haut.hidden = scrollY < 700;
-    const cmp = $("#comparateur"); haut.style.bottom = `${(cmp && !cmp.hidden ? cmp.offsetHeight : 0) + 16}px`;
+    const cmp = $("#comparateur"); haut.style.bottom = `${(cmp && !cmp.hidden ? cmp.offsetHeight + 16 : 0) + 16}px`;
   };
   addEventListener("scroll", defile, { passive: true }); defile();
   construireSousNav(); filtresRepliables(); hintsRepliables(); etiqueterTables();
