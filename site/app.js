@@ -66,10 +66,11 @@ async function charger() {
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initVoitures(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
+  initProfil(); initVoitures(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
   if (LANG === "nl" && $("#d-lang")) $("#d-lang").value = "nl";
   if ($("#meta-pied")) $("#meta-pied").textContent = $("#meta").textContent;
   initUX();
+  if (typeof navigator !== "undefined" && navigator.serviceWorker && /^https?:$/.test(location.protocol)) navigator.serviceWorker.register("sw.js").catch(() => {});
 }
 
 /* ---------------- Onglets ---------------- */
@@ -133,9 +134,10 @@ function filtreVersion(v) {
 function rendreVoitures() {
   let liste = modeles().map(m => ({ ...m, vis: m.versions.filter(filtreVersion) })).filter(m => m.vis.length);
   if ($("#f-avec-offre").checked) liste = liste.filter(m => m.offres.length);
-  liste.forEach(m => { m.vmin = Math.min(...m.vis.map(v => v.prix_tvac || Infinity)); m.vauto = Math.max(0, ...m.vis.map(v => v.autonomie_max_km || 0)); });
+  liste.forEach(m => { m.vmin = Math.min(...m.vis.map(v => v.prix_tvac || Infinity)); m.vauto = Math.max(0, ...m.vis.map(v => v.autonomie_max_km || 0));
+    const nets = m.offres.filter(o => !(o.fin_validite && o.fin_validite < AUJ)).map(o => netOffre(o)).filter(Boolean); m.vnet = nets.length ? Math.min(...nets.map(x => x.net)) : null; });
   const tri = $("#f-tri").value;
-  liste.sort((a, b) => tri === "prix-desc" ? b.vmin - a.vmin : tri === "marque" ? a.cle.localeCompare(b.cle) : tri === "batt" ? b.batt - a.batt : tri === "auto" ? b.vauto - a.vauto : a.vmin - b.vmin);
+  liste.sort((a, b) => tri === "prix-desc" ? b.vmin - a.vmin : tri === "marque" ? a.cle.localeCompare(b.cle) : tri === "batt" ? b.batt - a.batt : tri === "auto" ? b.vauto - a.vauto : tri === "net" ? (a.vnet ?? Infinity) - (b.vnet ?? Infinity) || a.vmin - b.vmin : a.vmin - b.vmin);
   $("#grid-modeles").innerHTML = liste.map(m => {
     const rf = m.offres.filter(o => o.type_contrat === "renting_financier" && o.loyer_htva);
     const minRf = rf.length ? Math.min(...rf.map(o => o.loyer_htva)) : null;
@@ -153,7 +155,7 @@ function rendreVoitures() {
           ${m.batt ? `<li title="Batterie">${m.vis.length > 1 ? "jusqu'à " : ""}${nb(m.batt, 1)} kWh</li>` : ""}
           <li title="Autonomie WLTP"${m.vauto ? "" : ' class="vide"'}>${m.vauto ? `jusqu'à ${nb(m.vauto)} km WLTP` : "Autonomie WLTP : non relevée"}</li>
         </ul>
-        <span class="pied">${minRf ? `<span class="badge ok">Renting dès ${eur(minRf)}/mois HTVA</span>` : m.offres.length ? `<span class="badge">${m.offres.length} offre(s) de loyer</span>` : ""}</span>
+        <span class="pied">${minRf ? `<span class="badge ok">Renting dès ${eur(minRf)}/mois HTVA</span>` : m.offres.length ? `<span class="badge">${m.offres.length} offre(s) de loyer</span>` : ""}${m.vnet != null ? `<span class="net" title="${esc(titreNet())}">≈ <b>${eur(m.vnet)}</b>/mois net (<span>${PROFIL_NOM[PROFIL.profil]}</span>)</span>` : ""}</span>
       </div></article>`;
   }).join("") || `<p>Aucun modèle ne correspond aux filtres.</p>`;
   if ($("#res-voitures")) $("#res-voitures").textContent = UX.res(liste.length, liste.reduce((a, m) => a + m.vis.length, 0));
@@ -319,6 +321,7 @@ $("#cmp-ouvrir").addEventListener("click", () => {
     ${ligne("Coût société (TVA 50 %)", v => v.prix_htva * COUT_SOC, x => eur(x))}
     ${ligne("€ par kWh de batterie", v => v.batterie_kwh ? v.prix_tvac / v.batterie_kwh : null, x => x ? eur(x) : "—")}
     ${ligne("Renting financier publié (même version du classeur)", rfMin, x => x ? eur(x) + "/mois HTVA" : "—")}
+    ${ligne(`Coût net mensuel de ce renting (${PROFIL_NOM[PROFIL.profil]})`, v => { const o = S.offres.filter(o => o.type_contrat === "renting_financier" && o.loyer_htva && o.ligne && o.ligne === v.ligne).sort((a, b) => a.loyer_htva - b.loyer_htva)[0]; return o ? netOffre(o).net : null; }, x => x ? eur(x) : "—")}
     ${ligne("Date du tarif", v => v.date_tarif, x => dateFr(x))}
     ${ligne("Source", v => v.url_source, (x, v) => lien(x, SRC[v.type_source] || "source"))}
     ${ligne("Page de référence", v => v.url_page, x => lien(x, "page modèle"))}
@@ -335,12 +338,13 @@ function statutOffre(o) {
 }
 function tableOffres(liste) {
   return `<div class="table-wrap"><table class="data">
-    <tr><th>Marque / modèle</th><th>Version</th><th>Contrat</th><th class="n">Loyer HTVA</th><th class="n">Durée</th><th class="n">Acompte</th><th class="n">OA</th><th class="n">km/an</th><th class="n">Total loyers + acompte</th><th>Organisme</th><th>Validité</th><th></th></tr>
+    <tr><th>Marque / modèle</th><th>Version</th><th>Contrat</th><th class="n">Loyer HTVA</th><th class="n" title="${esc(titreNet())}">Coût net/mois<br><span class="small">${PROFIL_NOM[PROFIL.profil]}</span></th><th class="n">Durée</th><th class="n">Acompte</th><th class="n">OA</th><th class="n">km/an</th><th class="n">Total loyers + acompte</th><th>Organisme</th><th>Validité</th><th></th></tr>
     ${liste.map(o => `<tr>
       <td><b>${esc(o.marque)}</b> ${esc(o.modele)}</td>
       <td>${esc(o.version)} ${info(o.remarque)}</td>
       <td>${TYPES[o.type_contrat] || esc(o.type_contrat)}</td>
       <td class="n"><b>${eur(o.loyer_htva)}</b></td>
+      <td class="n">${(n => n ? `<b>${eur(n.net)}</b>${servicesInclus(o).ent || servicesInclus(o).assur ? "" : PROFIL.svcEnt || PROFIL.svcAssur ? "" : '<br><span class="small">loyer seul</span>'}` : "—")(netOffre(o))}</td>
       <td class="n">${o.duree_mois ? nb(o.duree_mois) + " m" : "—"}</td>
       <td class="n">${eur(o.acompte_htva)}</td>
       <td class="n">${o.oa_pct != null ? nb(o.oa_pct, 1) + " %" : "—"}</td>
@@ -363,9 +367,11 @@ function rendreOffres() {
     (!$("#o-marque").value || o.marque === $("#o-marque").value) &&
     (!$("#o-type").value || o.type_contrat === $("#o-type").value) &&
     (!$("#o-organisme").value || o.organisme === $("#o-organisme").value) &&
-    (!$("#o-valides").checked || (o.fin_validite && o.fin_validite >= AUJ)) &&
+    (!$("#o-valides").checked || !(o.fin_validite && o.fin_validite < AUJ)) &&
     (!t || `${o.marque} ${o.modele} ${o.version} ${o.organisme}`.toLowerCase().includes(t))
-  ).sort((a, b) => (a.loyer_htva || 0) - (b.loyer_htva || 0));
+  );
+  if ($("#o-tri")?.value === "loyer") l.sort((a, b) => (a.loyer_htva || 0) - (b.loyer_htva || 0));
+  else { const nn = new Map(l.map(o => [o, netOffre(o)?.net ?? Infinity])); l.sort((a, b) => nn.get(a) - nn.get(b) || (a.loyer_htva || 0) - (b.loyer_htva || 0)); }
   $("#t-offres").outerHTML = tableOffres(l).replace('<div class="table-wrap"><table class="data">', '<table id="t-offres" class="data">').replace(/<\/table><\/div>$/, "</table>");
   brancherSimuler($("#tab-renting"));
 }
@@ -947,6 +953,7 @@ function rendreTco() {
     ligne("TCO1 total", d => d.R.T.tco1) + `<tr><th>Option d'achat en fin de contrat</th>${D.map(d => `<td class="n">${eur(d.R.oa)}</td>`).join("")}</tr>` +
     ligne("ATN total du conducteur", d => d.R.T.atn) + ligne("Impôt estimé du conducteur", d => d.R.T.impotConducteur);
   rendreFinancement(c);
+  rendreProfils(c);
 }
 
 /* ---------------- Comparaison des formules de financement ---------------- */
@@ -1369,6 +1376,106 @@ function exempleGuide() {
     R.fiscOk ? `<b>TCO3</b> : on retire l'économie d'impôt sur tout ce qui est déductible (${nb(P.isoc * 100)} % d'ISOC) : <b>${eur(R.T.tco3 / n)}/mois</b>, le coût net réel pour la société.` : "",
     `<b>L'ATN du conducteur</b> : ${eur(R.annees[0].atnBrut / R.annees[0].m * 12)} la 1<sup>re</sup> année (${eur(R.annees[0].atnBrut / R.annees[0].m)}/mois imposable), soit un impôt estimé de ${eur(R.annees[0].impotConducteur / R.annees[0].m)}/mois au taux marginal de ${nb(P.marginal * 100)} %.`,
   ].filter(Boolean).map(x => `<li>${x}</li>`).join("");
+}
+
+/* ---------------- Profil fiscal : société ou indépendant, coût net mensuel ---------------- */
+const PROFIL_DEF = { profil: "societe", isoc: 20, marginal: 50, rev: 60000, pro: 70, assuj: true, comm: 7, svcEnt: 0, svcAssur: 0 };
+let PROFIL = (() => { try { return { ...PROFIL_DEF, ...JSON.parse(localStorage.getItem("profil") || "{}") }; } catch { return { ...PROFIL_DEF }; } })();
+const PROFIL_NOM = { societe: "Société", independant: "Indépendant" };
+const anContrat = () => { const an = String(new Date().getFullYear()); return S.fiscalite && S.fiscalite[`deductibilite_ev_${an}_pct`] ? an : "2026"; };
+// Coût net mensuel après TVA récupérée et impôts (fonction pure, testée).
+// c : { ht, sans, catval } — par mois : frais soumis à la TVA (HTVA), frais sans TVA, valeur catalogue TVAC (ATN).
+// Société : voiture du dirigeant (impôt des sociétés, 17 % de l'ATN rejeté, impôt du dirigeant sur l'ATN).
+// Indépendant : même calcul que le calculateur du guide (part professionnelle des km, IPP et cotisations sociales).
+// R : valeurs du calculateur TCO qui remplacent les hypothèses (rec, isoc, ded, marginal).
+function coutNetMensuel(c, H = PROFIL, R = {}) {
+  const an = H.an || anContrat();
+  if (H.profil === "independant") {
+    const X = calculIndependant({ rev: H.rev, ht: c.ht * 12, sans: c.sans * 12, km: 100, kmPro: H.pro, dist: 0, jours: 0, meth: "registre", lieu: "aucun", an, assuj: !!H.assuj, comm: H.comm / 100 });
+    return { profil: "independant", paye: X.cout / 12, tvaRec: X.tvaRec / 12, eco: X.eco / 12, atn: 0, net: X.net / 12 };
+  }
+  const rec = R.rec ?? fisc("tva_max_pct", 50) / 100, isoc = R.isoc ?? H.isoc / 100, ded = R.ded ?? fisc(`deductibilite_ev_${an}_pct`, 100) / 100;
+  const marginal = R.marginal ?? H.marginal / 100;
+  const tva = c.ht * 0.21, tvaRec = tva * rec, cout = c.ht + tva - tvaRec + c.sans;
+  const atnMois = c.catval ? Math.max(fiscAn("atn_min_an", 0), c.catval * 6 / 7 * fisc("atn_pct_ev", 4) / 100) / 12 : 0;
+  const eco = cout * isoc * ded, atn = atnMois * (isoc * 0.17 + marginal);
+  return { profil: "societe", paye: c.ht + tva + c.sans, tvaRec, eco, atn, net: cout - eco + atn };
+}
+// Services compris dans une offre (d'après le texte publié) : seuls les leasings opérationnels en comprennent.
+function servicesInclus(o) {
+  if (o.type_contrat !== "leasing_operationnel") return { ent: false, assur: false };
+  const r = `${o.remarque || ""} ${o.version || ""}`.toLowerCase();
+  return { ent: /entretien/.test(r), assur: /assurance|\brc\b|perfecta|omnium/.test(r) && !/assurance (non comprise|en option)/.test(r) };
+}
+const CATVAL = new Map();
+function catvalOffre(o) {
+  const k = `${o.marque}|${o.modele}|${o.ligne || ""}`;
+  if (!CATVAL.has(k)) {
+    const vs = S.versions.filter(v => v.marque === o.marque && v.modele === o.modele && v.prix_tvac);
+    const meme = vs.filter(v => o.ligne && v.ligne === o.ligne), l = meme.length ? meme : vs;
+    CATVAL.set(k, l.length ? Math.min(...l.map(v => v.prix_tvac)) : null);
+  }
+  return CATVAL.get(k);
+}
+// Coût net mensuel d'une offre publiée : loyer + acompte étalé + services non compris (hypothèses du profil). Option d'achat non comprise.
+function netOffre(o, H = PROFIL) {
+  if (!o || !o.loyer_htva) return null;
+  const inc = servicesInclus(o);
+  const ht = o.loyer_htva + (o.acompte_htva && o.duree_mois ? o.acompte_htva / o.duree_mois : 0) + (inc.ent ? 0 : +H.svcEnt || 0);
+  return coutNetMensuel({ ht, sans: inc.assur ? 0 : +H.svcAssur || 0, catval: catvalOffre(o) }, H);
+}
+const titreNet = () => LANG === "nl"
+  ? (PROFIL.profil === "independant" ? `Zelfstandige: inkomen ${eur(PROFIL.rev)}, beroepsgedeelte ${nb(PROFIL.pro)} %, ${PROFIL.assuj ? "btw aftrekbaar" : "geen recht op btw-aftrek"}` : `Vennootschap: vennootschapsbelasting ${nb(PROFIL.isoc)} %, 50 % btw gerecupereerd, VAA van de bedrijfsleider belast aan ${nb(PROFIL.marginal)} %`)
+  : (PROFIL.profil === "independant" ? `Indépendant : revenu ${eur(PROFIL.rev)}, part professionnelle ${nb(PROFIL.pro)} %, ${PROFIL.assuj ? "TVA déductible" : "sans droit à déduction de TVA"}` : `Société : impôt des sociétés ${nb(PROFIL.isoc)} %, TVA récupérée 50 %, ATN du dirigeant imposé à ${nb(PROFIL.marginal)} %`);
+function majProfilBtn() {
+  const b = $("#profil-btn"); if (!b) return;
+  $(".profil-nom", b).textContent = PROFIL_NOM[PROFIL.profil];
+  b.title = titreNet();
+  document.documentElement.dataset.profil = PROFIL.profil;
+}
+function initProfil() {
+  const d = $("#dlg-profil"); if (!d || !$("#profil-btn")) return;
+  const champs = { "#h-isoc": "isoc", "#h-marginal": "marginal", "#h-rev": "rev", "#h-pro": "pro", "#h-comm": "comm", "#h-svcent": "svcEnt", "#h-svcassur": "svcAssur" };
+  const remplir = () => {
+    $$('input[name="profil"]', d).forEach(r => { r.checked = r.value === PROFIL.profil; });
+    Object.entries(champs).forEach(([s, k]) => { $(s).value = PROFIL[k]; });
+    $("#h-assuj").value = PROFIL.assuj ? "1" : "0";
+    $("#profil-societe").hidden = PROFIL.profil !== "societe"; $("#profil-independant").hidden = PROFIL.profil !== "independant";
+  };
+  const lire = () => {
+    PROFIL.profil = ($('input[name="profil"]:checked', d) || {}).value || "societe";
+    Object.entries(champs).forEach(([s, k]) => { const x = +$(s).value; PROFIL[k] = isFinite(x) ? x : PROFIL_DEF[k]; });
+    PROFIL.pro = Math.min(100, Math.max(0, PROFIL.pro)); PROFIL.assuj = $("#h-assuj").value === "1";
+    localStorage.setItem("profil", JSON.stringify(PROFIL));
+    $("#profil-societe").hidden = PROFIL.profil !== "societe"; $("#profil-independant").hidden = PROFIL.profil !== "independant";
+    majProfil();
+  };
+  $("#profil-btn").addEventListener("click", () => { remplir(); d.showModal(); });
+  d.addEventListener("input", lire);
+  $("#profil-ok")?.addEventListener("click", () => d.close());
+  majProfilBtn();
+}
+function majProfil() {
+  majProfilBtn();
+  rendreVoitures(); rendreOffres(); rendreTco();
+  if ($("#dlg-cmp")?.open) $("#cmp-ouvrir").click();
+}
+// Tableau « société ou indépendant » du calculateur TCO, pour la voiture choisie
+function rendreProfils(c) {
+  if (!$("#t-profils")) return;
+  const T = c.R.T, n = c.n, P = c.P;
+  const base = { ht: (T.fin + T.ent + T.pneus + T.ePub + T.eBur) / n, sans: (T.assur + T.taxes + T.eDom) / n, catval: P.catval };
+  const so = coutNetMensuel(base, { ...PROFIL, profil: "societe" }, { rec: P.rec, isoc: P.isoc ?? undefined, ded: P.deduc ?? undefined, marginal: P.marginal });
+  const ind = coutNetMensuel(base, { ...PROFIL, profil: "independant" });
+  const best = Math.min(so.net, ind.net);
+  const l = (t, a, b, cls = "") => `<tr${cls}><th>${t}</th><td class="n">${a}</td><td class="n">${b}</td></tr>`;
+  $("#t-profils").innerHTML = `<tr><th>Par mois (moyenne)</th><th class="n">Société (dirigeant)</th><th class="n">Indépendant en personne physique</th></tr>` +
+    l("Coût payé (TVAC)", eur(so.paye), eur(ind.paye)) +
+    l("TVA récupérée", "− " + eur(so.tvaRec), "− " + eur(ind.tvaRec)) +
+    l("Économie d'impôt (et de cotisations sociales)", "− " + eur(so.eco), "− " + eur(ind.eco)) +
+    l("Coût de l'ATN (17 % rejeté et impôt du dirigeant)", eur(so.atn), "—") +
+    `<tr class="total"><th>Coût net</th><td class="n ${so.net === best ? "best" : ""}">${eur(so.net)}</td><td class="n ${ind.net === best ? "best" : ""}">${eur(ind.net)}</td></tr>`;
+  $("#t-profils-note").textContent = "Mêmes loyers et frais que ci-dessus. Société : TVA récupérée, impôt des sociétés et déductibilité du calculateur ; ATN de la 1re année, imposé chez le dirigeant au taux marginal saisi ; cotisation CO2 non comprise (dirigeant indépendant). Indépendant : hypothèses de votre profil (bouton en haut de page) ; électricité à domicile comptée sans TVA. Option d'achat non comprise.";
 }
 
 /* ---------------- Navigation et ergonomie ---------------- */

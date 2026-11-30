@@ -438,7 +438,36 @@ dialog::backdrop { background: rgba(10,15,25,.55); backdrop-filter: blur(3px); }
 details.legende, .nouveautes { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 9px 14px; margin: 8px 0; font-size: 13.5px; box-shadow: var(--sh-1); }
 details.legende > summary, .nouveautes > summary { font-weight: 500; color: var(--text); }
 details.legende[open] > summary, .nouveautes[open] > summary { margin-bottom: 6px; }
-.top h1 > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.top h1 > span.titre-long, .top h1 > span.titre-court { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 999px) { .top h1 { padding-right: 56px; } }
 @media (max-width: 700px) { .card .badge { border-radius: 8px; } }
 input:disabled, select:disabled { opacity: .45; cursor: not-allowed; }
+
+/* Profil fiscal (société / indépendant) */
+#profil-btn { display: inline-flex; align-items: center; gap: 6px; float: right; margin: 4px 8px 0 0; font-size: 12.5px; font-weight: 600; border: 1px solid var(--line-strong);
+  border-radius: 999px; padding: 4px 11px 4px 8px; background: var(--accent-soft); color: var(--accent); cursor: pointer; min-height: 0; }
+#profil-btn:hover { border-color: var(--accent); }
+#profil-btn .ico svg { width: 15px; height: 15px; }
+@media (min-width: 1000px) { #profil-btn { grid-column: 2; grid-row: 1; float: none; align-self: center; justify-self: end; margin: 8px 52px 0 0; } }
+@media (max-width: 999px) { .top h1 { padding-right: 170px; } }
+@media (max-width: 420px) { #profil-btn .profil-nom { max-width: 74px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .top h1 { padding-right: 150px; } }
+#dlg-profil { width: min(720px, 96vw); }
+.profil-choix { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+.profil-choix label { display: flex; gap: 10px; align-items: flex-start; border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px; cursor: pointer; background: var(--panel); }
+.profil-choix label:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); box-shadow: 0 0 0 1px var(--accent); }
+.profil-choix label > span { display: flex; flex-direction: column; gap: 3px; }
+.profil-choix input { margin-top: 3px; }
+@media (max-width: 600px) { .profil-choix { grid-template-columns: 1fr; } }
+.card .pied { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.card .net { font-size: 12.5px; color: var(--muted); }
+.card .net b { color: var(--text); }
+
+[hidden] { display: none !important; }
+.titre-court { display: none; }
+@media (max-width: 700px) { .titre-long { display: none; } .titre-court { display: inline; } .top h1 > span.titre-court { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } }
+@media (max-width: 700px) {
+  #profil-btn { padding: 5px; margin-right: 6px; }
+  #profil-btn .profil-nom { display: none; }
+  .top h1, .top.compact h1 { padding-right: 96px; }
+  html[data-profil="independant"] #profil-btn { background: var(--accent); color: var(--on-accent); }
+}

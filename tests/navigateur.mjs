@@ -1,0 +1,165 @@
+// Tests du site dans un vrai Chrome (sans dépendance) : mobile et ordinateur, français et néerlandais.
+// Lancer : node tests/navigateur.mjs   (Chrome ou Chromium installé ; variable CHROME pour un autre chemin)
+// Vérifie : aucune erreur JavaScript, pas de débordement horizontal, contenus clés présents, profil fiscal,
+// accessibilité de base (images, champs, boutons), poids de la page, fonctionnement hors ligne.
+// Les requêtes vers d'autres sites (photos des marques) sont bloquées : le test ne dépend pas d'Internet.
+// Produit output/navigateur.md et des captures dans output/captures/. Code de sortie 1 en cas d'échec.
+import { spawn } from "node:child_process";
+import { createServer } from "node:http";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { extname, join, normalize } from "node:path";
+
+const T0 = Date.now();
+const RACINE = new URL("..", import.meta.url).pathname;
+const SITE = join(RACINE, "site"), SORTIE = join(RACINE, "output"), CAPT = join(SORTIE, "captures");
+mkdirSync(CAPT, { recursive: true });
+const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".xml": "application/xml", ".webmanifest": "application/manifest+json", ".png": "image/png" };
+
+// --- serveur statique local ---
+const serveur = createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  if (p.endsWith("/")) p += "index.html";
+  const f = normalize(join(SITE, p));
+  if (!f.startsWith(SITE) || !existsSync(f)) { res.writeHead(404); return res.end("404"); }
+  res.writeHead(200, { "Content-Type": TYPES[extname(f)] || "application/octet-stream" }); res.end(readFileSync(f));
+});
+await new Promise(r => serveur.listen(0, "127.0.0.1", r));
+const BASE = `http://127.0.0.1:${serveur.address().port}/`;
+
+// --- Chrome sans interface ---
+const CHEMINS = [process.env.CHROME, "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", "/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser"].filter(Boolean);
+const chrome = CHEMINS.find(existsSync);
+if (!chrome) { console.error("Chrome introuvable : définissez CHROME=/chemin/vers/chrome"); process.exit(2); }
+const profil = mkdtempSync(join(tmpdir(), "chrome-test-"));
+const proc = spawn(chrome, ["--headless=new", "--remote-debugging-port=0", `--user-data-dir=${profil}`, "--no-first-run", "--no-default-browser-check", "--disable-gpu", "--hide-scrollbars", "--no-sandbox", "about:blank"], { stdio: ["ignore", "ignore", "pipe"] });
+const wsUrl = await new Promise((ok, ko) => {
+  let buf = ""; const t = setTimeout(() => ko(new Error("Chrome ne répond pas")), 20000);
+  proc.stderr.on("data", d => { buf += d; const m = buf.match(/DevTools listening on (ws:\/\/\S+)/); if (m) { clearTimeout(t); ok(m[1]); } });
+});
+
+// --- client CDP minimal ---
+const ws = new WebSocket(wsUrl);
+await new Promise(r => ws.addEventListener("open", r, { once: true }));
+let id = 0; const attente = new Map(), ecouteurs = [];
+ws.addEventListener("message", e => {
+  const m = JSON.parse(e.data);
+  if (m.id && attente.has(m.id)) { const { ok, ko } = attente.get(m.id); attente.delete(m.id); m.error ? ko(new Error(m.error.message)) : ok(m.result); }
+  else ecouteurs.forEach(f => f(m));
+});
+const cdp = (method, params = {}, sessionId) => new Promise((ok, ko) => { const i = ++id; attente.set(i, { ok, ko }); ws.send(JSON.stringify({ id: i, method, params, sessionId })); });
+const dormir = ms => new Promise(r => setTimeout(r, ms));
+const log = (...x) => console.error(`[${((Date.now() - T0) / 1000).toFixed(1)} s]`, ...x);
+setTimeout(() => { console.error("Délai dépassé (5 min) : arrêt"); try { proc.kill(); } catch {} process.exit(3); }, 300000).unref();
+
+const echecs = [], lignes = [];
+const verif = (cond, msg) => { if (!cond) echecs.push(msg); return cond; };
+
+async function ouvrir(nom, { largeur, hauteur, mobile }, url, profilFiscal) {
+  const { targetId } = await cdp("Target.createTarget", { url: "about:blank" });
+  const { sessionId: s } = await cdp("Target.attachToTarget", { targetId, flatten: true });
+  const erreurs = [];
+  ecouteurs.push(m => {
+    if (m.sessionId !== s) return;
+    if (m.method === "Runtime.exceptionThrown") erreurs.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
+    if (m.method === "Runtime.consoleAPICalled" && m.params.type === "error") erreurs.push(m.params.args.map(a => a.value ?? a.description).join(" "));
+    if (m.method === "Fetch.requestPaused") {
+      const local = m.params.request.url.startsWith(BASE);
+      cdp(local ? "Fetch.continueRequest" : "Fetch.failRequest", local ? { requestId: m.params.requestId } : { requestId: m.params.requestId, errorReason: "BlockedByClient" }, s).catch(() => {});
+    }
+  });
+  await cdp("Runtime.enable", {}, s); await cdp("Page.enable", {}, s);
+  await cdp("Fetch.enable", { patterns: [{ urlPattern: "*" }] }, s);
+  await cdp("Emulation.setDeviceMetricsOverride", { width: largeur, height: hauteur, deviceScaleFactor: 1, mobile }, s);
+  const js = async expr => { const r = await cdp("Runtime.evaluate", { expression: expr, awaitPromise: true, returnByValue: true }, s); if (r.exceptionDetails) throw new Error(`${nom} : ${r.exceptionDetails.exception?.description || r.exceptionDetails.text}`); return r.result.value; };
+  if (profilFiscal) { await cdp("Page.navigate", { url: BASE }, s); await dormir(300); await js(`localStorage.setItem("profil", ${JSON.stringify(JSON.stringify(profilFiscal))}); 1`); }
+  await cdp("Page.navigate", { url }, s);
+  for (let i = 0; i < 100; i++) { await dormir(150); if (await js(`document.querySelectorAll("#grid-modeles .card").length`).catch(() => 0) > 0) break; }
+  await dormir(400);
+  const capture = async n => { const { data } = await cdp("Page.captureScreenshot", { format: "png" }, s); writeFileSync(join(CAPT, `${nom}-${n}.png`), Buffer.from(data, "base64")); };
+  return { s, js, erreurs, capture, fermer: () => cdp("Target.closeTarget", { targetId }) };
+}
+
+const VUES = { mobile: { largeur: 390, hauteur: 844, mobile: true }, ordinateur: { largeur: 1366, hauteur: 900, mobile: false } };
+const ONGLETS = ["voitures", "renting", "tco", "bornes", "guide", "infos"];
+
+for (const [vue, dim] of Object.entries(VUES)) for (const langue of ["fr", "nl"]) {
+  const nom = `${vue}-${langue}`; log("scénario", nom);
+  const P = await ouvrir(nom, dim, BASE + (langue === "nl" ? "nl/" : ""));
+  const res = { nom };
+  res.cartes = await P.js(`document.querySelectorAll("#grid-modeles .card").length`);
+  verif(res.cartes >= 100, `${nom} : seulement ${res.cartes} cartes de modèles`);
+  for (const o of ONGLETS) {
+    log(nom, o); await P.js(`onglet("${o}"); window.scrollTo(0, 0); 1`); await dormir(250);
+    const deb = await P.js(`document.documentElement.scrollWidth - window.innerWidth`);
+    verif(deb <= 1, `${nom} / ${o} : débordement horizontal de ${deb} px`);
+    await P.capture(o);
+  }
+  res.offres = await P.js(`document.querySelectorAll("#t-offres tr").length`);
+  verif(res.offres > 20, `${nom} : tableau des offres presque vide (${res.offres} lignes)`);
+  res.netOffres = await P.js(`[...document.querySelectorAll("#t-offres tr")].slice(1, 6).map(tr => tr.children[4]?.textContent.trim())`);
+  verif(res.netOffres.every(x => /\d/.test(x)), `${nom} : coût net absent du tableau des offres`);
+  res.profils = await P.js(`document.querySelectorAll("#t-profils tr").length`);
+  verif(res.profils === 6, `${nom} : tableau société / indépendant incomplet (${res.profils} lignes)`);
+  res.indep = await P.js(`document.querySelectorAll("#gi-table tr").length`);
+  verif(res.indep >= 7, `${nom} : calculateur indépendant incomplet`);
+  // accessibilité de base
+  const a11y = await P.js(`(() => {
+    const visibles = s => [...document.querySelectorAll(s)].filter(e => !e.closest("[hidden], dialog:not([open]), template"));
+    const imgs = visibles("img").filter(i => !i.hasAttribute("alt")).length;
+    const champs = visibles("input:not([type=hidden]), select, textarea").filter(c => !(c.closest("label") || c.getAttribute("aria-label") || c.getAttribute("title") || (c.id && document.querySelector('label[for="' + c.id + '"]')))).map(c => c.id || c.name || c.type);
+    const boutons = visibles("button, a[href]").filter(b => !(b.textContent.trim() || b.getAttribute("aria-label") || b.getAttribute("title"))).length;
+    return { imgs, champs, boutons, lang: document.documentElement.lang, titre: !!document.title, h1: document.querySelectorAll("h1").length };
+  })()`);
+  res.a11y = a11y;
+  verif(a11y.imgs === 0, `${nom} : ${a11y.imgs} image(s) sans texte alternatif`);
+  verif(a11y.champs.length === 0, `${nom} : champs sans étiquette : ${a11y.champs.join(", ")}`);
+  verif(a11y.boutons === 0, `${nom} : ${a11y.boutons} bouton(s) ou lien(s) sans nom`);
+  verif(a11y.lang === langue && a11y.titre && a11y.h1 === 1, `${nom} : langue, titre ou h1 incorrects`);
+  // poids et vitesse (ressources locales)
+  res.perf = await P.js(`(() => { const n = performance.getEntriesByType("navigation")[0]; const r = performance.getEntriesByType("resource").filter(x => x.name.startsWith(location.origin));
+    return { ko: Math.round((n.transferSize + r.reduce((a, x) => a + (x.transferSize || x.encodedBodySize || 0), 0)) / 1024), dcl: Math.round(n.domContentLoadedEventEnd), charge: Math.round(n.loadEventEnd) }; })()`);
+  verif(res.perf.ko < 6000, `${nom} : page trop lourde (${res.perf.ko} ko)`);
+  if (langue === "nl") {
+    const fr = await P.js(`(() => { const t = document.querySelector("main").innerText; return ["Rechercher un modèle", "Coût net/mois", "Masquer les offres expirées", "Votre profil fiscal", "Lieu de travail fixe"].filter(x => t.includes(x)); })()`);
+    verif(fr.length === 0, `${nom} : textes français restés sur la page néerlandaise : ${fr.join(" | ")}`);
+  }
+  res.erreurs = P.erreurs.filter(e => !/net::ERR_BLOCKED_BY_CLIENT|Failed to load resource/.test(e));
+  verif(res.erreurs.length === 0, `${nom} : erreurs JavaScript : ${res.erreurs.join(" | ").slice(0, 400)}`);
+  lignes.push(res); await P.fermer();
+}
+
+// profil indépendant : bouton, coût net sur les cartes
+{
+  const P = await ouvrir("profil-independant", VUES.ordinateur, BASE, { profil: "independant", rev: 60000, pro: 70, assuj: true, comm: 7 });
+  const r = await P.js(`({ bouton: document.querySelector("#profil-btn .profil-nom").textContent, nets: document.querySelectorAll("#grid-modeles .card .net").length, attr: document.documentElement.dataset.profil })`);
+  verif(r.bouton === "Indépendant" && r.attr === "independant", `profil indépendant non appliqué (${JSON.stringify(r)})`);
+  verif(r.nets > 20, `coût net absent des cartes en profil indépendant (${r.nets})`);
+  await P.js(`document.querySelector("#profil-btn").click(); 1`); await dormir(300); await P.capture("dialogue");
+  lignes.push({ nom: "profil-independant", ...r }); await P.fermer();
+}
+
+// hors ligne : le service worker garde la page et les données
+{
+  const P = await ouvrir("hors-ligne", VUES.mobile, BASE);
+  const sw = await P.js(`navigator.serviceWorker ? Promise.race([navigator.serviceWorker.ready.then(r => !!r.active), new Promise(r => setTimeout(() => r(false), 6000))]) : false`).catch(() => false);
+  let hl = { sw };
+  if (verif(sw, "service worker non actif (fonctionnement hors ligne)")) {
+    await dormir(1500);
+    await cdp("Network.enable", {}, P.s); await cdp("Network.emulateNetworkConditions", { offline: true, latency: 0, downloadThroughput: -1, uploadThroughput: -1 }, P.s);
+    await cdp("Page.reload", {}, P.s);
+    for (let i = 0; i < 60; i++) { await dormir(150); if (await P.js(`document.querySelectorAll("#grid-modeles .card").length`).catch(() => 0) > 0) break; }
+    hl.cartes = await P.js(`document.querySelectorAll("#grid-modeles .card").length`).catch(() => 0);
+    verif(hl.cartes > 100, `hors ligne : la page ne se recharge pas sans réseau (${hl.cartes} cartes)`);
+  }
+  lignes.push({ nom: "hors-ligne", ...hl }); await P.fermer();
+}
+
+ws.close(); await new Promise(r => { proc.once("exit", r); proc.kill(); }); serveur.close();
+try { rmSync(profil, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 }); } catch {}
+const rapport = `# Tests dans le navigateur – ${new Date().toISOString().slice(0, 10)}\n\n` +
+  (echecs.length ? `## ${echecs.length} échec(s)\n\n${echecs.map(e => `- ${e}`).join("\n")}\n\n` : "Tous les contrôles passent.\n\n") +
+  `## Détail\n\n| Scénario | Résultats |\n|---|---|\n${lignes.map(l => `| ${l.nom} | ${JSON.stringify({ ...l, nom: undefined }).replace(/\|/g, "/")} |`).join("\n")}\n\nCaptures : output/captures/\n`;
+writeFileSync(join(SORTIE, "navigateur.md"), rapport);
+console.log(rapport);
+process.exit(echecs.length ? 1 : 0);

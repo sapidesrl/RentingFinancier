@@ -30,7 +30,7 @@ const ctx = vm.createContext({
   btoa: s => Buffer.from(s, "binary").toString("base64"), atob: s => Buffer.from(s, "base64").toString("binary"),
   unescape, escape, encodeURIComponent, decodeURIComponent, alert() {}, prompt() {}, navigator: {},
 });
-vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite, comparerThermique, netDirigeant, calculSolaire, comparerDirigeant, calculIndependant };", ctx);
+vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite, comparerThermique, netDirigeant, calculSolaire, comparerDirigeant, calculIndependant, coutNetMensuel, netOffre, servicesInclus };", ctx);
 const T = ctx.__T;
 T.S.fiscalite = fiscalite;
 T.S.entretien = [];
@@ -212,4 +212,24 @@ test("indépendant en personne physique : TVA selon la méthode, frais réels au
   const C = T.calculIndependant({ ...q, lieu: "client", kmPro: 4000 });
   assert.ok(Math.abs(C.forfaitDt - 600) < 1e-9);
   assert.ok(Math.abs(C.proTva - 8000 / 20000) < 1e-9 && Math.abs(C.proIpp - 0.2) < 1e-9);
+});
+
+test("coût net mensuel : société (ISOC, TVA 50 %, ATN du dirigeant) et indépendant (même calcul que le guide)", () => {
+  const H = { profil: "societe", isoc: 20, marginal: 50, rev: 60000, pro: 70, assuj: true, comm: 7, svcEnt: 0, svcAssur: 0, an: "2026" };
+  const c = { ht: 500, sans: 0, catval: 48400 };
+  const so = T.coutNetMensuel(c, H);
+  const atnMois = Math.max(T.fiscAn("atn_min_an", 0), 48400 * 6 / 7 * 0.04) / 12;
+  const cout = 500 * (1 + 0.21 * 0.5);
+  assert.ok(Math.abs(so.net - (cout * (1 - 0.2) + atnMois * (0.2 * 0.17 + 0.5))) < 1e-6);
+  const ind = T.coutNetMensuel(c, { ...H, profil: "independant" });
+  const X = T.calculIndependant({ rev: 60000, ht: 6000, sans: 0, km: 100, kmPro: 70, dist: 0, jours: 0, meth: "registre", lieu: "aucun", an: "2026", assuj: true, comm: 0.07 });
+  assert.ok(Math.abs(ind.net - X.net / 12) < 1e-9);
+  assert.equal(ind.atn, 0);
+  // services : ajoutés aux offres sans services, pas au leasing opérationnel qui les comprend
+  const T0 = { ...H, svcEnt: 40, svcAssur: 80 };
+  const rf = { type_contrat: "renting_financier", loyer_htva: 400, duree_mois: 60, acompte_htva: 3000, marque: "X", modele: "Y" };
+  const op = { type_contrat: "leasing_operationnel", loyer_htva: 400, duree_mois: 60, marque: "X", modele: "Y", remarque: "entretien, pneus, assurance omnium, taxes compris" };
+  assert.deepEqual({ ...T.servicesInclus(op) }, { ent: true, assur: true });
+  assert.ok(Math.abs(T.netOffre(rf, T0).paye - ((400 + 50 + 40) * 1.21 + 80)) < 1e-9);
+  assert.ok(Math.abs(T.netOffre(op, T0).paye - 400 * 1.21) < 1e-9);
 });

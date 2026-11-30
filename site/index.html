@@ -7,13 +7,16 @@
 <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a id="lang-switch" href="nl/" hreflang="nl" title="Nederlandstalige versie">NL</a>
-    <h1><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></span><span>Voitures électriques · renting financier · Belgique</span></h1>
+    <button id="profil-btn" type="button" aria-haspopup="dialog"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="profil-nom">Société</span></button>
+    <h1><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></span><span class="titre-long">Voitures électriques · renting financier · Belgique</span><span class="titre-court" aria-hidden="true">Renting VE Belgique</span></h1>
     <p class="sub" id="meta">Chargement des données…</p>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="guide" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-5A1.5 1.5 0 0 1 3 16z"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>Guide</button>
@@ -47,6 +50,7 @@
         <option value="marque">Tri : marque / modèle</option>
         <option value="batt">Tri : batterie décroissante</option>
         <option value="auto">Tri : autonomie décroissante</option>
+        <option value="net">Tri : coût net mensuel (offres publiées)</option>
       </select>
       <label class="chk"><input type="checkbox" id="f-avec-offre"> Avec offre de renting</label>
     </div>
@@ -79,8 +83,10 @@
         <option value="credit">Crédit</option>
       </select>
       <select id="o-organisme"><option value="">Tous les organismes</option></select>
-      <label class="chk"><input type="checkbox" id="o-valides"> Seulement les offres encore valables</label>
+      <select id="o-tri"><option value="net">Tri : coût net mensuel (votre profil)</option><option value="loyer">Tri : loyer HTVA</option></select>
+      <label class="chk"><input type="checkbox" id="o-valides" checked> Masquer les offres expirées</label>
     </div>
+    <p class="hint">Coût net/mois : loyer, acompte étalé et services non compris (vos estimations), après TVA récupérée et impôts, selon votre profil (bouton en haut de page). Il permet de comparer renting financier et leasing opérationnel tout compris. Profil Société : il comprend aussi l'impôt du dirigeant et de la société sur l'avantage de toute nature (ATN), ce qui peut le rendre supérieur au loyer. L'option d'achat de fin de contrat n'est pas comprise.</p>
     <div class="table-wrap"><table id="t-offres" class="data"></table></div>
 
     <h2 id="devis-demande">Demander un devis</h2>
@@ -186,6 +192,9 @@
       <label>Valeur de revente en fin de contrat (€ HTVA, votre estimation ou offre de reprise) <input type="number" id="t-revente" step="500" placeholder="à saisir"></label>
     </div>
     <div id="t-resultat" class="kpis"></div>
+    <h3 id="t-profils-titre">Coût net mensuel : société ou indépendant</h3>
+    <div class="table-wrap"><table class="data" id="t-profils"></table></div>
+    <p class="small" id="t-profils-note"></p>
     <details class="hint repères"><summary>Repères publiés pour les hypothèses (assurance, pneus, recharge publique)</summary>
       <ul class="criteres small">
         <li><b>Assurance</b> : aucune prime publiée en Belgique pour une voiture de société ; les programmes des marques publient leurs formules et franchises sans prix (<a href="https://insuremycar.qover.com/en-be" target="_blank" rel="noopener">InsureMyTesla</a>, <a href="https://www.volkswagen-insurance.be/fr" target="_blank" rel="noopener">Volkswagen Insurance (VW, Audi, Škoda, Cupra)</a>, <a href="https://www.hyundai.com/be/fr/financement-leasing/pourquoi-hyundai/assurances.html" target="_blank" rel="noopener">Hyundai Insurance</a>). Taxes sur la prime : <span data-f="taxe_assurance_pct"></span> % de taxe sur les opérations d'assurance (depuis le 01/07/2026) + <span data-f="cotisation_inami_assurance_auto_pct"></span> % de cotisation INAMI. Demandez une prime à votre courtier et saisissez-la.</li>
@@ -570,6 +579,35 @@
   <div id="dlg-contenu"></div>
 </dialog>
 
+<!-- Profil fiscal -->
+<dialog id="dlg-profil" aria-labelledby="profil-titre">
+  <form method="dialog" class="dlg-close"><button aria-label="Fermer">✕</button></form>
+  <h2 id="profil-titre">Votre profil fiscal</h2>
+  <p class="hint">Le coût net mensuel affiché sur les cartes, dans les offres, le comparateur et le calculateur TCO dépend de qui finance la voiture. Vos choix restent dans votre navigateur.</p>
+  <div class="profil-choix" role="radiogroup" aria-label="Profil">
+    <label><input type="radio" name="profil" value="societe"> <span><b>Société</b><span class="small">Voiture du dirigeant : impôt des sociétés, avantage de toute nature (ATN).</span></span></label>
+    <label><input type="radio" name="profil" value="independant"> <span><b>Indépendant en personne physique</b><span class="small">Impôt des personnes physiques et cotisations sociales ; part privée non déductible.</span></span></label>
+  </div>
+  <div class="calc" id="profil-societe">
+    <label>Taux d'impôt des sociétés <select id="h-isoc"><option value="20">20 % (taux réduit PME)</option><option value="25">25 %</option></select></label>
+    <label>Taux marginal du dirigeant sur l'ATN (%) <input type="number" id="h-marginal" step="1" min="0" max="60"></label>
+  </div>
+  <div class="calc" id="profil-independant" hidden>
+    <label>Revenu professionnel net annuel <input type="number" id="h-rev" step="1000" min="0"></label>
+    <label>Part professionnelle des km (%) <input type="number" id="h-pro" step="5" min="0" max="100"></label>
+    <label>TVA <select id="h-assuj"><option value="1">assujetti avec droit à déduction</option><option value="0">pas de droit à déduction (franchise, activité exemptée)</option></select></label>
+    <label>Centimes additionnels de votre commune (%) <input type="number" id="h-comm" step="0.1" min="0"></label>
+  </div>
+  <h3>Services à ajouter aux offres qui ne les comprennent pas</h3>
+  <p class="small">Le leasing opérationnel comprend en général l'entretien, les pneus, l'assurance et les taxes ; le renting financier, non. Pour comparer à armes égales, indiquez vos estimations (devis d'assurance, formule d'entretien de la marque). Laissez 0 pour comparer les loyers seuls.</p>
+  <div class="calc">
+    <label>Entretien et pneus (€/mois HTVA) <input type="number" id="h-svcent" step="5" min="0"></label>
+    <label>Assurance et taxes (€/mois) <input type="number" id="h-svcassur" step="5" min="0"></label>
+  </div>
+  <p class="small">Société : coût après TVA récupérée (50 %) et impôt des sociétés, plus le coût de l'ATN (17 % en dépenses non admises et impôt du dirigeant au taux marginal). Indépendant : même calcul que le calculateur du guide (section 13), sans trajet vers un lieu de travail fixe. Option d'achat de fin de contrat non comprise. Estimations : vérifiez avec votre comptable.</p>
+  <p><button class="btn" id="profil-ok" type="button">Appliquer</button></p>
+</dialog>
+
 <!-- Comparateur -->
 <aside id="comparateur" hidden>
   <div class="wrap">
@@ -590,6 +628,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=32"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>

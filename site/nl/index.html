@@ -8,13 +8,16 @@
 <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
 <title>Vergelijking elektrische wagens – financiële renting België</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="style.css?v=23">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a id="lang-switch" href="./" hreflang="fr" title="Version française">FR</a>
-    <h1><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></span><span>Elektrische wagens · financiële renting · België</span></h1>
+    <button id="profil-btn" type="button" aria-haspopup="dialog"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span><span class="profil-nom">Vennootschap</span></button>
+    <h1><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></span><span class="titre-long">Elektrische wagens · financiële renting · België</span><span class="titre-court" aria-hidden="true">Renting EV België</span></h1>
     <p class="sub" id="meta">Gegevens laden…</p>
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="guide" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-5A1.5 1.5 0 0 1 3 16z"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>Gids</button>
@@ -48,6 +51,7 @@
         <option value="marque">Sorteren: merk / model</option>
         <option value="batt">Sorteren: batterij aflopend</option>
         <option value="auto">Sorteren: rijbereik aflopend</option>
+        <option value="net">Sorteren: maandelijkse nettokost (gepubliceerde aanbiedingen)</option>
       </select>
       <label class="chk"><input type="checkbox" id="f-avec-offre"> Met rentingaanbod</label>
     </div>
@@ -80,8 +84,10 @@
         <option value="credit">Krediet</option>
       </select>
       <select id="o-organisme"><option value="">Alle organismen</option></select>
-      <label class="chk"><input type="checkbox" id="o-valides"> Enkel nog geldige aanbiedingen</label>
+      <select id="o-tri"><option value="net">Sorteren: maandelijkse nettokost (uw profiel)</option><option value="loyer">Sorteren: huur excl. btw</option></select>
+      <label class="chk"><input type="checkbox" id="o-valides" checked> Verlopen aanbiedingen verbergen</label>
     </div>
+    <p class="hint">Nettokost/maand: huur, gespreide voorschot en niet-inbegrepen diensten (uw ramingen), na gerecupereerde btw en belastingen, volgens uw profiel (knop bovenaan). Zo kunt u financiële renting en all-in operationele leasing vergelijken. Profiel Vennootschap: de belasting van de bedrijfsleider en de vennootschap op het voordeel van alle aard (VAA) is inbegrepen, waardoor de nettokost hoger kan zijn dan de huur. De aankoopoptie op het einde van het contract is niet inbegrepen.</p>
     <div class="table-wrap"><table id="t-offres" class="data"></table></div>
 
     <h2 id="devis-demande">Een offerte aanvragen</h2>
@@ -106,7 +112,7 @@
       <label class="chk"><input type="checkbox" class="d-serv" value="carte de recharge"> Laadkaart</label>
       <label class="chk"><input type="checkbox" class="d-serv" value="borne de recharge à domicile installée"> Laadpaal thuis</label>
       <label>Gewenste levering <input type="text" id="d-livraison" placeholder="bv. maart 2027"></label>
-      <label>Onderneming <input type="text" id="d-societe" autocomplete="organization"></label>
+      <label>Vennootschap <input type="text" id="d-societe" autocomplete="organization"></label>
       <label>Ondernemingsnummer <input type="text" id="d-bce" placeholder="BE 0..."></label>
       <label>Naam contactpersoon <input type="text" id="d-contact" autocomplete="name"></label>
       <label>Telefoon <input type="tel" id="d-tel" autocomplete="tel"></label>
@@ -187,6 +193,9 @@
       <label>Verkoopwaarde aan het einde van het contract (€ excl. btw, uw schatting of overnameaanbod) <input type="number" id="t-revente" step="500" placeholder="in te vullen"></label>
     </div>
     <div id="t-resultat" class="kpis"></div>
+    <h3 id="t-profils-titre">Maandelijkse nettokost: vennootschap of zelfstandige</h3>
+    <div class="table-wrap"><table class="data" id="t-profils"></table></div>
+    <p class="small" id="t-profils-note"></p>
     <details class="hint repères"><summary>Gepubliceerde referenties voor de hypothesen (verzekering, banden, openbaar laden)</summary>
       <ul class="criteres small">
         <li><b>Verzekering</b> : geen gepubliceerde premie in België voor een bedrijfswagen; de programma's van de merken publiceren hun formules en vrijstellingen zonder prijs (<a href="https://insuremycar.qover.com/en-be" target="_blank" rel="noopener">InsureMyTesla</a>, <a href="https://www.volkswagen-insurance.be/fr" target="_blank" rel="noopener">Volkswagen Insurance (VW, Audi, Škoda, Cupra)</a>, <a href="https://www.hyundai.com/be/fr/financement-leasing/pourquoi-hyundai/assurances.html" target="_blank" rel="noopener">Hyundai Insurance</a>). Taksen op de premie: <span data-f="taxe_assurance_pct"></span> % taks op de verzekeringsverrichtingen (sinds 01/07/2026) + <span data-f="cotisation_inami_assurance_auto_pct"></span> % RIZIV-bijdrage. Vraag een premie aan uw makelaar en voer ze in.</li>
@@ -571,6 +580,35 @@
   <div id="dlg-contenu"></div>
 </dialog>
 
+<!-- Profil fiscal -->
+<dialog id="dlg-profil" aria-labelledby="profil-titre">
+  <form method="dialog" class="dlg-close"><button aria-label="Sluiten">✕</button></form>
+  <h2 id="profil-titre">Uw fiscaal profiel</h2>
+  <p class="hint">De maandelijkse nettokost op de kaarten, in de aanbiedingen, de vergelijker en de TCO-rekenmodule hangt af van wie de wagen financiert. Uw keuzes blijven in uw browser.</p>
+  <div class="profil-choix" role="radiogroup" aria-label="Profiel">
+    <label><input type="radio" name="profil" value="societe"> <span><b>Vennootschap</b><span class="small">Wagen van de bedrijfsleider: vennootschapsbelasting, voordeel van alle aard (VAA).</span></span></label>
+    <label><input type="radio" name="profil" value="independant"> <span><b>Zelfstandige in eenmanszaak</b><span class="small">Personenbelasting en sociale bijdragen; privégedeelte niet aftrekbaar.</span></span></label>
+  </div>
+  <div class="calc" id="profil-societe">
+    <label>Tarief vennootschapsbelasting <select id="h-isoc"><option value="20">20 % (verlaagd kmo-tarief)</option><option value="25">25 %</option></select></label>
+    <label>Marginaal tarief van de bedrijfsleider op het VAA (%) <input type="number" id="h-marginal" step="1" min="0" max="60"></label>
+  </div>
+  <div class="calc" id="profil-independant" hidden>
+    <label>Netto jaarlijks beroepsinkomen <input type="number" id="h-rev" step="1000" min="0"></label>
+    <label>Beroepsgedeelte van de km (%) <input type="number" id="h-pro" step="5" min="0" max="100"></label>
+    <label>Btw <select id="h-assuj"><option value="1">btw-plichtige met recht op aftrek</option><option value="0">geen recht op aftrek (vrijstellingsregeling, vrijgestelde activiteit)</option></select></label>
+    <label>Opcentiemen van uw gemeente (%) <input type="number" id="h-comm" step="0.1" min="0"></label>
+  </div>
+  <h3>Diensten toe te voegen aan aanbiedingen die ze niet omvatten</h3>
+  <p class="small">Operationele leasing omvat meestal onderhoud, banden, verzekering en belastingen; financiële renting niet. Om eerlijk te vergelijken, vult u uw ramingen in (verzekeringsofferte, onderhoudsformule van het merk). Laat 0 staan om alleen de huurprijzen te vergelijken.</p>
+  <div class="calc">
+    <label>Onderhoud en banden (€/maand excl. btw) <input type="number" id="h-svcent" step="5" min="0"></label>
+    <label>Verzekering en belastingen (€/maand) <input type="number" id="h-svcassur" step="5" min="0"></label>
+  </div>
+  <p class="small">Vennootschap: kost na gerecupereerde btw (50 %) en vennootschapsbelasting, plus de kost van het VAA (17 % verworpen uitgaven en belasting van de bedrijfsleider aan het marginale tarief). Zelfstandige: dezelfde berekening als de rekenmodule van de gids (deel 13), zonder ritten naar een vaste werkplaats. Aankoopoptie op het einde van het contract niet inbegrepen. Ramingen: controleer met uw boekhouder.</p>
+  <p><button class="btn" id="profil-ok" type="button">Toepassen</button></p>
+</dialog>
+
 <!-- Comparateur -->
 <aside id="comparateur" hidden>
   <div class="wrap">
@@ -591,6 +629,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=32"></script>
+<script src="app.js?v=34"></script>
 </body>
 </html>
