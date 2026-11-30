@@ -147,3 +147,5 @@ table.data tr.total td, table.data tr.total th { font-weight: 650; border-top: 2
 input.qte { width: 64px; text-align: right; }
 
 .lang-toggle { display: flex; gap: 6px; justify-content: flex-end; max-width: 920px; margin-top: 10px; }
+.guide .faq dt { font-weight: 650; margin-top: 12px; }
+.guide .faq dd { margin: 4px 0 0 0; }

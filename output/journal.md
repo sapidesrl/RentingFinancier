@@ -498,3 +498,26 @@ Objectif : une seule voiture par image, au format horizontal, de préférence d�
 - **Audi** : les 32 lignes du classeur sont complétées depuis le configurateur belge (fiches motorisation et panneau « Données techniques », une motorisation à la fois) : puissance, recharge max. AC/HPC, temps 10-80 %, 0-100 et consommation. Pour les e-tron GT, la puissance retenue est la « puissance moteur électrique max. », hors mode launch control.
 - Couverture des caractéristiques : puissance 328, consommation 323, 0-100 323, DC 213, temps 10-80 % 208 lignes sur 424.
 - **Comparateur des formules de financement** (onglet TCO) : renting financier, leasing opérationnel (loyer de devis ou offre publiée), crédit et achat comptant, sur la même base de frais. Les intérêts de crédit sont déductibles à 100 % (hors frais de voiture limités), selon Ayvens (https://www.ayvens.com/fr-be/leasing/fiscalite/).
+
+## Guide, tests et alertes – 30/11/2026
+
+- Onglet **Guide** (FR et NL) :
+  - formules de financement et renting financier ;
+  - avantages fiscaux, TCO, ATN (avec un tableau calculé) ;
+  - optimisation, lecture d'une offre, check-list, fin de contrat ;
+  - recharge (coût pour 100 km), exemple chiffré, FAQ du dirigeant, électrique ou thermique (calculateur), glossaire.
+- **Paramètres ajoutés** à `data/fiscalite.csv` (sources officielles lues : loi du 18/12/2025 sur Justel, SPF Finances, ONSS) :
+  - déductibilité thermique/hybride acquise en 2026 : 0 % ;
+  - références CO2 de l'ATN 2026 : 70 g essence, 58 g diesel ;
+  - cotisation CO2 : indexation 1,6291, multiplicateur ×4 en 2026 et ×5,5 dès 2027 ;
+  - indemnité kilométrique : 0,4452 €/km au trimestre (T4 2026) ou 0,4761 €/km à l'année (07/2026–06/2027).
+- **Non confirmé** :
+  - déduction par la société d'une indemnité kilométrique pour une voiture privée thermique acquise en 2026 ;
+  - mention expresse de l'ATN dans la base des cotisations INASTI ;
+  - valeurs 2027 (références CO2, minimum ATN).
+- **Tests automatiques** des calculs (14 tests), qui bloquent la publication en cas d'échec.
+- **Historique, nouveautés et suivi** :
+  - historique par modèle ;
+  - flux Atom `flux.xml` ;
+  - modèles suivis ;
+  - vue flotte.

@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=15">
+<link rel="stylesheet" href="style.css?v=16">
 </head>
 <body>
 <header class="top">
@@ -278,7 +278,7 @@
       <li><b>Prévoir</b> la recharge à domicile : <a href="#bornes" data-goto="bornes">onglet Bornes de recharge</a>.</li>
     </ol>
     <nav class="sommaire">Sommaire :
-      <a href="#g-formules">Les formules</a> · <a href="#g-renting">Pourquoi le renting financier</a> · <a href="#g-fiscal">Avantages fiscaux</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">ATN</a> · <a href="#g-optim">Optimiser prix et mensualité</a> · <a href="#g-offre">Lire une offre</a> · <a href="#g-check">Avant de signer</a> · <a href="#g-fin">Fin de contrat</a> · <a href="#g-recharge">Recharge</a> · <a href="#g-exemple">Exemple chiffré</a> · <a href="#g-glossaire">Glossaire</a>
+      <a href="#g-formules">Les formules</a> · <a href="#g-renting">Pourquoi le renting financier</a> · <a href="#g-fiscal">Avantages fiscaux</a> · <a href="#g-tco">TCO</a> · <a href="#g-atn">ATN</a> · <a href="#g-optim">Optimiser prix et mensualité</a> · <a href="#g-offre">Lire une offre</a> · <a href="#g-check">Avant de signer</a> · <a href="#g-fin">Fin de contrat</a> · <a href="#g-recharge">Recharge</a> · <a href="#g-exemple">Exemple chiffré</a> · <a href="#g-dirigeant">Dirigeant</a> · <a href="#g-thermique">Électrique ou thermique</a> · <a href="#g-glossaire">Glossaire</a>
     </nav>
 
     <h2 id="g-formules">1. Les façons de financer une voiture de société</h2>
@@ -390,7 +390,36 @@
     <p>Exemple calculé avec la voiture et les hypothèses actuellement choisies dans le <a href="#tco" data-goto="tco">calculateur TCO</a> (changez-les là-bas, cet exemple suit).</p>
     <ol class="criteres" id="g-ex"></ol>
 
-    <h2 id="g-glossaire">12. Glossaire</h2>
+    <h2 id="g-dirigeant">12. Dirigeant d'entreprise : questions fréquentes</h2>
+    <dl class="faq">
+      <dt>Le dirigeant (gérant, administrateur) paie-t-il un ATN sur sa voiture de société ?</dt>
+      <dd>Oui, avec la même formule que pour un salarié. L'ATN figure sur sa fiche 281.20 et est imposé comme rémunération de dirigeant <a href="https://fin.belgium.be/fr/particuliers/declaration-impot/revenus/voitures-de-societe" target="_blank" rel="noopener">(SPF Finances)</a>. Comme rémunération imposable, il entre en principe dans les revenus professionnels qui servent au calcul des cotisations sociales d'indépendant (aucun texte de l'INASTI ne le cite expressément) <a href="https://www.inasti.be/fr/faq/combien-de-cotisations-sociales-dois-je-payer" target="_blank" rel="noopener">(INASTI)</a>.</dd>
+      <dt>La société paie-t-elle la cotisation CO2 pour la voiture du dirigeant ?</dt>
+      <dd>Non si le dirigeant est indépendant : la cotisation de solidarité CO2 vise les travailleurs assujettis à l'ONSS <a href="https://www.socialsecurity.be/employer/instructions/dmfa/fr/latest/instructions/special_contributions/companycar.html" target="_blank" rel="noopener">(ONSS)</a>. En revanche, la société ajoute <b>17 %</b> de l'ATN à ses dépenses non admises (<b>40 %</b> si elle paie le carburant ou l'électricité privés). Cette part est imposée même si la société est en perte.</dd>
+      <dt>Voiture de société ou voiture privée avec indemnités kilométriques ?</dt>
+      <dd>Avec sa voiture privée, le dirigeant peut se faire rembourser ses déplacements de service au forfait de <b><span data-f="indemnite_km_trimestre"></span> €/km</b> (régime trimestriel, <span data-fper="indemnite_km_trimestre"></span>) ou <b><span data-f="indemnite_km_annuelle"></span> €/km</b> (régime annuel, <span data-fper="indemnite_km_annuelle"></span>), sans impôt ni cotisation, avec un relevé des trajets (date, destination, motif, km) <span data-fsrc="indemnite_km_trimestre"></span>. Le forfait couvre tous les frais (carburant, entretien, assurance) ; au-delà d'environ 24 000 km par an, l'administration demande des justificatifs renforcés. La déduction par la société d'une indemnité versée pour une voiture privée thermique acquise en 2026 n'est pas encore clarifiée par l'administration : prudence. Chiffrez les deux options avec votre comptable.</dd>
+      <dt>Et une hybride rechargeable au nom de la société ?</dt>
+      <dd>Acquise depuis le 1<sup>er</sup> janvier 2026, elle n'est plus déductible à l'impôt des sociétés : le régime plus favorable des hybrides ne s'applique pas aux sociétés <a href="https://www.ejustice.just.fgov.be/eli/loi/2025/12/18/2025009647/justel" target="_blank" rel="noopener">(loi du 18/12/2025, art. 198bis CIR 92)</a>.</dd>
+      <dt>Le forfait domicile-travail de 0,15 €/km dans ma déclaration ?</dt>
+      <dd>Il ne s'applique plus aux voitures dont les frais ne sont pas déductibles, c'est-à-dire en pratique aux voitures thermiques acquises depuis 2026 (loi du 18/12/2025).</dd>
+    </dl>
+
+    <h2 id="g-thermique">13. Électrique ou thermique : l'écart fiscal</h2>
+    <p>Pour une voiture <b>commandée en 2026</b>, les règles sont très différentes : la voiture électrique est déductible à <span data-f="deductibilite_ev_2026_pct"></span> %, la thermique à <span data-f="deductibilite_thermique_2026_pct"></span> % ; l'ATN de la thermique dépend de son CO2 (référence 2026 : <span data-f="atn_ref_co2_essence_2026"></span> g essence, <span data-f="atn_ref_co2_diesel_2026"></span> g diesel) ; la cotisation CO2 de la thermique est multipliée par <span data-f="co2_multiplicateur_2026"></span> en 2026 et <span data-f="co2_multiplicateur_2027"></span> dès 2027 <span data-fsrc="co2_multiplicateur_2026"></span>.</p>
+    <div class="calc" id="g-th">
+      <label>Électrique : valeur catalogue TVAC <input type="number" id="g-th-ev-cat" value="48000" step="1000"></label>
+      <label>Électrique : coût annuel HTVA (loyers + frais) <input type="number" id="g-th-ev-cout" value="9000" step="500"></label>
+      <label>Thermique : valeur catalogue TVAC <input type="number" id="g-th-th-cat" value="40000" step="1000"></label>
+      <label>Thermique : coût annuel HTVA (loyers + frais + carburant) <input type="number" id="g-th-th-cout" value="9000" step="500"></label>
+      <label>Thermique : émissions CO2 WLTP (g/km) <input type="number" id="g-th-co2" value="130" step="1"></label>
+      <label>Thermique : carburant <select id="g-th-carb"><option value="essence">essence (ou LPG, gaz naturel)</option><option value="diesel">diesel</option></select></label>
+      <label>Taux marginal du conducteur (%) <input type="number" id="g-th-marg" value="50" step="1"></label>
+      <label class="inline"><input type="checkbox" id="g-th-carbu"> la société paie le carburant ou l'électricité privés (40 % de l'ATN rejeté au lieu de 17 %)</label>
+    </div>
+    <div class="table-wrap"><table class="data" id="g-th-table"></table></div>
+    <p class="small">Simplifications : 4 années à partir de 2026, indexation et références CO2 de 2026 gardées pour les années suivantes, multiplicateur de cotisation CO2 de 2027 appliqué dès la 2<sup>e</sup> année ; la cotisation CO2 est montrée sans effet d'impôt. Le coût annuel est le vôtre (offre ou devis) : le calculateur ne compare que les effets fiscaux.</p>
+
+    <h2 id="g-glossaire">14. Glossaire</h2>
     <dl class="glossaire">
       <dt>HTVA / TVAC</dt><dd>Hors TVA / TVA comprise (21 %).</dd>
       <dt>Valeur catalogue</dt><dd>Prix officiel TVAC avec options, sans remise ; sert au calcul de l'ATN.</dd>
@@ -490,7 +519,20 @@
       <li>Besteldatum (aftrekbaarheid) en levertermijn; voorwaarden bij vervroegde beëindiging.</li>
     </ul>
 
-    <h2>8. Woordenlijst</h2>
+    <h2>8. Bedrijfsleider: veelgestelde vragen</h2>
+    <dl class="faq">
+      <dt>Betaalt de bedrijfsleider een VAA op zijn bedrijfswagen?</dt>
+      <dd>Ja, met dezelfde formule als een werknemer. Het VAA staat op zijn fiche 281.20 en wordt belast als bezoldiging van bedrijfsleider; als belastbare bezoldiging telt het in principe mee in het inkomen waarop de sociale bijdragen als zelfstandige berekend worden.</dd>
+      <dt>Betaalt de vennootschap de CO2-bijdrage voor de wagen van de bedrijfsleider?</dt>
+      <dd>Niet als de bedrijfsleider zelfstandige is. Wel voegt de vennootschap <b>17 %</b> van het VAA toe aan haar verworpen uitgaven (<b>40 %</b> als ze privébrandstof of -elektriciteit betaalt), ook bij verlies.</dd>
+      <dt>Bedrijfswagen of eigen wagen met kilometervergoeding?</dt>
+      <dd>Met zijn eigen wagen kan de bedrijfsleider dienstverplaatsingen vergoed krijgen tegen <b><span data-f="indemnite_km_trimestre"></span> €/km</b> (kwartaalregeling) of <b><span data-f="indemnite_km_annuelle"></span> €/km</b> (jaarregeling), belasting- en bijdragevrij, met een rittenregister <span data-fsrc="indemnite_km_trimestre"></span>. De aftrek door de vennootschap voor een thermische privéwagen aangekocht in 2026 is nog niet duidelijk: voorzichtigheid.</dd>
+      <dt>Een plug-in hybride op naam van de vennootschap?</dt>
+      <dd>Aangekocht vanaf 1 januari 2026 is ze niet meer aftrekbaar in de vennootschapsbelasting (wet van 18/12/2025, art. 198bis WIB 92).</dd>
+    </dl>
+    <h2>9. Elektrisch of thermisch</h2>
+    <p>Voor een wagen <b>besteld in 2026</b>: elektrisch <span data-f="deductibilite_ev_2026_pct"></span> % aftrekbaar, thermisch <span data-f="deductibilite_thermique_2026_pct"></span> %; het VAA van een thermische wagen hangt af van de CO2-uitstoot (referentie 2026: <span data-f="atn_ref_co2_essence_2026"></span> g benzine, <span data-f="atn_ref_co2_diesel_2026"></span> g diesel); de CO2-bijdrage van een thermische wagen wordt vermenigvuldigd met <span data-f="co2_multiplicateur_2026"></span> in 2026 en <span data-f="co2_multiplicateur_2027"></span> vanaf 2027. De rekenmodule staat in de Franstalige versie van deze gids.</p>
+    <h2>10. Woordenlijst</h2>
     <dl class="glossaire">
       <dt>Excl. / incl. btw</dt><dd>Zonder / met btw (21 %).</dd>
       <dt>Cataloguswaarde</dt><dd>Officiële prijs incl. btw met opties, zonder korting; basis van het VAA.</dd>
@@ -545,6 +587,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=19"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

@@ -98,3 +98,13 @@ Le site prend automatiquement, pour chaque paramètre annuel, la clé `…_AAAA`
 - « 🔗 Lien de partage » (onglets TCO et Renting) encode les paramètres dans l'URL (`#p=…`) : rien n'est envoyé à un serveur.
 - « CSV » exporte le tableau (séparateur `;`, ouvrable dans Excel) ; « Imprimer / PDF » utilise l'impression du navigateur.
 - Les devis saisis restent dans le navigateur (localStorage) ; badge « à relancer » après 7 jours sans réponse, alerte quand la date de validité de l'offre approche ou est dépassée.
+
+## 11. Tests, historique et alertes
+
+- **Tests des calculs** : `node --test tests/*.test.mjs` (TCO, ATN, loyers, comparaison des financements, paramètres fiscaux annuels). Ils tournent à chaque publication : si un test échoue, le site n'est pas mis à jour (onglet Actions de GitHub).
+- **Historique** : `python3 scripts/maj_prix.py archiver` *avant* la collecte du mois garde l'état précédent dans `output/historique/AAAA-MM-JJ/`. `scripts/evolution.py` (appelé par `build_site.py`) en tire :
+  - les courbes « prix d'entrée » et « renting le moins cher » dans la fiche de chaque modèle ;
+  - l'encadré « Nouveautés du relevé » (onglet Voitures) ;
+  - le flux Atom `site/flux.xml` (https://sapidesrl.github.io/RentingFinancier/flux.xml), à ajouter dans un lecteur de flux ou dans Outlook pour être averti des changements de prix et d'offres.
+- **Modèles suivis** : bouton « ☆ Suivre ce modèle » dans la fiche ; les changements depuis la dernière visite s'affichent en haut de l'onglet Voitures (mémorisé dans le navigateur).
+- **Vue flotte** : dans l'onglet TCO, chaque scénario gardé a un nombre de véhicules ; le tableau donne le total mensuel et annuel de la flotte.

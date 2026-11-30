@@ -1068,10 +1068,44 @@ function remplirGuide() {
     (cible || document.getElementById("tab-" + a.dataset.goto)).scrollIntoView();
   }));
   ["#g-rc-conso", "#g-rc-reg", "#g-rc-bur", "#g-rc-pub"].forEach(id => $(id)?.addEventListener("input", rendreRechargeGuide));
-  rendreRechargeGuide(); exempleGuide();
+  ["#g-th-ev-cat", "#g-th-ev-cout", "#g-th-th-cat", "#g-th-th-cout", "#g-th-co2", "#g-th-carb", "#g-th-marg", "#g-th-carbu"].forEach(id => $(id)?.addEventListener("input", rendreThermiqueGuide));
+  $$("[data-fper]").forEach(e => { const f = F[e.dataset.fper]; e.textContent = f ? f.periode : ""; });
+  rendreRechargeGuide(); rendreThermiqueGuide(); exempleGuide();
   $$(".sommaire a").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView(); }));
 }
 
+// Électrique ou thermique (voiture commandée en 2026) : effets fiscaux sur 4 ans. Fonction pure, testée.
+function comparerThermique(q) {
+  const ref = q.carb === "diesel" ? fisc("atn_ref_co2_diesel_2026", 58) : fisc("atn_ref_co2_essence_2026", 70);
+  const pctTh = Math.min(18, Math.max(4, 5.5 + (q.co2 - ref) * 0.1)), pctEv = fisc("atn_pct_ev", 4);
+  const mini = fiscAn("atn_min_an", 0), coefs = COEF_AGE(), isoc = fisc("isoc_taux_pct", 25) / 100;
+  const K = q.carb === "diesel" ? 600 : 768, idx = fisc("co2_coef_index_2026", 1.6291);
+  const minCo2 = fisc("co2_solidarite_min_mois_2026", 42.34);
+  const rej = q.carbuPrive ? fisc("atn_rejete_pct", 40) / 100 : 0.17;
+  const ans = [1, 2, 3, 4].map(y => {
+    const c = coefs[y - 1] / 100, mult = y === 1 ? fisc("co2_multiplicateur_2026", 4) : fisc("co2_multiplicateur_2027", 5.5);
+    const atnEv = Math.max(mini, q.evCat * 6 / 7 * pctEv / 100 * c), atnTh = Math.max(mini, q.thCat * 6 / 7 * pctTh / 100 * c);
+    const co2Ev = minCo2 * 12, co2Th = Math.max(minCo2, (q.co2 * 9 - K) / 12 * idx * mult) * 12;
+    const dedEv = fisc("deductibilite_ev_2026_pct", 100) / 100, dedTh = fisc("deductibilite_thermique_2026_pct", 0) / 100;
+    const netEv = q.evCout + co2Ev - isoc * dedEv * q.evCout + isoc * rej * atnEv;
+    const netTh = q.thCout + co2Th - isoc * dedTh * q.thCout + isoc * rej * atnTh;
+    return { y, atnEv, atnTh, impEv: atnEv * q.marg, impTh: atnTh * q.marg, co2Ev, co2Th, ecoEv: isoc * dedEv * q.evCout, ecoTh: isoc * dedTh * q.thCout, dnaEv: isoc * rej * atnEv, dnaTh: isoc * rej * atnTh, netEv, netTh };
+  });
+  return { pctTh, pctEv, ans };
+}
+function rendreThermiqueGuide() {
+  if (!$("#g-th-table")) return;
+  const q = { evCat: +$("#g-th-ev-cat").value || 0, evCout: +$("#g-th-ev-cout").value || 0, thCat: +$("#g-th-th-cat").value || 0, thCout: +$("#g-th-th-cout").value || 0,
+    co2: +$("#g-th-co2").value || 0, carb: $("#g-th-carb").value, marg: (+$("#g-th-marg").value || 0) / 100, carbuPrive: $("#g-th-carbu").checked };
+  const X = comparerThermique(q), A = X.ans, sum = k => A.reduce((a, x) => a + x[k], 0);
+  const L = (lbl, ke, kt) => `<tr><th>${lbl}</th><td class="n">${eur(A[0][ke])}</td><td class="n">${eur(A[0][kt])}</td><td class="n">${eur(sum(ke))}</td><td class="n">${eur(sum(kt))}</td></tr>`;
+  $("#g-th-table").innerHTML = `<tr><th></th><th class="n">Électrique, 1<sup>re</sup> année</th><th class="n">Thermique, 1<sup>re</sup> année</th><th class="n">Électrique, 4 ans</th><th class="n">Thermique, 4 ans</th></tr>` +
+    `<tr><th>Pourcentage ATN</th><td class="n">${nb(X.pctEv, 1)} %</td><td class="n">${nb(X.pctTh, 1)} %</td><td></td><td></td></tr>` +
+    L("ATN du conducteur", "atnEv", "atnTh") + L("Impôt estimé du conducteur", "impEv", "impTh") +
+    L("Cotisation CO2 (employeur)", "co2Ev", "co2Th") + L("Économie d'impôt sur le coût de la voiture", "ecoEv", "ecoTh") + L("Impôt sur la part rejetée de l'ATN", "dnaEv", "dnaTh") +
+    `<tr class="total"><th>Coût net pour la société (coût + CO2 − économie + impôt ATN)</th><td class="n">${eur(A[0].netEv)}</td><td class="n">${eur(A[0].netTh)}</td><td class="n">${eur(sum("netEv"))}</td><td class="n">${eur(sum("netTh"))}</td></tr>` +
+    `<tr><th>Écart sur 4 ans (thermique − électrique)</th><td></td><td></td><td colspan="2" class="n"><b>société ${eur(sum("netTh") - sum("netEv"))} · conducteur ${eur(sum("impTh") - sum("impEv"))}</b></td></tr>`;
+}
 function rendreRechargeGuide() {
   if (!$("#g-rc-table")) return;
   const c = (+$("#g-rc-conso").value || 0) / 100, reg = $("#g-rc-reg").value;

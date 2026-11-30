@@ -28,7 +28,7 @@ const ctx = vm.createContext({
   btoa: s => Buffer.from(s, "binary").toString("base64"), atob: s => Buffer.from(s, "base64").toString("binary"),
   unescape, escape, encodeURIComponent, decodeURIComponent, alert() {}, prompt() {}, navigator: {},
 });
-vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite };", ctx);
+vm.runInContext(code + "\n;globalThis.__T = { S, simuler, loyerCalcule, comparerFinancements, calculTco, fisc, fiscAn, budgetMobilite, comparerThermique };", ctx);
 const T = ctx.__T;
 T.S.fiscalite = fiscalite;
 T.S.entretien = [];
@@ -133,4 +133,19 @@ test("paramètres fiscaux annuels : la clé la plus récente ≤ année en cours
   T.S.fiscalite = { ...fiscalite, atn_min_an_2099: { valeur: 9999 } };
   assert.notEqual(T.fiscAn("atn_min_an", 0), 9999);
   T.S.fiscalite = fiscalite;
+});
+
+test("thermique : % ATN = 5,5 + (CO2 − référence) × 0,1 et cotisation CO2 ONSS 2026 (essence 130 g/km)", () => {
+  const X = T.comparerThermique({ evCat: 48000, evCout: 9000, thCat: 40000, thCout: 9000, co2: 130, carb: "essence", marg: 0.5, carbuPrive: false });
+  proche(X.pctTh, 5.5 + (130 - 70) * 0.1);                        // 11,5 %
+  proche(X.ans[0].atnTh, 40000 * 6 / 7 * 0.115);                    // 3 942,86 €
+  proche(X.ans[0].co2Th / 12, (130 * 9 - 768) / 12 * 1.6291 * 4);   // 218,30 €/mois
+  proche(X.ans[0].co2Ev / 12, 42.34);
+  proche(X.ans[0].ecoTh, 0);                                         // thermique acquise en 2026 : 0 % déductible
+  proche(X.ans[0].ecoEv, 0.25 * 9000);
+});
+
+test("thermique : le % ATN reste entre 4 % et 18 %", () => {
+  assert.equal(T.comparerThermique({ evCat: 1, evCout: 0, thCat: 1, thCout: 0, co2: 400, carb: "diesel", marg: 0, carbuPrive: false }).pctTh, 18);
+  assert.equal(T.comparerThermique({ evCat: 1, evCout: 0, thCat: 1, thCout: 0, co2: 10, carb: "essence", marg: 0, carbuPrive: false }).pctTh, 4);
 });
