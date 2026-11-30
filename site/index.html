@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 <header class="top">
@@ -98,7 +98,7 @@
     <div class="calc">
       <label>Véhicule <select id="t-version"></select></label>
       <label>Kilométrage annuel <select id="t-km"><option>5000</option><option>10000</option><option selected>15000</option><option>20000</option><option>25000</option></select></label>
-      <label>Durée (mois) <select id="t-duree"><option>36</option><option>48</option><option selected>60</option></select></label>
+      <label>Durée <select id="t-duree"><option value="36">3 ans (36 mois)</option><option value="48">4 ans (48 mois)</option><option value="60" selected>5 ans (60 mois)</option><option value="72">6 ans (72 mois)</option></select></label>
       <label>Financement <select id="t-mode"><option value="loyer">Loyer d'un devis / d'une offre</option><option value="taux">Calcul à partir d'un taux (hypothèse)</option></select></label>
       <label>Loyer mensuel HTVA <input type="number" id="t-loyer" step="1"></label>
       <label>Acompte / 1er loyer majoré HTVA <input type="number" id="t-acompte" step="100" value="0"></label>
@@ -108,8 +108,9 @@
       <label>ou entretien saisi (€/mois HTVA) <input type="number" id="t-ent-manuel" step="1" placeholder="ex. 35"></label>
       <label>Pneus (€/an HTVA, hypothèse) <input type="number" id="t-pneus" step="50" value="0"></label>
       <label>Assurance (€/an, hypothèse) <input type="number" id="t-assur" step="50" value="0"></label>
-      <label>Région (taxes de circulation) <select id="t-region"><option value="bru">Bruxelles</option><option value="wal">Wallonie</option><option value="fla">Flandre</option></select></label>
-      <label>Taxes de circulation (€/an) <input type="number" id="t-taxes" step="10" value="0"></label>
+      <label>Région d'immatriculation (taxes) <select id="t-region"><option value="bru">Bruxelles</option><option value="wal">Wallonie</option><option value="fla">Flandre</option></select></label>
+      <label>Taxe de circulation annuelle (€/an) <input type="number" id="t-taxes" step="10" value="0"></label>
+      <label>Taxe de mise en circulation / BIV (unique, €) <input type="number" id="t-tmc" step="10" value="0"></label>
       <label>Consommation (kWh/100 km) <input type="number" id="t-conso" step="0.1"></label>
       <label>Prix de l'électricité (€/kWh HTVA, hypothèse) <input type="number" id="t-kwh" step="0.01" value="0.25"></label>
       <label>TVA récupérable (%) <input type="number" id="t-tvarec" step="5" value="50"></label>
@@ -118,11 +119,25 @@
       <label>Recharge privée payée par l'employeur ? <select id="t-atnrej"><option value="40">Oui (40 % de l'ATN rejeté)</option><option value="17">Non (17 % rejeté)</option></select></label>
       <label>Taux d'impôt des sociétés (%) <input type="number" id="t-isoc" step="0.5"></label>
       <label>Cotisation de solidarité CO2 (€/mois) <input type="number" id="t-co2" step="0.01"></label>
+      <label>Valeur catalogue ATN (€ TVAC, options comprises) <input type="number" id="t-catval" step="100"></label>
+      <label>Contribution personnelle du conducteur (€/mois) <input type="number" id="t-contrib" step="10" value="0"></label>
+      <label>Taux marginal d'impôt du conducteur (%, hypothèse) <input type="number" id="t-marginal" step="1" value="50"></label>
     </div>
     <div id="t-resultat" class="kpis"></div>
+    <h3>Simulation année par année</h3>
+    <div class="table-wrap"><table id="t-annees" class="data"></table></div>
+    <h3>Avantage de toute nature (ATN) année par année</h3>
+    <div class="table-wrap"><table id="t-atn" class="data"></table></div>
+    <p class="hint" id="t-atn-note"></p>
+    <h3>Comparer 3, 4, 5 et 6 ans</h3>
+    <p class="hint">Mêmes hypothèses pour chaque durée. Le loyer est recalculé avec le taux et l'option d'achat ci-dessus (un loyer de devis ne vaut que pour sa propre durée). La formule d'entretien est adaptée à la durée quand le fournisseur publie un prix pour cette durée.</p>
+    <div class="table-wrap"><table id="t-durees" class="data"></table></div>
     <p><button id="t-ajout" class="btn">+ Garder ce scénario pour comparer</button> <button id="t-vider" class="btn ghost">Effacer les scénarios</button></p>
     <div class="table-wrap"><table id="t-scen" class="data"></table></div>
     <div id="t-fisc-src" class="hint"></div>
+
+    <h2>Fiscalité par région</h2>
+    <div class="table-wrap"><table id="t-regions" class="data"></table></div>
 
     <h2>Formules d'entretien relevées</h2>
     <div class="filters">
@@ -213,6 +228,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=7"></script>
+<script src="app.js?v=8"></script>
 </body>
 </html>

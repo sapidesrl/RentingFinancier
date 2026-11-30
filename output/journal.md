@@ -421,3 +421,16 @@ Sur demande de l'utilisateur, ce volet dépasse les sites des marques : sociét�
   - taxe de circulation électrique : Wallonie 107,18 €, Bruxelles 107,18 € (source secondaire), Flandre 102,96 € pour les immatriculations 2026.
 - Les pages de SPF Finances n'ont pas pu être ouvertes. Le taux ISOC de 25 % (taux réduit PME de 20 %) n'a pas été vérifié sur la page officielle et reste modifiable dans le calculateur.
 - Le calculateur (onglet « TCO & entretien ») part de ces valeurs, toutes modifiables. Les hypothèses (taux, prix du kWh, pneus, assurance) sont signalées comme telles.
+
+## ATN, fiscalité régionale et simulation pluriannuelle – 30/11/2026
+- **ATN**, d'après les pages officielles du SPF Finances (page « voitures de société » et FAQ 2026) :
+  - formule = valeur catalogue (TVAC, options comprises, sans remises) × 6/7 × 4 % (électrique) × coefficient d'âge (100 / 94 / 88 / 82 / 76 / 70 %) ;
+  - minimum 1 690 €/an pour les revenus 2026 (2027 non publié : la valeur 2026 est réutilisée pour les années suivantes, ce qui est signalé dans l'app) ;
+  - la contribution personnelle est déduite de l'ATN ;
+  - côté employeur : 40 % de l'ATN rejeté si le carburant privé est payé, 17 % sinon (source secondaire). Assimiler l'électricité de recharge payée à domicile à du « carburant » n'est pas confirmé.
+- **Fiscalité régionale** (`data/regions_fiscalite.csv`), voiture électrique :
+  - **Bruxelles** : TMC forfaitaire 78,88 € hors leasing ; taxe annuelle 107,18 € (depuis le 01/07/2026).
+  - **Flandre** : BIV forfaitaire 61,50 € ; taxe annuelle 107,16 € pour les immatriculations à partir de 2026 (avant 2026 : exemption) ; réforme annoncée au 01/01/2027.
+  - **Wallonie** : TMC selon la formule MB × MMA/1 838 × C, entre 50 et 9 000 € (coefficient C non confirmé, car le dépliant SPW et le décret ne concordent pas) ; taxe annuelle 102,96 € (2025-26 ; montant 2026-27 non confirmé) ; éco-malus supprimé.
+  - Le régime des sociétés de leasing reste partiellement non confirmé (Bruxelles, Wallonie, Flandre) ; c'est indiqué dans le tableau.
+- **Simulation** : année par année pour 3, 4, 5 ou 6 ans (TCO1, TCO2, TCO3, ATN, impôt du conducteur estimé au taux marginal saisi), plus une comparaison des 4 durées (le loyer est recalculé au taux saisi, l'entretien est adapté à la durée quand un prix est publié).

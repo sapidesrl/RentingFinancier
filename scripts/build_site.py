@@ -137,6 +137,7 @@ def main():
     organismes = lire("data/organismes.csv")
     fiscalite = {r["cle"]: {**r, "valeur": num(r["valeur"]) if num(r["valeur"]) is not None else r["valeur"]} for r in lire("data/fiscalite.csv")}
     tco = lire("data/tco_definitions.csv")
+    regions = [{**r, "valeur": num(r["valeur"]) if num(r["valeur"]) is not None else r["valeur"]} for r in lire("data/regions_fiscalite.csv")]
 
     bornes = []
     for i, r in enumerate(lire("data/bornes.csv")):
@@ -166,7 +167,7 @@ def main():
     SORTIE.mkdir(parents=True, exist_ok=True)
     for nom, data in (("versions", versions), ("offres", offres), ("bornes", bornes),
                       ("historique", historique), ("meta", meta), ("entretien", entretien),
-                      ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco)):
+                      ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco), ("regions", regions)):
         (SORTIE / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"site/data : {len(versions)} versions, {len(offres)} offres, {len(bornes)} bornes, "
           f"{len(historique)} séries d'historique")
