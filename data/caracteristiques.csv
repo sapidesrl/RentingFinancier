@@ -254,3 +254,34 @@ ligne_classeur,marque,modele,motorisation,batterie_kwh,transmission,puissance_kw
 ,Citroën,ë-C4,Électrique 136 ch,,FWD,100,342,342,15.5,,,,,https://www.citroen.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur"
 ,Citroën,ë-C4 X,Électrique 136 ch,,FWD,100,352,352,15.0,,,,,https://www.citroen.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur"
 ,Citroën,ë-C5 Aircross,Electric 213 ch Comfort Range,,FWD,157,582,582,17.8,,,,,https://www.citroen.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur ; 213 ch ≈ 157 kW"
+,Fiat,Grande Panda Électrique,Électrique 83 kW (113 ch) – 318 km,,FWD,83,318,318,16.9,,,,,https://www.fiat.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur ; traction avant"
+,Fiat,Grande Panda Électrique,Électrique 83 kW (113 ch) – 392 km,,FWD,83,392,392,16.7,,,,,https://www.fiat.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur ; traction avant"
+,Fiat,600e,Électrique 115 kW (156 ch),,FWD,115,405,405,15.3,,,,,https://www.fiat.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur"
+,Jeep,Avenger Electric,Électrique 115 kW (156 ch),,FWD,115,400,400,15.5,,,,,https://www.jeep.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur"
+,Jeep,Compass Full Electric,Full Electric 213 ch FWD (157 kW),,FWD,157,477,500,17.5,,,,,https://www.jeep.be/content/dam/jeep/be/fr/models/pdf/JEEP_COMPASS_Pricelist_July_2026_FR.pdf,2026-11-30,liste de prix PDF (autonomie WLTP)
+,Jeep,Compass Full Electric,Full Electric Long Range 231 ch FWD (170 kW),,FWD,170,636,674,17.8,,,,,https://www.jeep.be/content/dam/jeep/be/fr/models/pdf/JEEP_COMPASS_Pricelist_July_2026_FR.pdf,2026-11-30,liste de prix PDF (autonomie WLTP)
+,Jeep,Compass Full Electric,4xe Full Electric 375 ch e-AWD (276 kW),,AWD,276,571,606,19.5,,,,,https://www.jeep.be/content/dam/jeep/be/fr/models/pdf/JEEP_COMPASS_Pricelist_July_2026_FR.pdf,2026-11-30,liste de prix PDF (autonomie WLTP) ; colonnes de prix 4xe lues comme Upland / Overland
+,Alfa Romeo,Junior Elettrica,Elettrica 115 kW (156 ch),,FWD,115,411,411,15.1,,,,,https://www.alfaromeo.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur"
+,DS,DS 3 E-Tense,E-Tense,,FWD,,397,397,15.6,,,,,https://www.dsautomobiles.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur"
+,DS,DS N°4 E-Tense,E-Tense 215,,FWD,158,450,450,15.0,,,,,https://www.dsautomobiles.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur ; 215 ch ≈ 158 kW"
+,DS,DS N°8,FWD 230 ch,,FWD,169,556,556,15.5,,,,,https://www.dsautomobiles.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur ; 230 ch ≈ 169 kW"
+,DS,DS N°8,FWD Long Range 245 ch,,FWD,180,757,757,15.7,,,,,https://www.dsautomobiles.be/fr/omni/configurateur/,2026-11-30,"configurateur, carte Moteur ; 245 ch ≈ 180 kW"
+,DS,DS N°7 E-Tense,FWD 230 ch,,FWD,169,,,,,,,,https://www.dsautomobiles.be/fr/omni/configurateur/,2026-11-30,autonomie non lue ; 230 ch ≈ 169 kW
+,Nissan,Leaf,52 kWh (130 kW / 177 ch),52,FWD,130,451,451,13.5,105,11,,8.3,https://www-europe.nissan-cdn.net/content/dam/Nissan/be/fr/brochures/tds/TDS_Nissan_LEAF_BEFR.pdf,2026-11-30,fiche technique PDF (WLTP combiné)
+,Nissan,Leaf,75 kWh (160 kW / 217 ch),75,FWD,160,623,623,13.8,150,11,,7.6,https://www-europe.nissan-cdn.net/content/dam/Nissan/be/fr/brochures/tds/TDS_Nissan_LEAF_BEFR.pdf,2026-11-30,fiche technique PDF (WLTP combiné)
+,Nissan,Ariya,63 kWh (160 kW / 217 ch),63,FWD,160,398,404,17.6,130,7.4,,,https://www-europe.nissan-cdn.net/content/dam/Nissan/be/fr/brochures/tds/TDS_Nissan_ARIYA_BEFR.pdf,2026-11-30,fiche technique PDF (WLTP combiné)
+,Nissan,Ariya,87 kWh (178 kW / 242 ch),87,FWD,178,525,536,18.1,130,22,,,https://www-europe.nissan-cdn.net/content/dam/Nissan/be/fr/brochures/tds/TDS_Nissan_ARIYA_BEFR.pdf,2026-11-30,fiche technique PDF (WLTP combiné)
+,Nissan,Ariya,e-4ORCE 87 kWh (290 kW / 396 ch),87,AWD,225,493,515,19.5,130,22,,,https://www-europe.nissan-cdn.net/content/dam/Nissan/be/fr/brochures/tds/TDS_Nissan_ARIYA_BEFR.pdf,2026-11-30,fiche technique PDF (WLTP combiné) ; e-4ORCE 225 kW dans la fiche (290 kW dans le tableau de prix)
+,Nissan,Micra,40 kWh (90 kW / 120 ch),40,FWD,90,317,317,14.2,,,,,https://www-europe.nissan-cdn.net/content/dam/Nissan/be/fr/brochures/tds/TDS_Nissan_New_MICRA_BEFR.pdf,2026-11-30,fiche technique PDF (WLTP combiné)
+,Nissan,Micra,52 kWh (110 kW / 150 ch),52,FWD,110,416,416,14.7,,,,,https://www-europe.nissan-cdn.net/content/dam/Nissan/be/fr/brochures/tds/TDS_Nissan_New_MICRA_BEFR.pdf,2026-11-30,fiche technique PDF (WLTP combiné)
+,Toyota,bZ4X,"57,7 kWh – 123 kW / 167 ch 2WD",57.7,FWD,123,444,444,13.9,,,,,https://nl.toyota.be/modellen/bz4x,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Toyota,bZ4X,"73,1 kWh – 165 kW / 224 ch 2WD",73.1,FWD,165,511,569,13.9,,,,,https://nl.toyota.be/modellen/bz4x,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Toyota,bZ4X Touring,"74,7 kWh – 165 kW / 224 ch 2WD",74.7,FWD,165,591,591,14.0,,,,,https://nl.toyota.be/modellen/bz4x-touring,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Toyota,bZ4X Touring,"74,7 kWh – 280 kW / 343 ch AWD",74.7,AWD,280,479,520,15.5,,,,,https://nl.toyota.be/modellen/bz4x-touring,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Toyota,Urban Cruiser,49 kWh – 106 kW / 144 ch 2WD,49,FWD,106,344,344,14.9,,,,,https://nl.toyota.be/modellen/urban-cruiser,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Toyota,Urban Cruiser,61 kWh – 128 kW / 174 ch 2WD,61,FWD,128,426,426,15.1,,,,,https://nl.toyota.be/modellen/urban-cruiser,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Toyota,C-HR+,"57,7 kWh – 123 kW / 167 ch 2WD",57.7,FWD,123,458,458,13.4,,,,,https://nl.toyota.be/modellen/toyota-c-hr-plus,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Toyota,C-HR+,77 kWh – 165 kW / 224 ch 2WD,77,FWD,165,560,607,13.4,,,,,https://nl.toyota.be/modellen/toyota-c-hr-plus,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Toyota,C-HR+,77 kWh – 252 kW / 343 ch AWD,77,AWD,252,501,507,15.5,,,,,https://nl.toyota.be/modellen/toyota-c-hr-plus,2026-11-30,page modèle (WLTP) ; « 2WD » = traction avant
+,Lexus,RZ,"RZ (à partir de, 350e FWD)",,FWD,,,559,,,,28,7.5,https://nl.lexus.be/nieuwe-autos/rz,2026-11-30,"page modèle : « tot 559 km » (versions 350e / 500e / 550e), 10→80 % en 28 min"
+,Dacia,Spring,"electric 80 – 60 kW (82 ch), 27,5 kWh",27.5,FWD,60,246,251,,,,,12.1,https://fr.dacia.be/gamme-electrique-et-hybride/spring/configurateur.html,2026-11-30,"configurateur, étape Moteur (autonomie cycle combiné : 246 Expression, 251 Journey)"
