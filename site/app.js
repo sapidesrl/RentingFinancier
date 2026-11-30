@@ -32,7 +32,7 @@ async function charger() {
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initVoitures(); initRenting(); initSimulateur(); initBornes(); initTco(); majComparateur();
+  initVoitures(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); majComparateur();
 }
 
 /* ---------------- Onglets ---------------- */
@@ -141,7 +141,7 @@ function ouvrirModele(cle) {
     <div class="table-wrap"><table class="data">
       <tr><th></th><th>Motorisation</th><th>Finition</th><th>Transmission</th><th class="n">Batterie</th><th class="n">Autonomie WLTP</th><th class="n">Prix TVAC</th><th class="n">HTVA</th><th class="n">Coût société</th><th>Tarif</th><th>Source</th><th>Évol.</th></tr>
       ${vs.map(v => `<tr>
-        <td><button class="btn small ${S.cmp.has(v.id) ? "ghost" : ""}" data-cmp="${v.id}">${S.cmp.has(v.id) ? "✓ Comparé" : "+ Comparer"}</button></td>
+        <td><button class="btn small ${S.cmp.has(v.id) ? "ghost" : ""}" data-cmp="${v.id}">${S.cmp.has(v.id) ? "✓ Comparé" : "+ Comparer"}</button>${v.prix_htva ? ` <button class="btn small ghost" data-devis="${v.id}" title="Rédiger une demande de devis">✉ Devis</button>` : ""}</td>
         <td>${esc(v.motorisation)}${v.ligne ? "" : ' <span class="badge warn" title="Version absente du classeur">nouveau</span>'}</td>
         <td>${esc(v.finition)}</td><td>${trans(v.transmission)}</td>
         <td class="n">${v.batterie_kwh ? nb(v.batterie_kwh, 1) + " kWh" : "—"}</td>
@@ -155,6 +155,7 @@ function ouvrirModele(cle) {
     <h2>Formules d'entretien (5 000 à 25 000 km/an)</h2>${tableEntretien(formulesPour(m.marque, m.modele), true)}
     <p><button class="btn small" data-tco="${esc(cle)}">Calculer le TCO de ce modèle</button></p>`;
   $$("#dlg-contenu [data-tco]").forEach(b => b.addEventListener("click", () => { $("#dlg-modele").close(); ouvrirTco(vs[0].id); }));
+  $$("#dlg-contenu [data-devis]").forEach(b => b.addEventListener("click", () => { $("#dlg-modele").close(); ouvrirDemande({ version: +b.dataset.devis }); }));
   $$("#dlg-contenu [data-cmp]").forEach(b => b.addEventListener("click", () => { basculerCmp(+b.dataset.cmp); ouvrirModele(cle); }));
   brancherSimuler($("#dlg-contenu"));
   const d = $("#dlg-modele"); if (!d.open) d.showModal();
@@ -275,14 +276,16 @@ function prixOffre(o) {
 }
 
 /* ---------------- Simulateur ---------------- */
+const STATUTS = ["publiée", "demandé", "reçu", "refusé"];
 const CHAMPS = [
-  ["organisme", "Organisme", "text"], ["vehicule", "Véhicule", "text"], ["prix_htva", "Prix véhicule HTVA", "number"],
+  ["statut", "Statut", "statut"], ["organisme", "Organisme", "text"], ["vehicule", "Véhicule", "text"], ["prix_htva", "Prix véhicule HTVA", "number"],
+  ["km_an", "Kilométrage annuel", "number"], ["entretien", "Entretien / services HTVA par mois (hors loyer)", "number"],
   ["duree", "Durée (mois)", "number"], ["acompte", "Acompte / 1er loyer majoré HTVA", "number"], ["loyer", "Loyer mensuel HTVA", "number"],
   ["oa_pct", "Option d'achat (% du prix)", "number"], ["oa_eur", "ou OA (€ HTVA)", "number"], ["frais", "Frais de dossier HTVA", "number"],
 ];
 let DEVIS = [];
 function sauverDevis() { localStorage.setItem("devis", JSON.stringify(DEVIS)); }
-function ajouterDevis(d) { DEVIS.push({ organisme: "", vehicule: "", prix_htva: "", duree: 60, acompte: 0, loyer: "", oa_pct: 15, oa_eur: "", frais: 0, ...d }); sauverDevis(); rendreSim(); }
+function ajouterDevis(d) { DEVIS.push({ statut: "reçu", organisme: "", vehicule: "", prix_htva: "", km_an: "", entretien: "", duree: 60, acompte: 0, loyer: "", oa_pct: 15, oa_eur: "", frais: 0, ...d }); sauverDevis(); rendreSim(); }
 function initSimulateur() {
   try { DEVIS = JSON.parse(localStorage.getItem("devis") || "[]"); } catch { DEVIS = []; }
   $("#s-ajout").addEventListener("click", () => ajouterDevis({}));
@@ -305,8 +308,9 @@ function calculDevis(d) {
   const oa = d.oa_eur !== "" && d.oa_eur != null ? +d.oa_eur : prix * (+d.oa_pct || 0) / 100;
   const rec = +$("#s-tva").value, coefTva = 1 + 0.21 * (1 - rec);
   const actu = (+$("#s-actu").value || 0) / 100, rm = (1 + actu) ** (1 / 12) - 1;
-  const loyers = l * n, sansOA = ac + loyers + fr, avecOA = sansOA + oa;
-  const va = ac + fr + Array.from({ length: n }, (_, t) => l / (1 + rm) ** t).reduce((a, b) => a + b, 0) + oa / (1 + rm) ** n;
+  const ent = +d.entretien || 0;
+  const loyers = l * n, sansOA = ac + loyers + fr + ent * n, avecOA = sansOA + oa;
+  const va = ac + fr + Array.from({ length: n }, (_, t) => (l + ent) / (1 + rm) ** t).reduce((a, b) => a + b, 0) + oa / (1 + rm) ** n;
   return {
     oa, loyers, sansOA, avecOA, netTva: avecOA * coefTva, va: va * coefTva,
     taux: tauxImplicite(prix - fr, ac, l, n, oa), surcout: prix ? avecOA - prix : null,
@@ -317,11 +321,14 @@ function rendreSim() {
   const res = DEVIS.map(calculDevis);
   const t = $("#t-sim");
   if (!DEVIS.length) { t.innerHTML = `<tr><td class="small">Aucun devis. Ajoutez-en un ou cliquez sur « + Simuler » dans le tableau des offres.</td></tr>`; $("#sim-synthese").innerHTML = ""; return; }
-  const best = k => Math.min(...res.map(r => r[k]).filter(x => x != null && !isNaN(x) && x > 0));
+  const complet = i => +DEVIS[i].loyer > 0 && DEVIS[i].statut !== "demandé" && DEVIS[i].statut !== "refusé";
+  const best = k => Math.min(...res.map((r, i) => complet(i) ? r[k] : null).filter(x => x != null && !isNaN(x) && x > 0));
   t.innerHTML = `<tr><th>Champ</th>${DEVIS.map((_, i) => `<th>Devis ${i + 1} <button class="btn small ghost" data-del="${i}">✕</button></th>`).join("")}</tr>
-    ${CHAMPS.map(([k, lbl, type]) => `<tr><th>${lbl}</th>${DEVIS.map((d, i) => `<td><input type="${type}" data-i="${i}" data-k="${k}" value="${esc(d[k] ?? "")}" step="any"></td>`).join("")}</tr>`).join("")}
+    ${CHAMPS.map(([k, lbl, type]) => `<tr><th>${lbl}</th>${DEVIS.map((d, i) => type === "statut"
+       ? `<td><select data-i="${i}" data-k="${k}">${STATUTS.map(x => `<option ${d[k] === x ? "selected" : ""}>${x}</option>`).join("")}</select>${d.date_demande ? `<br><span class="small">demandé le ${dateFr(d.date_demande)}</span>` : ""}</td>`
+       : `<td><input type="${type}" data-i="${i}" data-k="${k}" value="${esc(d[k] ?? "")}" step="any"></td>`).join("")}</tr>`).join("")}
     ${[["Option d'achat (€ HTVA)", "oa", eur], ["OA en % du prix", "oaPct", x => x == null ? "—" : nb(x, 1) + " %"],
-       ["Total sans rachat (HTVA)", "sansOA", eur], ["Total avec rachat (HTVA)", "avecOA", eur],
+       ["Total sans rachat, services compris (HTVA)", "sansOA", eur], ["Total avec rachat, services compris (HTVA)", "avecOA", eur],
        ["Total avec rachat, TVA non récupérée incluse", "netTva", eur], ["Coût actualisé (TVA non récupérée incluse)", "va", eur],
        ["Surcoût vs prix du véhicule", "surcout", eur], ["Taux implicite annuel", "taux", x => x == null ? "—" : nb(x, 2) + " %"]]
       .map(([lbl, k, f]) => { const b = best(k); return `<tr><th>${lbl}</th>${res.map(r => `<td class="n ${r[k] === b && res.length > 1 && ["netTva", "va", "taux", "surcout"].includes(k) ? "best" : ""}">${f(r[k])}</td>`).join("")}</tr>`; }).join("")}
@@ -329,15 +336,156 @@ function rendreSim() {
       !r.oaConnue ? "⚠ OA inconnue : saisissez-la pour un calcul juste." : r.oaPct != null && r.oaPct <= 15 ? "OA ≤ 15 % : plutôt un leasing financier." : "",
       r.surcout != null && r.surcout < 0 ? "⚠ Total inférieur au prix du véhicule : vérifiez acompte, OA et prix (données incomplètes ?)." : "",
       esc(DEVIS[i].note || ""), DEVIS[i].source ? lien(DEVIS[i].source, "offre source") : ""].filter(Boolean).join("<br>")}</td>`).join("")}</tr>`;
-  $$("#t-sim input").forEach(inp => inp.addEventListener("change", () => {
+  $$("#t-sim input, #t-sim select").forEach(inp => inp.addEventListener("change", () => {
     const d = DEVIS[+inp.dataset.i]; d[inp.dataset.k] = inp.type === "number" ? (inp.value === "" ? "" : +inp.value) : inp.value;
     sauverDevis(); rendreSim();
   }));
   $$("#t-sim [data-del]").forEach(b => b.addEventListener("click", () => { DEVIS.splice(+b.dataset.del, 1); sauverDevis(); rendreSim(); }));
-  const ok = res.map((r, i) => ({ r, i })).filter(x => x.r.va > 0).sort((a, b) => a.r.va - b.r.va);
+  const ok = res.map((r, i) => ({ r, i })).filter(x => x.r.va > 0 && complet(x.i)).sort((a, b) => a.r.va - b.r.va);
+  if (typeof majReponseSelect === "function") majReponseSelect();
   $("#sim-synthese").innerHTML = ok.length > 1
     ? `<p>Le devis le moins cher en coût actualisé est le <b>devis ${ok[0].i + 1}</b> (${esc(DEVIS[ok[0].i].organisme || "sans nom")}) : ${eur(ok[0].r.va)}, soit ${eur(ok[1].r.va - ok[0].r.va)} de moins que le suivant.</p><p class="small">Les loyers sont supposés payables d'avance. Comparez des devis à durée, kilométrage et véhicule identiques.</p>`
     : `<p class="small">Les loyers sont supposés payables d'avance. Ajoutez au moins deux devis pour les classer.</p>`;
+}
+
+/* ---------------- Demande de devis ---------------- */
+const LIB_ENT = { "": "", entretien: "entretien périodique", entretien_usure: "entretien périodique et pièces d'usure", entretien_pneus: "entretien, pièces d'usure et pneus (été/hiver)", full: "full service : entretien, pièces d'usure, pneus, assistance et véhicule de remplacement" };
+const PERSO = ["d-societe", "d-bce", "d-contact", "d-tel"];
+function initDemande() {
+  const orgs = [...new Set([...S.organismes.map(o => o.fournisseur), ...S.offres.map(o => o.organisme).filter(Boolean)])].filter(x => x && !/^—|Plateformes/.test(x)).sort((a, b) => a.localeCompare(b));
+  $("#d-org").innerHTML = `<option value="">— choisir —</option>` + orgs.map(o => `<option>${esc(o)}</option>`).join("");
+  $("#d-version").innerHTML = $("#t-version").innerHTML;
+  try { const p = JSON.parse(localStorage.getItem("devis_societe") || "{}"); PERSO.forEach(id => { if (p[id]) $("#" + id).value = p[id]; }); } catch {}
+  $$("#devis-demande ~ .calc input, #devis-demande ~ .calc select").forEach(e => e.addEventListener("input", () => {
+    if (PERSO.includes(e.id)) localStorage.setItem("devis_societe", JSON.stringify(Object.fromEntries(PERSO.map(id => [id, $("#" + id).value]))));
+    composerDemande();
+  }));
+  $("#d-copier").addEventListener("click", async () => {
+    const txt = `Objet : ${$("#d-objet").value}\n\n${$("#d-corps").value}`;
+    try { await navigator.clipboard.writeText(txt); msgDemande("E-mail copié."); } catch { $("#d-corps").select(); document.execCommand("copy"); msgDemande("E-mail copié."); }
+  });
+  $("#d-mail").addEventListener("click", () => {
+    const to = $("#d-email").value.trim();
+    location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent($("#d-objet").value)}&body=${encodeURIComponent($("#d-corps").value)}`;
+  });
+  $("#d-sim").addEventListener("click", () => {
+    const v = S.versions[+$("#d-version").value]; if (!v) return;
+    const durees = $("#d-multi").checked ? [36, 48, 60, 72] : [+$("#d-duree").value];
+    const org = $("#d-org-autre").value.trim() || $("#d-org").value || "Organisme à préciser";
+    durees.forEach(n => ajouterDevis({ statut: "demandé", date_demande: AUJ, organisme: org, vehicule: `${v.marque} ${v.modele} – ${v.motorisation}${v.finition ? " – " + v.finition : ""}`,
+      prix_htva: v.prix_htva, km_an: +$("#d-km").value, duree: n, acompte: $("#d-acompte").value === "" ? "" : +$("#d-acompte").value, loyer: "",
+      oa_pct: $("#d-oa").value === "" ? "" : +$("#d-oa").value, oa_eur: "", entretien: "", frais: "",
+      note: `Demande du ${dateFr(AUJ)} (${TYPES[$("#d-type").value]}${$("#d-ent").value ? ", " + LIB_ENT[$("#d-ent").value] : ""}) : à compléter avec la réponse.` }));
+    msgDemande(`${durees.length} devis en attente ajouté(s) au simulateur.`);
+    $("#simulateur").scrollIntoView({ behavior: "smooth" });
+  });
+  $("#t-devis").addEventListener("click", () => { const c = calculTco(); if (!c) return; ouvrirDemande({ version: c.v.id, km: c.km, duree: c.n, oa: +$("#t-oa").value || "", ent: $("#t-entretien").value !== "" || $("#t-ent-manuel").value !== "" ? "entretien_usure" : "" }); });
+  composerDemande();
+}
+function msgDemande(t) { $("#d-msg").textContent = t; setTimeout(() => { $("#d-msg").textContent = ""; }, 3000); }
+function ouvrirDemande(opts = {}) {
+  onglet("renting");
+  if (opts.version != null) $("#d-version").value = opts.version;
+  if (opts.org) { const ok = [...$("#d-org").options].some(o => o.value === opts.org); if (ok) $("#d-org").value = opts.org; else $("#d-org-autre").value = opts.org; }
+  if (opts.km) $("#d-km").value = opts.km;
+  if (opts.duree) $("#d-duree").value = opts.duree;
+  if (opts.oa != null) $("#d-oa").value = opts.oa;
+  if (opts.ent != null) $("#d-ent").value = opts.ent;
+  composerDemande();
+  $("#devis-demande").scrollIntoView({ behavior: "smooth" });
+}
+function composerDemande() {
+  const v = S.versions[+$("#d-version").value]; if (!v) return;
+  const type = TYPES[$("#d-type").value], n = +$("#d-duree").value, km = +$("#d-km").value;
+  const org = $("#d-org-autre").value.trim() || $("#d-org").value;
+  const soc = $("#d-societe").value.trim(), bce = $("#d-bce").value.trim(), contact = $("#d-contact").value.trim(), tel = $("#d-tel").value.trim();
+  const ac = $("#d-acompte").value, oa = $("#d-oa").value, ent = $("#d-ent").value;
+  const servs = $$(".d-serv").filter(c => c.checked).map(c => c.value);
+  const nomV = `${v.marque} ${v.modele} – ${v.motorisation}${v.finition ? " – " + v.finition : ""}`;
+  $("#d-objet").value = `Demande d'offre de ${type.toLowerCase()} – ${v.marque} ${v.modele}${v.finition ? " " + v.finition : ""} – ${n} mois / ${nb(km)} km par an`;
+  const L = [];
+  L.push(org ? `Madame, Monsieur (${org}),` : "Madame, Monsieur,", "");
+  L.push(`${soc ? `Notre société ${soc}${bce ? ` (n° d'entreprise ${bce})` : ""}` : "Notre société"} souhaite recevoir une offre de ${type.toLowerCase()} pour le véhicule suivant :`, "");
+  L.push(`- Véhicule : ${nomV}${$("#d-options").value.trim() ? ` (${$("#d-options").value.trim()})` : ""}`);
+  L.push(`- Prix catalogue de référence : ${eur(v.prix_tvac)} TVAC / ${eur(v.prix_htva)} HTVA${v.url_source ? ` (${v.url_source})` : ""}`);
+  L.push(`- Durée : ${n} mois${$("#d-multi").checked ? " ; merci d'indiquer également les conditions pour 36, 48, 60 et 72 mois" : ""}`);
+  L.push(`- Kilométrage : ${nb(km)} km par an, soit ${nb(km * n / 12)} km au total`);
+  L.push(`- Acompte / premier loyer majoré : ${ac !== "" ? eur(+ac) + " HTVA" : "à votre meilleure proposition (merci de chiffrer aussi l'offre sans acompte)"}`);
+  if ($("#d-type").value !== "leasing_operationnel") L.push(`- Option d'achat en fin de contrat : ${oa !== "" ? `${nb(+oa)} % du prix HTVA` : "à préciser"}${$("#d-type").value === "renting_financier" ? " (renting financier : option supérieure à 15 %)" : ""}`);
+  L.push(`- Entretien : ${ent ? LIB_ENT[ent] + " ; merci d'en indiquer le coût mensuel HTVA séparément du loyer" : "non souhaité"}`);
+  if (servs.length) L.push(`- Services souhaités : ${servs.join(", ")} (coût mensuel HTVA de chaque service séparément, svp)`);
+  if ($("#d-livraison").value.trim()) L.push(`- Livraison souhaitée : ${$("#d-livraison").value.trim()}`);
+  L.push("", "Afin de pouvoir comparer les offres, merci de préciser :",
+    "1. le loyer mensuel HTVA et s'il est payable d'avance ou à terme échu ;",
+    "2. l'acompte ou le premier loyer majoré HTVA ;",
+    "3. le montant HTVA de l'option d'achat (ou de la valeur résiduelle) ;",
+    "4. le prix HTVA du véhicule retenu pour le calcul (remises déduites) ;",
+    "5. les frais de dossier et tout autre frais ;",
+    "6. le coût mensuel HTVA de chaque service (entretien, pneus, assurance…) et ce qu'il comprend ;",
+    "7. le taux appliqué, le kilométrage contractuel et le prix du kilomètre supplémentaire éventuel ;",
+    "8. la durée de validité de l'offre et le délai de livraison.");
+  if ($("#d-remarques").value.trim()) L.push("", $("#d-remarques").value.trim());
+  L.push("", "D'avance merci pour votre retour.", "", "Bien cordialement,", "", [contact, soc, tel].filter(Boolean).join("\n") || "[Nom, société, téléphone]");
+  $("#d-corps").value = L.join("\n");
+}
+
+/* ---------------- Saisie de la réponse ---------------- */
+function majReponseSelect() {
+  const sel = $("#r-devis"); if (!sel) return;
+  const cur = sel.value;
+  sel.innerHTML = DEVIS.length ? DEVIS.map((d, i) => `<option value="${i}">Devis ${i + 1} – ${esc(d.organisme || "?")} – ${esc((d.vehicule || "").slice(0, 40))} – ${d.duree || "?"} mois (${esc(d.statut || "")})</option>`).join("") : `<option value="">Aucun devis : générez une demande ou ajoutez un devis vide</option>`;
+  if (cur && +cur < DEVIS.length) sel.value = cur;
+  else { const i = DEVIS.findIndex(d => d.statut === "demandé"); if (i >= 0) sel.value = i; }
+}
+function montant(t) {
+  if (!t) return null;
+  let x = t.replace(/[€\s  ]|EUR/gi, "");
+  if (/,\d{1,2}$/.test(x)) x = x.replace(/\./g, "").replace(",", ".");
+  else if (/\.\d{3}(\.|$)/.test(x) && !/\.\d{1,2}$/.test(x)) x = x.replace(/\./g, "");
+  else x = x.replace(/,/g, "");
+  const v = parseFloat(x); return isNaN(v) ? null : v;
+}
+function extraireReponse(txt) {
+  const T = txt.replace(/\s+/g, " ");
+  const NUM = "([0-9][0-9 .\\u00a0\\u202f]*(?:,[0-9]{1,2})?)";
+  const cherche = (mots, suffixe = "\\s?(?:€|EUR|euros?)") => { const m = T.match(new RegExp(`(?:${mots})[^0-9€]{0,60}?${NUM}${suffixe}`, "i")); return m ? montant(m[1]) : null; };
+  const r = {};
+  r.loyer = cherche("loyer(?: mensuel)?|mensualit[ée]s?|redevance|huurprijs|maandelijkse huur|maandhuur");
+  r.acompte = cherche("acompte|premier loyer major[ée]|1er loyer major[ée]|loyer major[ée]|voorschot|eerste (?:verhoogde )?huur");
+  const oaPct = T.match(/(?:option d['’]achat|valeur r[ée]siduelle|aankoopoptie|restwaarde)[^0-9%]{0,40}?([0-9]{1,2}(?:[.,][0-9]{1,2})?)\s?%/i);
+  const oaE = T.match(new RegExp(`(?:option d['’]achat|valeur r[ée]siduelle|aankoopoptie|restwaarde)[^€,;]{0,60}?${NUM}\\s?(?:€|EUR|euros?)`, "i"));
+  r.oa_eur = oaE ? montant(oaE[1]) : null;
+  r.oa_pct = oaPct ? parseFloat(oaPct[1].replace(",", ".")) : null;
+  const dur = T.match(/([0-9]{2})\s?(?:mois|maanden|months)/i); r.duree = dur ? +dur[1] : null;
+  const km = T.match(/([0-9][0-9 .]{2,7})\s?km\s?(?:\/|par|per)\s?(?:an|jaar|année)/i); r.km_an = km ? montant(km[1]) : null;
+  r.frais = cherche("frais de dossier|frais d['’]ouverture|dossierkosten|administratieve kosten");
+  r.entretien = cherche("entretien|onderhoud|full service|services");
+  r.prix_htva = cherche("prix (?:du v[ée]hicule|catalogue|d['’]achat|net)?[^0-9]{0,15}(?:HTVA|hors TVA)|montant financ[ée]|aankoopprijs|prijs (?:excl|exclusief)");
+  if (r.entretien != null && r.loyer != null && r.entretien === r.loyer) r.entretien = null;
+  if (r.oa_eur != null && r.oa_pct != null && r.oa_eur === r.oa_pct) r.oa_eur = null;
+  return r;
+}
+const R_CHAMPS = [["loyer", "Loyer mensuel HTVA"], ["acompte", "Acompte / 1er loyer majoré HTVA"], ["oa_eur", "Option d'achat (€ HTVA)"], ["oa_pct", "Option d'achat (%)"], ["duree", "Durée (mois)"], ["km_an", "Kilométrage annuel"], ["frais", "Frais de dossier HTVA"], ["entretien", "Entretien / services €/mois HTVA"], ["prix_htva", "Prix véhicule HTVA"]];
+function initReponse() {
+  majReponseSelect();
+  $("#r-extraire").addEventListener("click", () => {
+    const r = extraireReponse($("#r-texte").value);
+    const d = DEVIS[+$("#r-devis").value] || {};
+    $("#r-table").innerHTML = `<tr><th>Champ</th><th>Valeur actuelle du devis</th><th>Trouvé dans la réponse (modifiable)</th><th>Appliquer</th></tr>` +
+      R_CHAMPS.map(([k, lbl]) => `<tr><th>${lbl}</th><td class="n">${esc(d[k] ?? "")}</td><td><input type="number" step="any" data-rk="${k}" value="${r[k] ?? ""}"></td><td><input type="checkbox" data-rc="${k}" ${r[k] != null ? "checked" : ""}></td></tr>`).join("");
+    $("#r-actions").hidden = false;
+    $("#r-msg").textContent = Object.values(r).some(x => x != null) ? "Vérifiez chaque valeur : l'extraction est automatique et peut se tromper." : "Rien n'a été reconnu : saisissez les valeurs à la main.";
+  });
+  $("#r-appliquer").addEventListener("click", () => {
+    const i = +$("#r-devis").value, d = DEVIS[i]; if (!d) return;
+    $$("#r-table [data-rc]").forEach(c => { if (!c.checked) return; const k = c.dataset.rc, v = $(`#r-table [data-rk="${k}"]`).value; if (v !== "") d[k] = +v; });
+    if ($$("#r-table [data-rc]").some(c => c.checked && c.dataset.rc === "oa_eur")) d.oa_pct = "";
+    d.statut = "reçu"; d.date_reponse = AUJ;
+    d.note = [d.note, `Réponse saisie le ${dateFr(AUJ)}.`].filter(Boolean).join(" ");
+    sauverDevis(); rendreSim();
+    $("#r-msg").textContent = `Devis ${i + 1} mis à jour.`;
+    $("#simulateur").scrollIntoView({ behavior: "smooth" });
+  });
 }
 
 /* ---------------- TCO & entretien ---------------- */
@@ -552,7 +700,8 @@ function rendreEntretien() {
       <td>${esc(TYPES[o.type_contrat] || o.type_contrat)}</td><td class="small">${esc(o.conditions)}</td>
       <td class="small">${esc(o.entretien_possible)}${o.contenu_entretien ? " : " + esc(o.contenu_entretien) : ""}${o.prix_entretien ? `<br><b>${esc(o.prix_entretien)}</b>` : ""}</td>
       <td class="small">${esc(o.exemple_offre)}${o.validite ? `<br>${esc(o.validite)}` : ""}</td>
-      <td class="small">${lien(o.url, "source")}<br>${dateFr(o.date_releve)}${o.remarque ? `<br><span title="${esc(o.remarque)}">ⓘ</span>` : ""}</td></tr>`).join("") : `<tr><td class="small">Relevé en cours.</td></tr>`;
+      <td class="small">${lien(o.url, "source")}<br>${dateFr(o.date_releve)}${o.remarque ? `<br><span title="${esc(o.remarque)}">ⓘ</span>` : ""}${/^—|Plateformes/.test(o.fournisseur) ? "" : `<br><button class="btn small ghost" data-dorg="${esc(o.fournisseur)}">✉ Demander un devis</button>`}</td></tr>`).join("") : `<tr><td class="small">Relevé en cours.</td></tr>`;
+  $$("#t-org [data-dorg]").forEach(b => b.addEventListener("click", () => { const c = calculTco(); ouvrirDemande({ org: b.dataset.dorg, version: c ? c.v.id : undefined, km: c ? c.km : undefined, duree: c ? c.n : undefined }); }));
 }
 
 /* ---------------- Bornes ---------------- */

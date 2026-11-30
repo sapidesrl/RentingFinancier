@@ -76,6 +76,42 @@
     </div>
     <div class="table-wrap"><table id="t-offres" class="data"></table></div>
 
+    <h2 id="devis-demande">Demander un devis</h2>
+    <p class="hint">Choisissez l'organisme, le véhicule et vos conditions : l'app rédige l'e-mail. Vous le copiez ou l'ouvrez dans votre messagerie, et vous l'envoyez vous-même : l'app n'envoie rien. Les coordonnées de votre société restent dans votre navigateur. La demande peut aussi être ajoutée au simulateur comme « devis en attente », à compléter quand la réponse arrive.</p>
+    <div class="calc">
+      <label>Organisme <select id="d-org"></select></label>
+      <label>ou autre organisme <input type="text" id="d-org-autre" placeholder="nom du concessionnaire, banque…"></label>
+      <label>E-mail du destinataire (facultatif) <input type="email" id="d-email" placeholder="adresse fournie par l'organisme"></label>
+      <label>Véhicule <select id="d-version"></select></label>
+      <label>Options / précisions sur le véhicule <input type="text" id="d-options" placeholder="couleur, pack, jantes…"></label>
+      <label>Type de contrat <select id="d-type"><option value="renting_financier">Renting financier</option><option value="leasing_financier">Leasing financier</option><option value="leasing_operationnel">Leasing opérationnel (tout compris)</option></select></label>
+      <label>Durée <select id="d-duree"><option value="36">36 mois</option><option value="48">48 mois</option><option value="60" selected>60 mois</option><option value="72">72 mois</option></select></label>
+      <label class="chk"><input type="checkbox" id="d-multi"> Demander aussi les autres durées (36 à 72 mois)</label>
+      <label>Kilométrage annuel <select id="d-km"><option>5000</option><option>10000</option><option selected>15000</option><option>20000</option><option>25000</option></select></label>
+      <label>Acompte / 1er loyer majoré souhaité (€ HTVA) <input type="number" id="d-acompte" step="500" placeholder="vide = meilleure proposition"></label>
+      <label>Option d'achat souhaitée (% du prix HTVA) <input type="number" id="d-oa" step="1" placeholder="ex. 20"></label>
+      <label>Entretien <select id="d-ent"><option value="">Pas d'entretien</option><option value="entretien">Entretien périodique</option><option value="entretien_usure">Entretien + pièces d'usure</option><option value="entretien_pneus">Entretien + pièces d'usure + pneus</option><option value="full">Full service (entretien, pneus, assistance, véhicule de remplacement)</option></select></label>
+      <label class="chk"><input type="checkbox" class="d-serv" value="assurance omnium"> Assurance omnium</label>
+      <label class="chk"><input type="checkbox" class="d-serv" value="assistance"> Assistance</label>
+      <label class="chk"><input type="checkbox" class="d-serv" value="véhicule de remplacement"> Véhicule de remplacement</label>
+      <label class="chk"><input type="checkbox" class="d-serv" value="carte de recharge"> Carte de recharge</label>
+      <label class="chk"><input type="checkbox" class="d-serv" value="borne de recharge à domicile installée"> Borne à domicile</label>
+      <label>Livraison souhaitée <input type="text" id="d-livraison" placeholder="ex. mars 2027"></label>
+      <label>Société <input type="text" id="d-societe" autocomplete="organization"></label>
+      <label>N° d'entreprise <input type="text" id="d-bce" placeholder="BE 0..."></label>
+      <label>Nom du contact <input type="text" id="d-contact" autocomplete="name"></label>
+      <label>Téléphone <input type="tel" id="d-tel" autocomplete="tel"></label>
+      <label>Remarques <input type="text" id="d-remarques"></label>
+    </div>
+    <label class="small">Objet <input type="text" id="d-objet" style="width:100%"></label>
+    <textarea id="d-corps" rows="22" style="width:100%;font:13px/1.45 ui-monospace,Menlo,monospace;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)"></textarea>
+    <p>
+      <button id="d-copier" class="btn">Copier l'e-mail</button>
+      <button id="d-mail" class="btn">Ouvrir dans ma messagerie</button>
+      <button id="d-sim" class="btn ghost">Ajouter au simulateur (devis en attente)</button>
+      <span id="d-msg" class="small"></span>
+    </p>
+
     <h2 id="simulateur">Simulateur : comparez les devis de plusieurs organismes</h2>
     <p class="hint">Saisissez les devis reçus (banque, société de leasing, concessionnaire…). Les données restent dans votre navigateur (stockage local), rien n'est envoyé. Le bouton « + Simuler » d'une offre publiée la copie ici.</p>
     <div class="sim-params">
@@ -86,6 +122,16 @@
     </div>
     <div class="table-wrap"><table id="t-sim" class="data sim"></table></div>
     <div id="sim-synthese"></div>
+
+    <h2 id="reponse">Saisir la réponse reçue</h2>
+    <p class="hint">Collez le texte de l'offre reçue (e-mail ou PDF copié). L'app repère loyer, acompte, option d'achat, durée, kilométrage, frais et entretien. Vérifiez chaque valeur avant de l'appliquer au devis. Le texte n'est envoyé nulle part.</p>
+    <div class="calc">
+      <label>Devis à compléter <select id="r-devis"></select></label>
+    </div>
+    <textarea id="r-texte" rows="8" style="width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--text)" placeholder="Collez ici la réponse de l'organisme…"></textarea>
+    <p><button id="r-extraire" class="btn">Extraire les montants</button></p>
+    <div class="table-wrap"><table id="r-table" class="data sim"></table></div>
+    <p id="r-actions" hidden><button id="r-appliquer" class="btn">Appliquer au devis</button> <span id="r-msg" class="small"></span></p>
   </section>
 
   <!-- ========== TCO & ENTRETIEN ========== -->
@@ -132,7 +178,7 @@
     <h3>Comparer 3, 4, 5 et 6 ans</h3>
     <p class="hint">Mêmes hypothèses pour chaque durée. Le loyer est recalculé avec le taux et l'option d'achat ci-dessus (un loyer de devis ne vaut que pour sa propre durée). La formule d'entretien est adaptée à la durée quand le fournisseur publie un prix pour cette durée.</p>
     <div class="table-wrap"><table id="t-durees" class="data"></table></div>
-    <p><button id="t-ajout" class="btn">+ Garder ce scénario pour comparer</button> <button id="t-vider" class="btn ghost">Effacer les scénarios</button></p>
+    <p><button id="t-ajout" class="btn">+ Garder ce scénario pour comparer</button> <button id="t-vider" class="btn ghost">Effacer les scénarios</button> <button id="t-devis" class="btn ghost">✉ Demander un devis pour ce scénario</button></p>
     <div class="table-wrap"><table id="t-scen" class="data"></table></div>
     <div id="t-fisc-src" class="hint"></div>
 
@@ -228,6 +274,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=10"></script>
+<script src="app.js?v=11"></script>
 </body>
 </html>
