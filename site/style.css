@@ -441,3 +441,4 @@ details.legende[open] > summary, .nouveautes[open] > summary { margin-bottom: 6p
 .top h1 > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 @media (max-width: 999px) { .top h1 { padding-right: 56px; } }
 @media (max-width: 700px) { .card .badge { border-radius: 8px; } }
+input:disabled, select:disabled { opacity: .45; cursor: not-allowed; }

@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=19">
+<link rel="stylesheet" href="style.css?v=20">
 </head>
 <body>
 <header class="top">
@@ -473,7 +473,9 @@
           <li><b>Formule semi-forfaitaire</b> : part privée = (distance domicile-lieu de travail × 2 × 200 + 6 000) ÷ km totaux de l'année.</li>
           <li><b>Forfait de 35 %</b> d'usage professionnel, pour un seul véhicule par utilisateur, appliqué à tous les véhicules à usage mixte, et seulement si la voiture sert réellement à l'activité.</li>
         </ul>
-        En TVA, le trajet entre le domicile et le lieu où l'indépendant exerce son activité est un usage <b>privé</b>. À l'impôt sur les revenus, ces trajets sont des frais professionnels, mais forfaitaires : <b><span data-f="forfait_domicile_travail_km"></span> €/km</b> au lieu des frais réels (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/01c1e19e-b79f-4a19-b79e-9d1b6a989c6f" target="_blank" rel="noopener">article 66, § 4</a>), sauf pour les véhicules exonérés de la taxe de circulation en vertu de l'article 5, § 1<sup>er</sup>, 3°, du Code des taxes assimilées. Les frais se justifient par des documents probants ou, à défaut, par tout moyen de preuve du droit commun, sauf le serment (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/d0d036ae-f570-4070-bf7b-b2af56403100" target="_blank" rel="noopener">article 49</a>) : le registre des trajets reste la preuve la plus solide.</dd>
+        En TVA, le trajet entre le domicile et le lieu où l'indépendant exerce son activité est un usage <b>privé</b>. À l'impôt sur les revenus, les trajets entre le domicile et un lieu de travail fixe sont des frais professionnels, mais forfaitaires : <b><span data-f="forfait_domicile_travail_km"></span> €/km</b> au lieu des frais réels (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/01c1e19e-b79f-4a19-b79e-9d1b6a989c6f" target="_blank" rel="noopener">article 66, § 4</a>), sauf pour les véhicules exonérés de la taxe de circulation en vertu de l'article 5, § 1<sup>er</sup>, 3°, du Code des taxes assimilées. Les frais se justifient par des documents probants ou, à défaut, par tout moyen de preuve du droit commun, sauf le serment (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/d0d036ae-f570-4070-bf7b-b2af56403100" target="_blank" rel="noopener">article 49</a>) : le registre des trajets reste la preuve la plus solide.</dd>
+      <dt>Et si je pars de mon domicile pour aller chez mes clients ?</dt>
+      <dd>Ces trajets sont des <b>déplacements professionnels</b>, déduits aux frais réels comme les autres km professionnels. Le forfait de 0,15 €/km ne vise que les trajets entre le domicile et un <b>lieu de travail fixe</b> : selon l'Ordre des experts-comptables, un endroit où l'indépendant exerce son activité au moins 40 jours par an (son bureau, son atelier, son cabinet, ou un même client), à 100 km au plus (aller simple) <a href="https://blog.oeccbb.be/fr/article/deplacements-domiciletravail-en-2026-la-fin-progressive-du-forfait-de-015-km-pour-les-vehicules-thermiques/29929" target="_blank" rel="noopener">(OECCBB)</a>. Cette règle des 40 jours vient d'une <a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/7b8cc41e-c83f-4b09-b4ab-76aea9e6e3fa" target="_blank" rel="noopener">circulaire de l'administration</a> écrite pour les salariés. En TVA, l'établissement d'un client n'est pas un lieu de travail, même pour un client visité souvent, et un chantier ne l'est jamais : seuls comptent le siège et les établissements de l'indépendant (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/a3fd23cf-1017-4fc1-a8cc-99041b69dcea" target="_blank" rel="noopener">circulaire 36/2015</a>, n° 100). Si vous exercez depuis votre domicile, les trajets vers vos clients sont donc professionnels pour la TVA comme pour l'impôt.</dd>
       <dt>Frais forfaitaires ou frais réels ?</dt>
       <dd>À défaut de prouver ses frais réels, l'indépendant reçoit des frais forfaitaires : <b><span data-f="forfait_benefices_pct"></span> %</b> des bénéfices (commerçants), plafonnés à <span data-f="forfait_benefices_max_2026"></span> €, ou un barème dégressif sur les profits (professions libérales : 28,7 %, 10 %, 5 % puis 3 %), plafonné à <span data-f="forfait_profits_max_2026"></span> € (revenus 2026) <span data-fsrc="forfait_benefices_pct"></span>. Le forfait <b>remplace</b> tous les frais réels, voiture comprise : avec le forfait, la voiture n'apporte plus aucune économie d'impôt. Il n'est pas ouvert aux indépendants taxés sur des bases forfaitaires de taxation. Comparez les deux chaque année avec votre comptable.</dd>
       <dt>Vaut-il mieux passer par une société ?</dt>
@@ -489,9 +491,10 @@
       <label>Loyers et frais soumis à la TVA, HTVA (€/an) <input type="number" id="gi-ht" value="8000" step="500"></label>
       <label>Frais sans TVA : assurance, taxes (€/an) <input type="number" id="gi-sans" value="1200" step="100"></label>
       <label>Kilomètres par an (total) <input type="number" id="gi-km" value="20000" step="1000" min="0"></label>
-      <label>dont km professionnels (hors domicile-lieu de travail) <input type="number" id="gi-kmpro" value="11000" step="500" min="0"></label>
-      <label>Distance domicile-lieu de travail, aller simple (km) <input type="number" id="gi-dist" value="10" step="1" min="0"></label>
-      <label>Jours de trajet domicile-lieu de travail par an <input type="number" id="gi-jours" value="200" step="10" min="0"></label>
+      <label>Lieu de travail fixe (au moins 40 jours par an) <select id="gi-lieu"><option value="aucun">aucun (je vais chez mes clients)</option><option value="fixe">bureau, atelier ou cabinet hors du domicile</option><option value="client">chez un même client</option></select></label>
+      <label>dont km professionnels (clients, fournisseurs ; hors trajets vers le lieu fixe) <input type="number" id="gi-kmpro" value="14000" step="500" min="0"></label>
+      <label>Distance domicile-lieu de travail fixe, aller simple (km) <input type="number" id="gi-dist" value="10" step="1" min="0"></label>
+      <label>Jours de trajet vers le lieu fixe par an <input type="number" id="gi-jours" value="200" step="10" min="0"></label>
       <label>Méthode pour la TVA <select id="gi-meth"><option value="registre">registre des trajets</option><option value="semi">formule semi-forfaitaire</option><option value="forfait">forfait de 35 %</option></select></label>
       <label>Voiture achetée ou prise en renting en <select id="gi-an"><option value="2026">2026 (ou avant)</option><option value="2027">2027</option><option value="2028">2028</option></select></label>
       <label>TVA <select id="gi-assuj"><option value="1">assujetti avec droit à déduction</option><option value="0">pas de droit à déduction (franchise, activité exemptée)</option></select></label>
@@ -575,6 +578,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=30"></script>
+<script src="app.js?v=31"></script>
 </body>
 </html>

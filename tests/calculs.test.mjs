@@ -188,7 +188,7 @@ test("solaire : remboursement au forfait et coût réel du ménage", () => {
 });
 
 test("indépendant en personne physique : TVA selon la méthode, frais réels au prorata des km, forfait domicile-lieu de travail", () => {
-  const q = { rev: 60000, ht: 8000, sans: 1200, km: 20000, kmPro: 8000, dist: 10, jours: 200, meth: "registre", an: "2026", assuj: true, comm: 0.07 };
+  const q = { rev: 60000, ht: 8000, sans: 1200, km: 20000, kmPro: 8000, dist: 10, jours: 200, meth: "registre", lieu: "fixe", an: "2026", assuj: true, comm: 0.07 };
   const X = T.calculIndependant(q);
   assert.equal(X.kmDt, 4000); assert.equal(X.kmPriv, 8000);
   assert.ok(Math.abs(X.tvaRec - 8000 * 0.21 * 0.4) < 0.01); // registre : 8 000 / 20 000 = 40 % < plafond de 50 %
@@ -203,4 +203,13 @@ test("indépendant en personne physique : TVA selon la méthode, frais réels au
   assert.ok(X.pour100 > 40 && X.pour100 < 70, X.pour100);
   assert.ok(Math.abs(X.net - (X.apresTva - X.eco)) < 0.01);
   assert.ok(Math.abs(T.calculIndependant({ ...q, an: "2027" }).reels / X.reels - 0.95) < 1e-9); // 2027 : 95 %
+  // domicile → clients, sans lieu fixe : pas de forfait, tout aux frais réels
+  const A = T.calculIndependant({ ...q, lieu: "aucun", kmPro: 12000 });
+  assert.equal(A.kmDt, 0); assert.equal(A.forfaitDt, 0); assert.equal(A.kmPriv, 8000);
+  assert.ok(Math.abs(A.proTva - 0.6) < 1e-9 && Math.abs(A.proIpp - 0.6) < 1e-9);
+  assert.ok(Math.abs(T.calculIndependant({ ...q, lieu: "aucun", meth: "semi" }).proTva - (1 - 6000 / 20000)) < 1e-9);
+  // même client au moins 40 jours : forfait à l'impôt, mais trajets professionnels pour la TVA
+  const C = T.calculIndependant({ ...q, lieu: "client", kmPro: 4000 });
+  assert.ok(Math.abs(C.forfaitDt - 600) < 1e-9);
+  assert.ok(Math.abs(C.proTva - 8000 / 20000) < 1e-9 && Math.abs(C.proIpp - 0.2) < 1e-9);
 });

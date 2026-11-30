@@ -1197,7 +1197,7 @@ function remplirGuide() {
   ["#g-th-ev-cat", "#g-th-ev-cout", "#g-th-th-cat", "#g-th-th-cout", "#g-th-co2", "#g-th-carb", "#g-th-marg", "#g-th-carbu"].forEach(id => $(id)?.addEventListener("input", rendreThermiqueGuide));
   $$("[data-fper]").forEach(e => { const f = F[e.dataset.fper]; e.textContent = f ? f.periode : ""; });
   ["#gd-brut", "#gd-cat", "#gd-cout", "#gd-priv", "#gd-km", "#gd-comm", "#gd-isoc"].forEach(id => $(id)?.addEventListener("input", rendreDirigeant));
-  ["#gi-rev", "#gi-ht", "#gi-sans", "#gi-km", "#gi-kmpro", "#gi-dist", "#gi-jours", "#gi-meth", "#gi-an", "#gi-assuj", "#gi-comm"].forEach(id => $(id)?.addEventListener("input", rendreIndependant));
+  ["#gi-rev", "#gi-ht", "#gi-sans", "#gi-lieu", "#gi-km", "#gi-kmpro", "#gi-dist", "#gi-jours", "#gi-meth", "#gi-an", "#gi-assuj", "#gi-comm"].forEach(id => $(id)?.addEventListener("input", rendreIndependant));
   ["#sol-reg", "#sol-km", "#sol-conso", "#sol-dom", "#sol-pv", "#sol-reseau", "#sol-regime", "#sol-inj", "#sol-abo"].forEach(id => $(id)?.addEventListener("input", rendreSolaire));
   rendreRechargeGuide(); rendreThermiqueGuide(); rendreDirigeant(); rendreIndependant(); rendreSolaire(); exempleGuide();
   $$(".sommaire a").forEach(a => a.addEventListener("click", ev => { ev.preventDefault(); document.getElementById(a.getAttribute("href").slice(1))?.scrollIntoView(); }));
@@ -1306,32 +1306,35 @@ function rendreDirigeant() {
 // km : total ; kmPro : professionnels hors domicile-lieu de travail ; dist × 2 × jours : domicile-lieu de travail
 function calculIndependant(q) {
   const ded = fisc(`deductibilite_ev_${q.an}_pct`, 100) / 100, plafond = fisc("tva_max_pct", 50) / 100, fDt = fisc("forfait_domicile_travail_km", 0.15);
-  const km = Math.max(0, q.km), kmPro = Math.min(Math.max(0, q.kmPro), km), kmDt = Math.max(0, q.dist * 2 * q.jours), kmPriv = Math.max(0, km - kmPro - kmDt);
+  // lieu : « aucun » (domicile → clients), « fixe » (bureau, atelier, cabinet) ou « client » (même client au moins 40 jours par an)
+  const lieu = q.lieu || "fixe", km = Math.max(0, q.km), kmPro = Math.min(Math.max(0, q.kmPro), km), kmDt = lieu === "aucun" ? 0 : Math.max(0, q.dist * 2 * q.jours), kmPriv = Math.max(0, km - kmPro - kmDt);
   const proIpp = km ? kmPro / km : 0;
-  // TVA (circulaire 36/2015) : le domicile-lieu de travail est un usage privé
-  const proTva = q.meth === "forfait" ? 0.35 : q.meth === "semi" ? (km ? Math.min(1, Math.max(0, 1 - (q.dist * 2 * 200 + 6000) / km)) : 0) : proIpp;
+  // TVA (circulaire 36/2015) : le domicile-lieu de travail est un usage privé, mais l'établissement d'un client n'est pas un lieu de travail (n° 100)
+  const distTva = lieu === "fixe" ? q.dist : 0, kmProTva = kmPro + (lieu === "client" ? kmDt : 0);
+  const proTva = q.meth === "forfait" ? 0.35 : q.meth === "semi" ? (km ? Math.min(1, Math.max(0, 1 - (distTva * 2 * 200 + 6000) / km)) : 0) : (km ? Math.min(1, kmProTva / km) : 0);
   const tva = q.ht * 0.21, recPct = q.assuj ? Math.min(proTva, plafond) : 0, tvaRec = tva * recPct;
   const cout = q.ht + tva + q.sans, apresTva = cout - tvaRec;
   // impôt : frais réels pour les km professionnels, forfait par km pour le domicile-lieu de travail (art. 66, § 4)
   const reels = apresTva * proIpp * ded, forfaitDt = kmDt * fDt, deductible = reels + forfaitDt;
   const base = netDirigeant(q.rev, q.comm, false), apres = netDirigeant(Math.max(0, q.rev - deductible), q.comm, false);
   const ecoIpp = base.ipp - apres.ipp, ecoCotis = base.cotisations - apres.cotisations, eco = ecoIpp + ecoCotis;
-  return { ded, fDt, kmDt, kmPriv, depasse: q.kmPro + kmDt > km, proIpp, proTva, tva, recPct, tvaRec, cout, apresTva, reels, forfaitDt, deductible,
+  return { ded, fDt, lieu, kmDt, kmPriv, depasse: q.kmPro + kmDt > km, proIpp, proTva, tva, recPct, tvaRec, cout, apresTva, reels, forfaitDt, deductible,
     nonDed: apresTva - reels, ecoIpp, ecoCotis, eco, net: apresTva - eco, pour100: deductible ? eco / deductible * 100 : 0 };
 }
 function rendreIndependant() {
   if (!$("#gi-table")) return;
   const v = id => +$(id).value || 0;
   const q = { rev: v("#gi-rev"), ht: v("#gi-ht"), sans: v("#gi-sans"), km: v("#gi-km"), kmPro: v("#gi-kmpro"), dist: v("#gi-dist"), jours: v("#gi-jours"),
-    meth: $("#gi-meth").value, an: $("#gi-an").value, assuj: $("#gi-assuj").value === "1", comm: v("#gi-comm") / 100 };
+    lieu: $("#gi-lieu").value, meth: $("#gi-meth").value, an: $("#gi-an").value, assuj: $("#gi-assuj").value === "1", comm: v("#gi-comm") / 100 };
+  ["#gi-dist", "#gi-jours"].forEach(id => { $(id).disabled = q.lieu === "aucun"; });
   const X = calculIndependant(q);
   const l = (t, m, d, cls = "") => `<tr${cls}><th>${t}</th><td class="n">${m < 0 ? "− " + eur(-m) : eur(m)}</td><td class="n">${m < 0 ? "− " + eur(-m / 12) : eur(m / 12)}</td><td class="small">${d}</td></tr>`;
   $("#gi-table").innerHTML = `<tr><th>Par an</th><th class="n">Montant</th><th class="n">Par mois</th><th>Détail</th></tr>` +
     l("Coût payé (TVAC)", X.cout, `${eur(q.ht)} + TVA ${eur(X.tva)} + ${eur(q.sans)}`) +
     l("TVA récupérée", -X.tvaRec, `${nb(X.recPct * 100)} % de la TVA`) +
     l("Frais réels déductibles", X.reels, `part professionnelle ${nb(X.proIpp * 100)} % × déductibilité ${nb(X.ded * 100, 1)} %`) +
-    l("Forfait domicile-lieu de travail", X.forfaitDt, `${nb(X.kmDt)} km × ${nb(X.fDt, 2)} €`) +
-    l("Frais réels non déductibles", X.nonDed, "usage privé et trajets domicile-lieu de travail") +
+    (X.kmDt ? l("Forfait domicile-lieu de travail", X.forfaitDt, `${nb(X.kmDt)} km × ${nb(X.fDt, 2)} €`) : "") +
+    l("Frais réels non déductibles", X.nonDed, X.kmDt ? "usage privé et trajets domicile-lieu de travail" : "usage privé") +
     l("Économie d'impôt des personnes physiques", -X.ecoIpp, "centimes additionnels compris") +
     l("Économie de cotisations sociales", -X.ecoCotis, "frais de gestion compris") +
     l("Coût net de la voiture", X.net, "après TVA récupérée, impôt et cotisations", ' class="total"');
