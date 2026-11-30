@@ -385,3 +385,39 @@ Toutes ces versions ont `ligne_classeur` vide (« version absente du classeur �
 - Configurateur lotuscars.com/fr-BE : prix « À partir de » TVAC. Eletre électrique (600, 600 GT, 600 GT SE, 600 Sport SE, 900 Sport, 900 Sport Carbon ; les H550 / H1000 hybrides rechargeables sont exclues) et Emeya (600 GT à 900 Sport Carbon). Plusieurs prix de l'Eletre sont identiques à ceux de l'Emeya : repris tels qu'affichés, avec une remarque.
 - Autonomie non affichée dans le configurateur. Transmission intégrale (bimoteur) pour toutes les versions.
 - L'exemple de financement affiché est une « location avec option d'achat » pour particuliers : non repris (ce n'est pas un renting financier professionnel).
+
+# Entretien, organismes et TCO – relevé du 30/11/2026
+
+Sur demande de l'utilisateur, ce volet dépasse les sites des marques : sociétés de leasing, banques et plateformes. Recherches faites sans formulaire ni connexion.
+
+## Formules d'entretien (`data/entretien.csv`)
+- **Une seule grille publiée par kilométrage annuel : Kia EasyDrive EV / EasyDrive+ EV** (brochure PDF, `sources/kia_easydrive.pdf`). Tarifs TVAC pour tout le contrat, 15 000 / 20 000 / 25 000 km/an × 36 à 84 mois (25 000 km/an jusqu'à 72 mois). **Kia ne propose pas 5 000 et 10 000 km/an.**
+- Hyundai Care / Care+ : prix indicatifs TVAC pour 5 ans / 75 000 km (= 15 000 km/an) par modèle électrique.
+- Nissan : contrats de services 3 à 6 ans (paiement unique TVAC, kilométrage non précisé) pour Micra, Leaf, Ariya.
+- Mercedes ServiceCare / CompleteCare : « à partir de » 21 / 26 € TVAC par mois, kilométrage non précisé.
+- Volvo : entretien inclus 5 ans / 150 000 km sur les électriques (Care Offer ; source = extrait de recherche, page non vérifiée).
+- Renault : contrat d'entretien « full pro » inclus dans les offres de renting financier pro.
+- D'Ieteren weCare (VW, Audi, Škoda, Cupra), BMW / Mini Service Inclusive, Stellantis, Toyota, BYD, Tesla : **prix non publiés**. Ces lignes figurent avec leur contenu et la mention « non publié ».
+- Aucune société de leasing ni banque ne publie de grille de prix par kilométrage : les offres en ligne sont à 10 000 km/an, entretien inclus dans le loyer (Ayvens, Arval, Polestar Leasing).
+
+## Organismes (`data/organismes.csv`)
+- Banques : KBC, Belfius, ING, BNP Paribas Fortis, Crelan, Beobank, Argenta / vdk / Keytrade. **Belfius est la seule à proposer un renting financier avec services (entretien de série)** ; les autres proposent l'entretien seulement via un leasing opérationnel (KBC Autolease, Athlon pour ING, Arval pour BNP Paribas Fortis), ou pas du tout. Aucun prix d'entretien n'est publié.
+- Financières de marque : D'Ieteren (weCare), Toyota, Stellantis, Renault / Alpha Credit (entretien « full pro » inclus), BMW, Mercedes, Kia.
+- Sociétés de leasing : Ayvens, Arval, Polestar Leasing, KBC Autolease, Belfius Car Lease, Athlon, Alphabet, Leasys. Offres chiffrées seulement en private lease (TVAC, 10 000 km/an).
+- Aucune plateforme indépendante de renting financier trouvée en Belgique.
+- BNP Paribas Fortis (erreur 503) et une partie des pages Polestar / Arval n'ont été lues qu'à travers les extraits de recherche : signalé en remarque.
+
+## TCO1 / TCO2 / TCO3 et fiscalité (`data/tco_definitions.csv`, `data/fiscalite.csv`)
+- Définitions de Fleet.be (13/02/2023), confirmées par Next Mobility :
+  - TCO1 = loyer, entretien, pneus, taxes, assurance, énergie, TVA non récupérable et cotisation CO2 ;
+  - TCO2 = TCO1 + impôt sur les dépenses non admises (y compris la part rejetée de l'ATN) ;
+  - TCO3 = TCO2 − économie d'impôt.
+  - Touring et Dragintra en donnent des variantes plus sommaires.
+- Paramètres 2026 :
+  - déductibilité 100 % pour une commande avant le 01/01/2027, puis 95 / 90 / 82,5 / 75 / 67,5 % ;
+  - cotisation CO2 minimale 42,34 €/mois (ONSS, voiture achetée après le 30/06/2023) ;
+  - ATN minimum 1 690 €/an, 4 % pour une électrique ;
+  - TVA plafonnée à 50 % ;
+  - taxe de circulation électrique : Wallonie 107,18 €, Bruxelles 107,18 € (source secondaire), Flandre 102,96 € pour les immatriculations 2026.
+- Les pages de SPF Finances n'ont pas pu être ouvertes. Le taux ISOC de 25 % (taux réduit PME de 20 %) n'a pas été vérifié sur la page officielle et reste modifiable dans le calculateur.
+- Le calculateur (onglet « TCO & entretien ») part de ces valeurs, toutes modifiables. Les hypothèses (taux, prix du kWh, pneus, assurance) sont signalées comme telles.

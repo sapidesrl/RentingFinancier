@@ -64,6 +64,13 @@ Le push déclenche le workflow GitHub Pages (`.github/workflows/pages.yml`), qui
 
 `data/caracteristiques.csv` : une ligne par motorisation (clé `ligne_classeur`, ou `marque|modele|motorisation` pour les versions hors classeur). Le site s'en sert pour le filtre « Autonomie min », les cartes et le comparateur. Valeur absente = vide (rien d'estimé).
 
-## 6. Images et pages de référence
+## 6. Entretien, organismes et TCO
+
+- `data/entretien.csv` : formules d'entretien publiées (constructeurs, sociétés de leasing, banques, plateformes), une ligne par palier de kilométrage (5 000, 10 000, 15 000, 20 000, 25 000 km/an) quand le prix en dépend. `periodicite` = mois, an ou total ; `base_prix` = HTVA ou TVAC. Prix non publié = vide.
+- `data/organismes.csv` : ce que les banques, sociétés de leasing et plateformes publient sur le renting financier (conditions, entretien optionnel, exemples).
+- `data/fiscalite.csv` : paramètres fiscaux utilisés par le calculateur TCO3 (déductibilité, ISOC, cotisation CO2, ATN, taxes de circulation par région), avec source et période. À revoir au 1er janvier (indexation).
+- `data/tco_definitions.csv` : définitions TCO1 / TCO2 / TCO3 affichées dans l'onglet « TCO & entretien ».
+
+## 7. Images et pages de référence
 
 `data/modeles_ref.csv` : une ligne par modèle (page officielle et image). Les images sont affichées depuis le site du constructeur, sans copie. Si une image casse, la carte affiche une silhouette : remplacez l'URL par l'`og:image` de la page modèle, ou par la plus grande image de la page.

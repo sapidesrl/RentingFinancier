@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 <header class="top">
@@ -15,6 +15,7 @@
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="voitures" aria-selected="true">Voitures</button>
       <button role="tab" data-tab="renting" aria-selected="false">Renting &amp; organismes</button>
+      <button role="tab" data-tab="tco" aria-selected="false">TCO &amp; entretien</button>
       <button role="tab" data-tab="bornes" aria-selected="false">Bornes de recharge</button>
       <button role="tab" data-tab="infos" aria-selected="false">Méthode</button>
     </nav>
@@ -85,6 +86,55 @@
     </div>
     <div class="table-wrap"><table id="t-sim" class="data sim"></table></div>
     <div id="sim-synthese"></div>
+  </section>
+
+  <!-- ========== TCO & ENTRETIEN ========== -->
+  <section id="tab-tco" class="tab" hidden>
+    <h2>TCO1, TCO2, TCO3 : que contient chaque niveau ?</h2>
+    <div id="tco-defs" class="table-wrap"></div>
+
+    <h2>Calculateur TCO (par mois, hors TVA)</h2>
+    <p class="hint">Définitions de Fleet.be / Next Mobility (tableau ci-dessus). Choisissez une version, un kilométrage annuel et une durée. Les champs marqués « hypothèse » sont des valeurs de départ à adapter à vos devis ; les paramètres fiscaux viennent des sources officielles citées sous le tableau. L'app ne donne pas d'avis fiscal.</p>
+    <div class="calc">
+      <label>Véhicule <select id="t-version"></select></label>
+      <label>Kilométrage annuel <select id="t-km"><option>5000</option><option>10000</option><option selected>15000</option><option>20000</option><option>25000</option></select></label>
+      <label>Durée (mois) <select id="t-duree"><option>36</option><option>48</option><option selected>60</option></select></label>
+      <label>Financement <select id="t-mode"><option value="loyer">Loyer d'un devis / d'une offre</option><option value="taux">Calcul à partir d'un taux (hypothèse)</option></select></label>
+      <label>Loyer mensuel HTVA <input type="number" id="t-loyer" step="1"></label>
+      <label>Acompte / 1er loyer majoré HTVA <input type="number" id="t-acompte" step="100" value="0"></label>
+      <label>Option d'achat (% du prix HTVA) <input type="number" id="t-oa" step="1" value="20"></label>
+      <label>Taux annuel (hypothèse, mode calcul) <input type="number" id="t-taux" step="0.1" value="5"></label>
+      <label>Formule d'entretien <select id="t-entretien"></select></label>
+      <label>ou entretien saisi (€/mois HTVA) <input type="number" id="t-ent-manuel" step="1" placeholder="ex. 35"></label>
+      <label>Pneus (€/an HTVA, hypothèse) <input type="number" id="t-pneus" step="50" value="0"></label>
+      <label>Assurance (€/an, hypothèse) <input type="number" id="t-assur" step="50" value="0"></label>
+      <label>Région (taxes de circulation) <select id="t-region"><option value="bru">Bruxelles</option><option value="wal">Wallonie</option><option value="fla">Flandre</option></select></label>
+      <label>Taxes de circulation (€/an) <input type="number" id="t-taxes" step="10" value="0"></label>
+      <label>Consommation (kWh/100 km) <input type="number" id="t-conso" step="0.1"></label>
+      <label>Prix de l'électricité (€/kWh HTVA, hypothèse) <input type="number" id="t-kwh" step="0.01" value="0.25"></label>
+      <label>TVA récupérable (%) <input type="number" id="t-tvarec" step="5" value="50"></label>
+      <label>Année de commande <select id="t-annee"><option value="2026">2026 (avant le 01/01/2027)</option><option value="2027">2027</option><option value="2028">2028</option></select></label>
+      <label>Déductibilité des frais (%) <input type="number" id="t-deduc" step="5"></label>
+      <label>Recharge privée payée par l'employeur ? <select id="t-atnrej"><option value="40">Oui (40 % de l'ATN rejeté)</option><option value="17">Non (17 % rejeté)</option></select></label>
+      <label>Taux d'impôt des sociétés (%) <input type="number" id="t-isoc" step="0.5"></label>
+      <label>Cotisation de solidarité CO2 (€/mois) <input type="number" id="t-co2" step="0.01"></label>
+    </div>
+    <div id="t-resultat" class="kpis"></div>
+    <p><button id="t-ajout" class="btn">+ Garder ce scénario pour comparer</button> <button id="t-vider" class="btn ghost">Effacer les scénarios</button></p>
+    <div class="table-wrap"><table id="t-scen" class="data"></table></div>
+    <div id="t-fisc-src" class="hint"></div>
+
+    <h2>Formules d'entretien relevées</h2>
+    <div class="filters">
+      <select id="e-km"><option value="">Tous les kilométrages</option><option>5000</option><option>10000</option><option>15000</option><option>20000</option><option>25000</option></select>
+      <select id="e-marque"><option value="">Toutes les marques</option></select>
+      <select id="e-type"><option value="">Tous les fournisseurs</option><option value="constructeur">Constructeurs</option><option value="leasing">Sociétés de leasing</option><option value="banque">Banques</option><option value="plateforme">Plateformes</option></select>
+    </div>
+    <div id="t-ent-liste"></div>
+
+    <h2>Organismes : banques, sociétés de leasing, plateformes</h2>
+    <p class="hint">Ce qu'ils publient sur le renting financier et les formules d'entretien. Pour un prix ferme, il faut leur demander un devis, puis le saisir dans le simulateur de l'onglet « Renting &amp; organismes ».</p>
+    <div class="table-wrap"><table id="t-org" class="data"></table></div>
   </section>
 
   <!-- ========== BORNES ========== -->
@@ -163,6 +213,6 @@
 <footer class="wrap foot">
   Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=5"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

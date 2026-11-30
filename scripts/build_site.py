@@ -2,6 +2,7 @@
 
 Usage : python3 scripts/build_site.py
 Entrées : data/a_chiffrer.csv, data/modeles_ref.csv, data/bornes.csv, data/caracteristiques.csv,
+          data/entretien.csv, data/organismes.csv, data/fiscalite.csv, data/tco_definitions.csv,
           output/prix_be.csv, output/offres_renting.csv, output/historique/ (facultatif)
 """
 import csv
@@ -129,6 +130,14 @@ def main():
             "remarque": r["remarque"],
         })
 
+    # Entretien, organismes, fiscalité, définitions TCO (onglet « TCO & entretien »)
+    entretien = []
+    for i, r in enumerate(lire("data/entretien.csv")):
+        entretien.append({**r, "id": i, "km_an": num(r["km_an"]), "duree_mois": num(r["duree_mois"]), "prix": num(r["prix"])})
+    organismes = lire("data/organismes.csv")
+    fiscalite = {r["cle"]: {**r, "valeur": num(r["valeur"]) if num(r["valeur"]) is not None else r["valeur"]} for r in lire("data/fiscalite.csv")}
+    tco = lire("data/tco_definitions.csv")
+
     bornes = []
     for i, r in enumerate(lire("data/bornes.csv")):
         bornes.append({**r, "id": i, "prix": num(r["prix"]), "puissance_max_kw": num(r["puissance_max_kw"])})
@@ -156,7 +165,8 @@ def main():
 
     SORTIE.mkdir(parents=True, exist_ok=True)
     for nom, data in (("versions", versions), ("offres", offres), ("bornes", bornes),
-                      ("historique", historique), ("meta", meta)):
+                      ("historique", historique), ("meta", meta), ("entretien", entretien),
+                      ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco)):
         (SORTIE / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"site/data : {len(versions)} versions, {len(offres)} offres, {len(bornes)} bornes, "
           f"{len(historique)} séries d'historique")

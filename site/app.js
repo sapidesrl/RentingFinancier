@@ -4,7 +4,7 @@
 const TVA = 1.21;
 const COUT_SOC = 1.105; // HTVA + 50 % de TVA non récupérable
 const AUJ = new Date().toISOString().slice(0, 10);
-const S = { versions: [], offres: [], bornes: [], historique: {}, meta: {}, cmp: new Set() };
+const S = { versions: [], offres: [], bornes: [], historique: {}, meta: {}, cmp: new Set(), entretien: [], organismes: [], fiscalite: {}, tco: [] };
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -28,10 +28,11 @@ const SRC = { liste_pdf: "Liste de prix PDF", configurateur: "Configurateur", pa
 async function charger() {
   const get = n => fetch(`data/${n}.json`, { cache: "no-cache" }).then(r => r.json());
   [S.versions, S.offres, S.bornes, S.historique, S.meta] = await Promise.all(["versions", "offres", "bornes", "historique", "meta"].map(get));
+  [S.entretien, S.organismes, S.fiscalite, S.tco] = await Promise.all(["entretien", "organismes", "fiscalite", "tco"].map(n => get(n).catch(() => n === "fiscalite" ? {} : [])));
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initVoitures(); initRenting(); initSimulateur(); initBornes(); majComparateur();
+  initVoitures(); initRenting(); initSimulateur(); initBornes(); initTco(); majComparateur();
 }
 
 /* ---------------- Onglets ---------------- */
@@ -150,7 +151,10 @@ function ouvrirModele(cle) {
         <td class="small">${lien(v.url_source, SRC[v.type_source] || v.type_source)}<br><span title="${esc(v.remarque)}">ⓘ</span></td>
         <td>${tendance(v)}</td></tr>`).join("")}
     </table></div>
-    ${offres.length ? `<h2>Offres de loyer publiées</h2>${tableOffres(offres)}` : `<p class="hint">Aucune offre de loyer publiée relevée pour ce modèle.</p>`}`;
+    ${offres.length ? `<h2>Offres de loyer publiées</h2>${tableOffres(offres)}` : `<p class="hint">Aucune offre de loyer publiée relevée pour ce modèle.</p>`}
+    <h2>Formules d'entretien (5 000 à 25 000 km/an)</h2>${tableEntretien(formulesPour(m.marque, m.modele), true)}
+    <p><button class="btn small" data-tco="${esc(cle)}">Calculer le TCO de ce modèle</button></p>`;
+  $$("#dlg-contenu [data-tco]").forEach(b => b.addEventListener("click", () => { $("#dlg-modele").close(); ouvrirTco(vs[0].id); }));
   $$("#dlg-contenu [data-cmp]").forEach(b => b.addEventListener("click", () => { basculerCmp(+b.dataset.cmp); ouvrirModele(cle); }));
   brancherSimuler($("#dlg-contenu"));
   const d = $("#dlg-modele"); if (!d.open) d.showModal();
@@ -336,6 +340,146 @@ function rendreSim() {
     : `<p class="small">Les loyers sont supposés payables d'avance. Ajoutez au moins deux devis pour les classer.</p>`;
 }
 
+/* ---------------- TCO & entretien ---------------- */
+const KMS = [5000, 10000, 15000, 20000, 25000];
+const TYPES_F = { constructeur: "Constructeur", leasing: "Société de leasing", banque: "Banque", plateforme: "Plateforme", captive: "Financière de marque" };
+const fisc = (k, def = null) => { const f = S.fiscalite[k]; return f && typeof f.valeur === "number" ? f.valeur : def; };
+function formulesPour(marque, modele) {
+  return S.entretien.filter(e => !e.marque || e.marque === "*" || e.marque === marque).filter(e => !e.modeles || e.modeles === "*" || !modele || e.modeles.split("|").some(x => modele.toLowerCase().includes(x.trim().toLowerCase())));
+}
+function entretienMensuelHtva(e, duree) {
+  if (!e || e.prix == null) return null;
+  let m = e.periodicite === "an" ? e.prix / 12 : e.periodicite === "total" ? e.prix / (e.duree_mois || duree || 60) : e.prix;
+  return e.base_prix === "TVAC" ? m / TVA : m;
+}
+function tableEntretien(liste, compact = false) {
+  if (!liste.length) return `<p class="hint">Aucune formule d'entretien publiée relevée${compact ? " pour cette marque" : ""}. Demandez-la avec le devis de renting (voir « Organismes »).</p>`;
+  return `<div class="table-wrap"><table class="data"><tr><th>Fournisseur</th><th>Formule</th><th>Marque / modèles</th><th class="n">km/an</th><th class="n">Durée</th><th class="n">Prix publié</th><th class="n">≈ €/mois HTVA</th><th>Inclus</th><th>Source</th></tr>` +
+    [...liste].sort((a, b) => (a.km_an || 0) - (b.km_an || 0)).map(e => `<tr><td><b>${esc(e.fournisseur)}</b><br><span class="small">${esc(TYPES_F[e.type_fournisseur] || e.type_fournisseur)}</span></td>
+      <td>${esc(e.produit)}</td><td>${esc(e.marque || "toutes")}${e.modeles && e.modeles !== "*" ? `<br><span class="small">${esc(e.modeles.replace(/\|/g, ", "))}</span>` : ""}</td>
+      <td class="n">${e.km_an ? nb(e.km_an) : "—"}</td><td class="n">${e.duree_mois ? nb(e.duree_mois) + " mois" : "—"}</td>
+      <td class="n">${e.prix != null ? eur(e.prix, 2) + " " + esc(e.base_prix) + " / " + esc(e.periodicite) : '<span class="badge">non publié</span>'}</td>
+      <td class="n">${eur(entretienMensuelHtva(e), 2)}</td><td class="small">${esc(e.inclus)}</td>
+      <td class="small">${lien(e.url, "source")}<br>${dateFr(e.date_releve)}${e.remarque ? `<br><span title="${esc(e.remarque)}">ⓘ ${esc(e.remarque).slice(0, 70)}</span>` : ""}</td></tr>`).join("") + `</table></div>`;
+}
+function initTco() {
+  const vs = S.versions.filter(v => v.prix_htva).sort((a, b) => `${a.marque} ${a.modele}`.localeCompare(`${b.marque} ${b.modele}`) || a.prix_htva - b.prix_htva);
+  const parMarque = {};
+  vs.forEach(v => (parMarque[v.marque] ||= []).push(v));
+  $("#t-version").innerHTML = Object.entries(parMarque).map(([m, l]) => `<optgroup label="${esc(m)}">${l.map(v => `<option value="${v.id}">${esc(v.modele)} – ${esc(v.motorisation)}${v.finition ? " – " + esc(v.finition) : ""} (${eur(v.prix_htva)} HTVA)</option>`).join("")}</optgroup>`).join("");
+  const marques = [...new Set(S.entretien.map(e => e.marque).filter(x => x && x !== "*"))].sort();
+  $("#e-marque").insertAdjacentHTML("beforeend", marques.map(m => `<option>${esc(m)}</option>`).join(""));
+  // Valeurs fiscales sourcées
+  $("#t-deduc").value = fisc("deductibilite_ev_2026_pct", "");
+  $("#t-annee").addEventListener("change", () => { $("#t-deduc").value = fisc(`deductibilite_ev_${$("#t-annee").value}_pct`, ""); rendreTco(); });
+  $("#t-isoc").value = fisc("isoc_taux_pct", "");
+  $("#t-co2").value = fisc("co2_solidarite_min_mois_2026", "");
+  $("#t-version").addEventListener("change", () => preremplirTco(true));
+  ["#t-km", "#t-duree"].forEach(s => $(s).addEventListener("change", () => preremplirTco(false)));
+  $("#t-region").addEventListener("change", () => { const t = fisc(`taxe_circulation_ev_${$("#t-region").value}_an`); if (t != null) $("#t-taxes").value = t; rendreTco(); });
+  $$("#tab-tco .calc input, #tab-tco .calc select").forEach(e => e.addEventListener("input", rendreTco));
+  ["#e-km", "#e-marque", "#e-type"].forEach(s => $(s).addEventListener("input", rendreEntretien));
+  $("#t-ajout").addEventListener("click", () => { SCEN.push(scenarioCourant()); localStorage.setItem("tco", JSON.stringify(SCEN)); rendreScen(); });
+  $("#t-vider").addEventListener("click", () => { SCEN = []; localStorage.setItem("tco", "[]"); rendreScen(); });
+  try { SCEN = JSON.parse(localStorage.getItem("tco") || "[]"); } catch { SCEN = []; }
+  $("#tco-defs").innerHTML = S.tco.length ? `<table class="data"><tr><th>Niveau</th><th>Contenu</th><th>Source</th></tr>${S.tco.map(d => `<tr><th>${esc(d.niveau)}</th><td><b>${esc(d.libelle)}</b><br>${esc(d.contenu)}${d.remarque ? `<br><span class="small">${esc(d.remarque)}</span>` : ""}</td><td class="small">${lien(d.url, "source")}</td></tr>`).join("")}</table>` : `<p class="hint">Définitions en cours de relevé.</p>`;
+  $("#t-fisc-src").innerHTML = Object.values(S.fiscalite).length ? `<b>Paramètres fiscaux utilisés</b><ul>${Object.values(S.fiscalite).map(f => `<li>${esc(f.libelle)} : <b>${esc(String(f.valeur))} ${esc(f.unite)}</b> (${esc(f.periode)}) ${lien(f.url, "source")}${f.remarque ? ` – <span class="small">${esc(f.remarque)}</span>` : ""}</li>`).join("")}</ul>` : "";
+  const t = fisc(`taxe_circulation_ev_bru_an`); if (t != null) $("#t-taxes").value = t;
+  preremplirTco(true); rendreEntretien(); rendreScen();
+}
+function ouvrirTco(id) { onglet("tco"); $("#t-version").value = id; preremplirTco(true); $("#tab-tco").scrollIntoView(); }
+function offrePour(v) {
+  const rf = S.offres.filter(o => o.type_contrat === "renting_financier" && o.loyer_htva && o.marque === v.marque && o.modele === v.modele);
+  return rf.find(o => o.ligne && o.ligne === v.ligne) || rf.sort((a, b) => a.loyer_htva - b.loyer_htva)[0] || null;
+}
+function preremplirTco(nouveau) {
+  const v = S.versions[+$("#t-version").value]; if (!v) return;
+  const km = +$("#t-km").value;
+  if (nouveau) {
+    const o = offrePour(v);
+    if (o) { $("#t-mode").value = "loyer"; $("#t-loyer").value = o.loyer_htva; $("#t-acompte").value = o.acompte_htva || 0; if (o.oa_pct) $("#t-oa").value = o.oa_pct; if (o.duree_mois && [36, 48, 60].includes(o.duree_mois)) $("#t-duree").value = o.duree_mois; S.tcoOffre = o; }
+    else { $("#t-mode").value = "taux"; $("#t-loyer").value = ""; $("#t-acompte").value = 0; S.tcoOffre = null; }
+    $("#t-conso").value = v.conso_kwh_100km || "";
+  }
+  const fs = formulesPour(v.marque, v.modele);
+  const pertinentes = fs.filter(e => !e.km_an || e.km_an === km);
+  $("#t-entretien").innerHTML = `<option value="">— saisie manuelle —</option>` + pertinentes.map(e => `<option value="${e.id}">${esc(e.fournisseur)} – ${esc(e.produit)}${e.km_an ? " – " + nb(e.km_an) + " km/an" : ""} (${eur(entretienMensuelHtva(e, +$("#t-duree").value), 2)}/mois HTVA)</option>`).join("");
+  if (pertinentes.length) $("#t-entretien").value = pertinentes[0].id;
+  rendreTco();
+}
+function calculTco() {
+  const v = S.versions[+$("#t-version").value]; if (!v) return null;
+  const n = +$("#t-duree").value, km = +$("#t-km").value, prix = v.prix_htva;
+  const ac = +$("#t-acompte").value || 0, oaPct = +$("#t-oa").value || 0, oa = prix * oaPct / 100;
+  let loyer = +$("#t-loyer").value || 0, loyerCalc = false;
+  if ($("#t-mode").value === "taux") {
+    const r = (1 + (+$("#t-taux").value || 0) / 100) ** (1 / 12) - 1;
+    const annu = Array.from({ length: n }, (_, t) => (1 + r) ** -t).reduce((a, b) => a + b, 0);
+    loyer = (prix - ac - oa * (1 + r) ** -n) / annu; loyerCalc = true;
+  }
+  const fin = loyer + ac / n;
+  const eSel = S.entretien[+$("#t-entretien").value];
+  const ent = $("#t-ent-manuel").value !== "" ? +$("#t-ent-manuel").value : $("#t-entretien").value !== "" ? entretienMensuelHtva(eSel, n) || 0 : 0;
+  const pneus = (+$("#t-pneus").value || 0) / 12, assur = (+$("#t-assur").value || 0) / 12, taxes = (+$("#t-taxes").value || 0) / 12;
+  const conso = +$("#t-conso").value || 0, kwh = +$("#t-kwh").value || 0;
+  const energie = km / 12 * conso / 100 * kwh;
+  const rec = Math.min(100, Math.max(0, +$("#t-tvarec").value || 0)) / 100;
+  const tvaNr = (fin + ent + pneus + energie) * 0.21 * (1 - rec);
+  const co2 = +$("#t-co2").value || 0;
+  // TCO1 (Fleet.be) : loyer + entretien + pneus + assurance + taxes + énergie + TVA non récupérable + cotisation CO2
+  const tco1 = fin + ent + pneus + assur + taxes + energie + tvaNr + co2;
+  const couts = tco1 - co2;
+  const deduc = $("#t-deduc").value === "" ? null : Math.min(100, Math.max(0, +$("#t-deduc").value)) / 100;
+  const isoc = $("#t-isoc").value === "" ? null : +$("#t-isoc").value / 100;
+  const atnAn = Math.max(fisc("atn_min_an_2026", 0), (v.prix_tvac || prix * TVA) * 6 / 7 * fisc("atn_pct_ev", 4) / 100);
+  const atnMois = atnAn / 12, atnRej = (+$("#t-atnrej").value || 0) / 100;
+  const fiscOk = deduc != null && isoc != null;
+  const nonDeduc = fiscOk ? isoc * (1 - deduc) * couts : null;
+  const atnTax = fiscOk ? isoc * atnRej * atnMois : null;
+  const tco2 = fiscOk ? tco1 + nonDeduc + atnTax : null;
+  const tco3 = fiscOk ? tco2 - isoc * (couts + co2) : null;
+  return { v, n, km, prix, loyer, loyerCalc, ac, oa, fin, ent, pneus, assur, taxes, energie, tvaNr, co2, tco1, nonDeduc, atnTax, atnAn, tco2, tco3, fiscOk };
+}
+function rendreTco() {
+  const c = calculTco(); if (!c) return;
+  const kmMois = c.km / 12;
+  const k = (v, l, s = "") => `<div class="kpi"><div class="v">${v}</div><div class="l">${l}</div>${s ? `<div class="small">${s}</div>` : ""}</div>`;
+  const o = S.tcoOffre;
+  $("#t-resultat").innerHTML =
+    k(eur(c.tco1), "<b>TCO1</b> par mois", `financement ${eur(c.fin)} + entretien ${eur(c.ent)} + pneus ${eur(c.pneus)} + assurance ${eur(c.assur)} + taxes ${eur(c.taxes)} + énergie ${eur(c.energie)} + TVA non récupérable ${eur(c.tvaNr)} + cotisation CO2 ${eur(c.co2, 2)}`) +
+    k(c.fiscOk ? eur(c.tco2) : "—", "<b>TCO2</b> par mois", c.fiscOk ? `TCO1 + impôt sur frais non déductibles ${eur(c.nonDeduc)} + impôt sur ATN rejeté ${eur(c.atnTax)}` : "Renseignez la déductibilité et le taux d'impôt.") +
+    k(c.fiscOk ? eur(c.tco3) : "—", "<b>TCO3</b> par mois", "TCO2 moins l'économie d'impôt sur les frais déductibles et la cotisation CO2") +
+    k(eur(c.tco1 / kmMois, 3), "TCO1 par km") +
+    k(c.fiscOk ? eur(c.tco2 * c.n) : eur(c.tco1 * c.n), `${c.fiscOk ? "TCO2" : "TCO1"} sur ${c.n} mois`, `+ option d'achat en fin de contrat : ${eur(c.oa)} HTVA`) +
+    k(eur(c.atnAn), "ATN annuel du conducteur (1re année)", "valeur catalogue TVAC × 6/7 × 4 %, minimum légal 2026") +
+    k(eur(c.loyer), c.loyerCalc ? "loyer calculé (hypothèse de taux)" : "loyer saisi", o && !c.loyerCalc ? `offre : ${esc(o.organisme || o.marque)} – ${esc(o.version)} ${lien(o.url_source, "source")}` : "");
+}
+let SCEN = [];
+function scenarioCourant() {
+  const c = calculTco();
+  return { nom: `${c.v.marque} ${c.v.modele} ${c.v.finition || c.v.motorisation}`, km: c.km, n: c.n, tco1: c.tco1, tco2: c.tco2, tco3: c.tco3, parKm: c.tco1 / (c.km / 12), ent: c.ent, loyer: c.loyer };
+}
+function rendreScen() {
+  const t = $("#t-scen");
+  if (!SCEN.length) { t.innerHTML = `<tr><td class="small">Aucun scénario gardé. Réglez le calculateur puis cliquez « + Garder ce scénario ».</td></tr>`; return; }
+  const best = k => Math.min(...SCEN.map(x => x[k]).filter(x => x != null));
+  t.innerHTML = `<tr><th>Scénario</th><th class="n">km/an</th><th class="n">Durée</th><th class="n">Loyer</th><th class="n">Entretien</th><th class="n">TCO1</th><th class="n">TCO2</th><th class="n">TCO3</th><th class="n">TCO1 / km</th><th></th></tr>` +
+    SCEN.map((x, i) => `<tr><td>${esc(x.nom)}</td><td class="n">${nb(x.km)}</td><td class="n">${x.n} mois</td><td class="n">${eur(x.loyer)}</td><td class="n">${eur(x.ent)}</td>
+      ${["tco1", "tco2", "tco3"].map(kk => `<td class="n ${x[kk] === best(kk) && SCEN.length > 1 ? "best" : ""}">${eur(x[kk])}</td>`).join("")}
+      <td class="n">${eur(x.parKm, 3)}</td><td><button class="btn small ghost" data-sdel="${i}">✕</button></td></tr>`).join("");
+  $$("#t-scen [data-sdel]").forEach(b => b.addEventListener("click", () => { SCEN.splice(+b.dataset.sdel, 1); localStorage.setItem("tco", JSON.stringify(SCEN)); rendreScen(); }));
+}
+function rendreEntretien() {
+  const km = +$("#e-km").value || 0, m = $("#e-marque").value, ty = $("#e-type").value;
+  $("#t-ent-liste").innerHTML = tableEntretien(S.entretien.filter(e => (!km || !e.km_an || e.km_an === km) && (!m || e.marque === m) && (!ty || e.type_fournisseur === ty)));
+  $("#t-org").innerHTML = S.organismes.length ? `<tr><th>Organisme</th><th>Produit</th><th>Contrat</th><th>Conditions publiées</th><th>Entretien</th><th>Exemple / prix publié</th><th>Source</th></tr>` +
+    S.organismes.map(o => `<tr><td><b>${esc(o.fournisseur)}</b><br><span class="small">${esc(TYPES_F[o.type_fournisseur] || o.type_fournisseur)}</span></td><td>${esc(o.produit)}</td>
+      <td>${esc(TYPES[o.type_contrat] || o.type_contrat)}</td><td class="small">${esc(o.conditions)}</td>
+      <td class="small">${esc(o.entretien_possible)}${o.contenu_entretien ? " : " + esc(o.contenu_entretien) : ""}${o.prix_entretien ? `<br><b>${esc(o.prix_entretien)}</b>` : ""}</td>
+      <td class="small">${esc(o.exemple_offre)}${o.validite ? `<br>${esc(o.validite)}` : ""}</td>
+      <td class="small">${lien(o.url, "source")}<br>${dateFr(o.date_releve)}${o.remarque ? `<br><span title="${esc(o.remarque)}">ⓘ</span>` : ""}</td></tr>`).join("") : `<tr><td class="small">Relevé en cours.</td></tr>`;
+}
+
 /* ---------------- Bornes ---------------- */
 function initBornes() {
   const vs = modeles().filter(m => m.batt).sort((a, b) => a.cle.localeCompare(b.cle));
@@ -372,5 +516,5 @@ function rendreBornes() {
 
 /* ---------------- Démarrage ---------------- */
 const h = location.hash.slice(1);
-if (["voitures", "renting", "bornes", "infos"].includes(h)) onglet(h);
+if (["voitures", "renting", "tco", "bornes", "infos"].includes(h)) onglet(h);
 charger().catch(e => { $("#meta").textContent = "Erreur de chargement des données : " + e.message; console.error(e); });
