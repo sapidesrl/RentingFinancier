@@ -1063,7 +1063,39 @@
   "non relu": "niet nagelezen",
   "La partie fiscale n'a pas encore été relue par un comptable ou un conseiller fiscal. Les règles sont tirées des textes officiels cités ; vérifiez votre cas avec votre comptable.": "Het fiscale gedeelte is nog niet nagelezen door een boekhouder of fiscaal adviseur. De regels komen uit de vermelde officiële teksten; controleer uw situatie met uw boekhouder.",
   "Partie fiscale relue par": "Fiscaal gedeelte nagelezen door",
-  "Aller au contenu": "Naar de inhoud"
+  "Aller au contenu": "Naar de inhoud",
+  "Voitures électriques d'occasion en renting financier": "Elektrische tweedehandswagens in financiële renting",
+  "Programmes d'occasion officiels des marques et des sociétés de leasing en Belgique : le renting financier y est-il proposé aux professionnels ? Chaque réponse s'appuie sur la page citée ; « non indiqué » signifie que la page officielle ne le dit pas (demandez un devis). Le stock change chaque jour : le lien ouvre la recherche officielle, filtrée sur l'électrique quand c'est possible.": "Officiële tweedehandsprogramma's van de merken en leasingmaatschappijen in België: wordt financiële renting aan professionals aangeboden? Elk antwoord steunt op de vermelde pagina; « niet vermeld » betekent dat de officiële pagina het niet zegt (vraag een offerte). De voorraad verandert dagelijks: de link opent de officiële zoekpagina, waar mogelijk gefilterd op elektrisch.",
+  "Seulement là où le renting financier d'occasion est confirmé": "Enkel waar financiële renting op tweedehands bevestigd is",
+  "Occasion en renting financier : ce qui change": "Tweedehands in financiële renting: wat verandert er",
+  "Prix": "Prijs",
+  ": le loyer est calculé sur le prix de vente de l'occasion, pas sur le prix catalogue à neuf.": ": de huur wordt berekend op de verkoopprijs van de tweedehandswagen, niet op de catalogusprijs als nieuw.",
+  "Avantage de toute nature": "Voordeel van alle aard",
+  "(voiture utilisée à titre privé) : il reste calculé sur la valeur catalogue": "(wagen ook privé gebruikt): het blijft berekend op de cataloguswaarde",
+  "à neuf": "als nieuw",
+  "de la voiture, diminuée du coefficient d'âge depuis la première immatriculation (voir le guide, section 5).": "van de wagen, verminderd met de leeftijdscoëfficiënt sinds de eerste inschrijving (zie de gids, deel 5).",
+  "Durée et valeur résiduelle": "Looptijd en restwaarde",
+  ": les organismes fixent souvent un âge maximal du véhicule en fin de contrat et une valeur résiduelle minimale (16 % chez plusieurs captives, pour respecter le régime du renting financier).": ": de financiers leggen vaak een maximumleeftijd van de wagen op het einde van het contract en een minimale restwaarde op (16 % bij verschillende captives, om binnen het regime van financiële renting te blijven).",
+  "Garanties": "Garanties",
+  ": vérifiez la garantie du programme et le certificat de batterie (état de santé, capacité garantie).": ": controleer de garantie van het programma en het batterijcertificaat (gezondheidstoestand, gewaarborgde capaciteit).",
+  "Occasion en renting possible": "Tweedehands in renting mogelijk",
+  "Marques dont le programme d'occasion officiel propose le renting financier aux professionnels (onglet Renting, section Occasion)": "Merken waarvan het officiële tweedehandsprogramma financiële renting aan professionals aanbiedt (tabblad Renting, deel Tweedehands)",
+  "Occasion": "Tweedehands",
+  "Marque / organisme": "Merk / financier",
+  "Programme d'occasion": "Tweedehandsprogramma",
+  "Renting financier sur occasion": "Financiële renting op tweedehands",
+  "Leasing opérationnel sur occasion": "Operationele leasing op tweedehands",
+  "Stock": "Voorraad",
+  "Non indiqué": "Niet vermeld",
+  "Oui": "Ja",
+  "Non": "Nee",
+  "marque": "merk",
+  "société de leasing / banque": "leasingmaatschappij / bank",
+  "stock en ligne": "online voorraad",
+  "mensualités affichées sur le stock": "maandbedragen getoond bij de voorraad",
+  "Aucun programme relevé.": "Geen programma opgenomen.",
+  "Renting ou leasing financier sur occasion": "Financiële renting of leasing op tweedehands",
+  "Leasing financier seulement": "Enkel financiële leasing"
  },
  "regles": [
   [
@@ -2097,6 +2129,30 @@
   [
    "Crédit, Achat comptant\\)",
    "Krediet, Contante aankoop)"
+  ],
+  [
+   "renting financier sur occasion : ",
+   "financiële renting op tweedehands: "
+  ],
+  [
+   "voir le stock électrique d'occasion",
+   "elektrische tweedehandsvoorraad bekijken"
+  ],
+  [
+   "^Conditions publiées : ",
+   "Gepubliceerde voorwaarden: "
+  ],
+  [
+   "(\\d+) électriques$",
+   "$1 elektrische"
+  ],
+  [
+   ", relevé le ",
+   ", opgenomen op "
+  ],
+  [
+   "^Programme d'occasion$",
+   "Tweedehandsprogramma"
   ]
  ],
  "champs_donnees": {
@@ -2147,6 +2203,12 @@
    "periode",
    "remarque",
    "unite"
+  ],
+  "occasions": [
+   "programme",
+   "conditions",
+   "garanties",
+   "remarque"
   ]
  }
 }

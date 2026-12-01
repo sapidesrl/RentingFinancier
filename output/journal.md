@@ -652,3 +652,22 @@ Listes de prix : `surveiller_listes.py --maj` exécuté ; aucune nouvelle liste 
 - **Dacia** (domaine désormais autorisé) : Spring Expression 129 € et Journey 149 €, inchangées, « du 01/12/2026 au 31/12/2026 » ; prêteur nommé dans la mention : Alpha Credit S.A. (ajouté).
 - **Toujours aux conditions de novembre** : Volkswagen, Škoda (D'Ieteren : « du 01/11/2026 au 30/11/2026 »), BYD (« du 01/11/2026 au 31/11/2026 »), Ford (« jusqu'au 31/10/2026 »).
 - **Stellantis** (Peugeot, Opel, Jeep) : pages des offres affichées vides dans Chrome cet après-midi, même après plusieurs chargements ; non relues.
+
+## Voitures électriques d'occasion en renting financier – 01/12/2026
+
+Demande : vérifier si le programme d'occasion de BMW est compatible avec un renting financier, puis faire de même pour les autres marques et les sociétés de leasing, et le montrer sur le site. Sources : sites officiels belges uniquement ; aucune demande d'offre envoyée. Données : `data/occasions.csv` (une ligne par programme, avec citation et source).
+
+**Renting financier sur occasion confirmé par la page officielle**
+- **BMW Premium Selection** : tableau BMW Financial Services pour professionnels, colonne Renting financier « Pour les véhicules neufs et d'occasion » (valeur résiduelle ≥ 16 %) ; le leasing opérationnel est « uniquement pour véhicules neufs ». 776 BMW électriques d'occasion en stock le 01/12/2026 ; certaines annonces affichent un « exemple de location pour les professionnels » (60 mois, 15 000 km/an), dont la formule exacte n'a pas pu être lue.
+- **My Way (D'Ieteren : Volkswagen, Škoda, Cupra)** : page « Renting financier » : véhicule de moins de 30 mois, 75 000 km max, premier loyer majoré de 16 à 20 % du prix catalogue. La garantie My Way exclut la batterie.
+- **Audi Approved :plus** : page « Financement … pour professionnels », bloc Renting financier (conditions non chiffrées).
+- **Mercedes-Benz Certified** : page Leasing & financement : « Renting », professionnels, 24 à 60 mois, premier loyer majoré facultatif de 35 % au plus.
+- **Nissan Intelligent Choice** : « Le leasing peut également se faire sur les VO < 5 ans » (renting et leasing financier) ; durée max 60 mois (< 2 ans) ou 84 mois moins l'âge.
+
+**Leasing financier seulement** (option d'achat ≤ 15 % ou non précisée) : Toyota Approved Used (24 à 60 mois), KBC Lease (valeur résiduelle 4 % par défaut), Belfius Lease. Crelan (EB-Lease) et Beobank acceptent l'occasion en renting financier sur devis.
+
+**Non indiqué** (la page officielle ne le dit pas) : Mini (la page pro ne parle pas de l'occasion, contrairement à BMW), Porsche, Polestar, Volvo (financement ballon et classique seulement), Tesla (prix comptant), Stellantis/Spoticar, Renault/Dacia/Alpine (Renew), Kia, Lexus, Ford. Pas de programme belge trouvé : Hyundai, MG, smart, BYD.
+
+**Sociétés de leasing** : Ayvens (Re-lease) et Arval (Re-lease / AutoSelect) louent des occasions, mais en **leasing opérationnel** seulement ; Alphabet vend ; Athlon et Leasys : rien en Belgique. BNP Paribas Fortis : site en maintenance, mention « neufs et d'occasion » vue seulement dans un extrait de moteur de recherche, à relire.
+
+**Site** : section « Voitures électriques d'occasion en renting financier » (onglet Renting) ; badge « Occasion en renting possible » sur les cartes et filtre correspondant (onglet Voitures) ; bloc « Occasion » dans chaque fiche modèle, avec le lien vers le stock électrique officiel. Les loyers d'occasion ne sont pas repris un par un : le stock change chaque jour et aucun programme ne publie de loyer de renting financier par véhicule.

@@ -1,9 +1,9 @@
 // Service worker : le site reste consultable hors ligne (dernière version vue).
 // Stratégie « réseau d'abord » : en ligne, tout est rechargé normalement ; sans réseau, la copie en cache est servie.
-const CACHE = "renting-ve-v2";
+const CACHE = "renting-ve-v3";
 const BASE = [
   "./", "index.html", "nl/", "nl/index.html", "style.css", "app.js", "icon.svg", "manifest.webmanifest",
-  ...["versions", "offres", "bornes", "historique", "meta", "entretien", "organismes", "fiscalite", "tco", "regions", "evolution", "i18n_nl"].map(n => `data/${n}.json`),
+  ...["versions", "offres", "bornes", "historique", "meta", "entretien", "organismes", "fiscalite", "tco", "regions", "occasions", "evolution", "i18n_nl"].map(n => `data/${n}.json`),
 ];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(BASE)).catch(() => {}).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => {

@@ -101,6 +101,8 @@ for (const [vue, dim] of Object.entries(VUES)) for (const langue of ["fr", "nl"]
   verif(res.offres > 20, `${nom} : tableau des offres presque vide (${res.offres} lignes)`);
   res.netOffres = await P.js(`[...document.querySelectorAll("#t-offres tr")].slice(1, 6).map(tr => tr.children[4]?.textContent.trim())`);
   verif(res.netOffres.every(x => /\d/.test(x)), `${nom} : coût net absent du tableau des offres`);
+  res.occasions = await P.js(`[document.querySelectorAll("#t-occasions tr").length, document.querySelectorAll("#grid-modeles .badge.occ").length]`);
+  verif(res.occasions[0] >= 20 && res.occasions[1] > 5, `${nom} : programmes d'occasion absents (${res.occasions})`);
   res.profils = await P.js(`document.querySelectorAll("#t-profils tr").length`);
   verif(res.profils === 6, `${nom} : tableau société / indépendant incomplet (${res.profils} lignes)`);
   res.indep = await P.js(`document.querySelectorAll("#gi-table tr").length`);

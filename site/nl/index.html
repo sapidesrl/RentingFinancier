@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
 <title>Vergelijking elektrische wagens – financiële renting België</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
@@ -55,6 +55,7 @@
         <option value="net">Sorteren: maandelijkse nettokost (gepubliceerde aanbiedingen)</option>
       </select>
       <label class="chk"><input type="checkbox" id="f-avec-offre"> Met rentingaanbod</label>
+      <label class="chk" title="Merken waarvan het officiële tweedehandsprogramma financiële renting aan professionals aanbiedt (tabblad Renting, deel Tweedehands)"><input type="checkbox" id="f-occasion"> Tweedehands in renting mogelijk</label>
     </div>
     <p class="small lien-modeles"><a href="nl/modellen/">Alle modellen: een deelbare pagina per model (prijzen en aanbiedingen)</a></p>
     <p class="hint">Kost voor de vennootschap = prijs excl. btw + 50 % niet-recupereerbare btw (excl. btw × 1,105). Klik op een model om alle uitvoeringen te zien en ze aan de vergelijker toe te voegen (maximaal 4).<br>Rijbereik: officiële WLTP-waarde (gemengde cyclus) op de Belgische website van het merk; de vork hangt af van velgen en opties. De filter « Min. rijbereik » houdt de versies waarvan het maximale rijbereik de waarde haalt en verbergt de versies waarvan het rijbereik nog niet is opgenomen.</p>
@@ -91,6 +92,21 @@
     </div>
     <p class="hint">Nettokost/maand: huur, gespreide voorschot en niet-inbegrepen diensten (uw ramingen), na gerecupereerde btw en belastingen, volgens uw profiel (knop bovenaan). Zo kunt u financiële renting en all-in operationele leasing vergelijken. Profiel Vennootschap: de belasting van de bedrijfsleider en de vennootschap op het voordeel van alle aard (VAA) is inbegrepen, waardoor de nettokost hoger kan zijn dan de huur. De aankoopoptie op het einde van het contract is niet inbegrepen.</p>
     <div class="table-wrap"><table id="t-offres" class="data"></table></div>
+
+    <h2 id="occasions">Elektrische tweedehandswagens in financiële renting</h2>
+    <p class="hint">Officiële tweedehandsprogramma's van de merken en leasingmaatschappijen in België: wordt financiële renting aan professionals aangeboden? Elk antwoord steunt op de vermelde pagina; « niet vermeld » betekent dat de officiële pagina het niet zegt (vraag een offerte). De voorraad verandert dagelijks: de link opent de officiële zoekpagina, waar mogelijk gefilterd op elektrisch.</p>
+    <div class="filters">
+      <label class="chk"><input type="checkbox" id="oc-oui"> Enkel waar financiële renting op tweedehands bevestigd is</label>
+    </div>
+    <div class="table-wrap"><table id="t-occasions" class="data"></table></div>
+    <details class="legende"><summary>Tweedehands in financiële renting: wat verandert er</summary>
+      <ul>
+        <li><b>Prijs</b> : de huur wordt berekend op de verkoopprijs van de tweedehandswagen, niet op de catalogusprijs als nieuw.</li>
+        <li><b>Voordeel van alle aard</b> (wagen ook privé gebruikt): het blijft berekend op de cataloguswaarde <i>als nieuw</i> van de wagen, verminderd met de leeftijdscoëfficiënt sinds de eerste inschrijving (zie de gids, deel 5).</li>
+        <li><b>Looptijd en restwaarde</b> : de financiers leggen vaak een maximumleeftijd van de wagen op het einde van het contract en een minimale restwaarde op (16 % bij verschillende captives, om binnen het regime van financiële renting te blijven).</li>
+        <li><b>Garanties</b> : controleer de garantie van het programma en het batterijcertificaat (gezondheidstoestand, gewaarborgde capaciteit).</li>
+      </ul>
+    </details>
 
     <h2 id="devis-demande">Een offerte aanvragen</h2>
     <p class="hint">Kies het organisme, de wagen en uw voorwaarden: de app schrijft de e-mail. U kopieert hem of opent hem in uw mailprogramma en verstuurt hem zelf: de app verstuurt niets. De gegevens van uw onderneming blijven in uw browser. De aanvraag kan ook als « openstaande offerte » aan de simulator worden toegevoegd, aan te vullen wanneer het antwoord binnenkomt.</p>
@@ -637,6 +653,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>

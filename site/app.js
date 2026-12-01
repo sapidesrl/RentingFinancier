@@ -78,13 +78,14 @@ async function charger() {
   const get = n => fetch(`data/${n}.json`, { cache: "no-cache" }).then(r => r.json());
   [S.versions, S.offres, S.bornes, S.historique, S.meta] = await Promise.all(["versions", "offres", "bornes", "historique", "meta"].map(get));
   [S.entretien, S.organismes, S.fiscalite, S.tco, S.regions] = await Promise.all(["entretien", "organismes", "fiscalite", "tco", "regions"].map(n => get(n).catch(() => n === "fiscalite" ? {} : [])));
+  S.occasions = await get("occasions").catch(() => []);
   if (LANG === "nl") traduireDonnees();
   S.evolution = await get("evolution").catch(() => ({ modeles: {}, changements: { liste: [] }, releves: [] }));
   try { S.suivis = JSON.parse(localStorage.getItem("suivis") || "{}"); } catch { S.suivis = {}; }
   const dates = S.meta.dates_tarif || [];
   $("#meta").textContent = `${S.meta.nb_versions} versions · ${S.meta.nb_offres} offres de loyer · ${S.meta.nb_bornes} offres de bornes · tarifs du ${dateFr(dates[0])} au ${dateFr(dates[dates.length - 1])} · données générées le ${dateFr(S.meta.genere_le)}`;
   try { S.cmp = new Set(JSON.parse(localStorage.getItem("cmp") || "[]")); } catch { S.cmp = new Set(); }
-  initProfil(); initVoitures(); rendreFraicheur(); rendreRelecture(); rendreSuivis(); rendreNouveautes(); initRenting(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
+  initProfil(); initVoitures(); rendreFraicheur(); rendreRelecture(); rendreSuivis(); rendreNouveautes(); initRenting(); initOccasions(); initSimulateur(); initBornes(); initTco(); initDemande(); initReponse(); initPartage(); remplirGuide(); majComparateur(); restaurerPartage();
   if (LANG === "nl" && $("#d-lang")) $("#d-lang").value = "nl";
   if ($("#meta-pied")) $("#meta-pied").textContent = $("#meta").textContent;
   initUX();
@@ -153,6 +154,7 @@ function filtreVersion(v) {
 function rendreVoitures() {
   let liste = modeles().map(m => ({ ...m, vis: m.versions.filter(filtreVersion) })).filter(m => m.vis.length);
   if ($("#f-avec-offre").checked) liste = liste.filter(m => m.offres.length);
+  if ($("#f-occasion")?.checked) liste = liste.filter(m => occasionMarque(m.marque)?.renting_financier_occasion === "oui");
   liste.forEach(m => { m.vmin = Math.min(...m.vis.map(v => v.prix_tvac || Infinity)); m.vauto = Math.max(0, ...m.vis.map(v => v.autonomie_max_km || 0));
     const nets = m.offres.filter(o => !(o.fin_validite && o.fin_validite < AUJ)).map(o => netOffre(o)).filter(Boolean); m.vnet = nets.length ? Math.min(...nets.map(x => x.net)) : null; });
   const tri = $("#f-tri").value;
@@ -174,6 +176,7 @@ function rendreVoitures() {
           ${m.batt ? `<li title="Batterie">${m.vis.length > 1 ? "jusqu'à " : ""}${nb(m.batt, 1)} kWh</li>` : ""}
           <li title="Autonomie WLTP"${m.vauto ? "" : ' class="vide"'}>${m.vauto ? `jusqu'à ${nb(m.vauto)} km WLTP` : "Autonomie WLTP : non relevée"}</li>
         </ul>
+        ${occasionMarque(m.marque)?.renting_financier_occasion === "oui" ? `<span class="badge occ" title="${esc(occasionMarque(m.marque).programme)} : renting financier possible sur occasion">Occasion en renting possible</span>` : ""}
         <span class="pied">${minRf ? `<span class="badge ok">Renting dès ${eur(minRf)}/mois HTVA</span>` : m.offres.length ? `<span class="badge">${m.offres.length} offre(s) de loyer</span>` : ""}${m.vnet != null ? `<span class="net" title="${esc(titreNet())}">≈ <b>${eur(m.vnet)}</b>/mois net (<span>${PROFIL_NOM[PROFIL.profil]}</span>)</span>` : ""}</span>
       </div></article>`;
   }).join("") || `<p>Aucun modèle ne correspond aux filtres.</p>`;
@@ -232,6 +235,7 @@ function ouvrirModele(cle) {
     </table></div>
     <h2>Évolution</h2>${evolutionModele(cle)}
     ${offres.length ? `<h2>Offres de loyer publiées</h2>${tableOffres(offres)}` : `<p class="hint">Aucune offre de loyer publiée relevée pour ce modèle.</p>`}
+    ${blocOccasion(m.marque)}
     <h2>Formules d'entretien (5 000 à 25 000 km/an)</h2>${tableEntretien(formulesPour(m.marque, m.modele), true)}
     <p><button class="btn small" data-tco="${esc(cle)}">Calculer le TCO de ce modèle</button></p>`;
   $$("#dlg-contenu [data-suivre]").forEach(b => b.addEventListener("click", () => { basculerSuivi(cle); ouvrirModele(cle); }));
@@ -303,6 +307,40 @@ function rendreNouveautes() {
   box.innerHTML = `<summary><b>Nouveautés du relevé du ${dateFr(ch.a)}</b> (par rapport au ${dateFr(ch.de)}) : ${L.length} changement(s) · ${flux}</summary>` +
     (groupes.map(([t, l]) => `<h4>${LIB[t]} (${l.length})</h4><ul>${l.slice(0, 60).map(c => `<li><a href="#" data-ouvrir="${esc(c.marque + "|" + c.modele)}">${esc(c.marque)} ${esc(c.modele)}</a> – ${esc(c.detail)} : ${c.avant != null && c.apres != null ? `${eur(c.avant)} → <b>${eur(c.apres)}</b>` : eur(c.apres ?? c.avant)}</li>`).join("")}${l.length > 60 ? `<li class="small">… et ${l.length - 60} autre(s)</li>` : ""}</ul>`).join("") || "<p>Aucun changement.</p>");
   $$("#nouveautes [data-ouvrir]").forEach(a => a.addEventListener("click", e => { e.preventDefault(); if (modeles().some(m => m.cle === a.dataset.ouvrir)) ouvrirModele(a.dataset.ouvrir); }));
+}
+
+/* ---------------- Occasions (renting financier sur véhicules d'occasion) ---------------- */
+const OCC_LIB = { oui: "Oui", non: "Non", non_indique: "Non indiqué", leasing_financier: "Leasing financier seulement" };
+const OCC_CLS = { oui: "ok", non: "bad", non_indique: "", leasing_financier: "warn" };
+const occasionMarque = marque => (S.occasions || []).find(o => o.type_acteur === "marque" && o.acteur.split("|").includes(marque));
+const occBadge = v => `<span class="badge ${OCC_CLS[v] || ""}">${OCC_LIB[v] || esc(v || "—")}</span>`;
+function blocOccasion(marque) {
+  const o = occasionMarque(marque);
+  if (!o) return "";
+  return `<h2>Occasion</h2><p>${esc(o.programme)} · renting financier sur occasion : ${occBadge(o.renting_financier_occasion)}${o.organisme ? ` (${esc(o.organisme)})` : ""}
+    ${o.url_stock ? ` · ${lien(o.url_stock, "voir le stock électrique d'occasion")}` : ""}</p>
+    ${o.conditions ? `<p class="small">Conditions publiées : ${esc(o.conditions)}</p>` : ""}
+    <p class="small">${o.citation ? `« ${esc(o.citation)} » – ` : ""}${lien(o.url_source, "source")}, relevé le ${dateFr(o.date_releve)}${o.remarque ? ` · ${esc(o.remarque)}` : ""}</p>`;
+}
+function rendreOccasions() {
+  const oui = $("#oc-oui")?.checked;
+  const L = (S.occasions || []).filter(o => !oui || o.renting_financier_occasion === "oui")
+    .sort((a, b) => (a.type_acteur === b.type_acteur ? 0 : a.type_acteur === "marque" ? -1 : 1) || (a.renting_financier_occasion === "oui" ? 0 : 1) - (b.renting_financier_occasion === "oui" ? 0 : 1) || a.acteur.localeCompare(b.acteur));
+  $("#t-occasions").innerHTML = L.length ? `<tr><th>Marque / organisme</th><th>Programme d'occasion</th><th>Renting ou leasing financier sur occasion</th><th>Leasing opérationnel sur occasion</th><th>Conditions publiées</th><th>Garanties</th><th>Stock</th><th>Source</th></tr>` +
+    L.map(o => `<tr><td><b>${esc(o.acteur.split("|").join(", "))}</b><br><span class="small">${o.type_acteur === "marque" ? "marque" : "société de leasing / banque"}</span></td>
+      <td>${esc(o.programme)}${o.organisme ? `<br><span class="small">${esc(o.organisme)}</span>` : ""}</td>
+      <td>${occBadge(o.renting_financier_occasion)}${o.citation ? `<br><span class="small">« ${esc(o.citation)} »</span>` : ""}</td>
+      <td>${occBadge(o.leasing_operationnel_occasion)}</td>
+      <td class="small">${esc(o.conditions || "—")}${o.mensualite_affichee === "oui" ? "<br>mensualités affichées sur le stock" : ""}</td>
+      <td class="small">${esc(o.garanties || "—")}</td>
+      <td class="small">${o.url_stock ? lien(o.url_stock, o.stock_ev ? `${o.stock_ev} électriques` : "stock en ligne") : "—"}</td>
+      <td class="small">${lien(o.url_source, "source")}<br>${dateFr(o.date_releve)}${o.remarque ? `<br>${info(o.remarque)}` : ""}</td></tr>`).join("")
+    : `<tr><td>Aucun programme relevé.</td></tr>`;
+}
+function initOccasions() {
+  if (!$("#t-occasions")) return;
+  $("#oc-oui")?.addEventListener("input", rendreOccasions);
+  rendreOccasions();
 }
 
 /* ---------------- Comparateur ---------------- */

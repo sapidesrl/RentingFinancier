@@ -504,3 +504,5 @@ h2[id] { scroll-margin-top: calc(var(--hdr, 110px) + 56px); }
 .aller { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--accent); color: var(--on-accent); padding: 8px 14px; border-radius: 8px; font-weight: 600; text-decoration: none; }
 .aller:focus { top: 10px; }
 main:focus { outline: none; }
+
+.card .badge.occ { align-self: flex-start; margin-top: 4px; }

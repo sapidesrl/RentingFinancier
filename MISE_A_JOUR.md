@@ -71,6 +71,10 @@ Le push déclenche le workflow GitHub Pages (`.github/workflows/pages.yml`), qui
 - `data/fiscalite.csv` : paramètres fiscaux utilisés par le calculateur TCO3 (déductibilité, ISOC, cotisation CO2, ATN, taxes de circulation par région), avec source et période. À revoir au 1er janvier (indexation).
 - `data/tco_definitions.csv` : définitions TCO1 / TCO2 / TCO3 affichées dans l'onglet « TCO & entretien ».
 
+## 6 bis. Occasions en renting financier
+
+`data/occasions.csv` : un programme d'occasion par ligne (marque ou société de leasing). `renting_financier_occasion` = `oui` (la page officielle le dit), `leasing_financier` (option d'achat ≤ 15 % seulement), `non_indique` ou `non` ; `citation` = phrase exacte de la page `url_source`. À relire tous les trois mois, et dès qu'une marque lance un programme (Hyundai, MG, BYD n'en ont pas en Belgique au 01/12/2026). Les marques à `oui` reçoivent le badge « Occasion en renting possible » sur leurs cartes.
+
 ## 7. Images et pages de référence
 
 `data/modeles_ref.csv` : une ligne par modèle (page officielle et image). Les images sont affichées depuis le site du constructeur, sans copie. Si une image casse, la carte affiche une silhouette : remplacez l'URL par l'`og:image` de la page modèle, ou par la plus grande image de la page.

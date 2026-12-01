@@ -163,6 +163,8 @@ def main():
     fiscalite = {r["cle"]: {**r, "valeur": num(r["valeur"], 4) if num(r["valeur"], 4) is not None else r["valeur"]} for r in lire("data/fiscalite.csv")}
     tco = lire("data/tco_definitions.csv")
     regions = [{**r, "valeur": num(r["valeur"]) if num(r["valeur"]) is not None else r["valeur"]} for r in lire("data/regions_fiscalite.csv")]
+    # Programmes d'occasion (renting financier sur véhicules d'occasion) : onglet Renting, cartes et fiches
+    occasions = [{**r, "stock_ev": num(r.get("stock_ev"))} for r in lire("data/occasions.csv")] if (RACINE / "data" / "occasions.csv").exists() else []
 
     bornes = []
     for i, r in enumerate(lire("data/bornes.csv")):
@@ -217,7 +219,7 @@ def main():
     evolution.flux_atom(evol["changements"], RACINE / "site" / "flux.xml")
     for nom, data in (("versions", versions), ("offres", offres), ("bornes", bornes), ("evolution", evol),
                       ("historique", historique), ("meta", meta), ("entretien", entretien),
-                      ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco), ("regions", regions)):
+                      ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco), ("regions", regions), ("occasions", occasions)):
         (SORTIE / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     import traduire_nl
     traduire_nl.main()

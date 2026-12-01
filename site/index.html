@@ -7,7 +7,7 @@
 <meta name="theme-color" content="#0b0f17" media="(prefers-color-scheme: dark)">
 <title>Comparatif voitures électriques – renting financier Belgique</title>
 <meta name="description" content="Comparatif des prix catalogue belges des voitures 100 % électriques, des offres de renting financier et des bornes de recharge à domicile.">
-<link rel="stylesheet" href="style.css?v=28">
+<link rel="stylesheet" href="style.css?v=29">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 </head>
@@ -54,6 +54,7 @@
         <option value="net">Tri : coût net mensuel (offres publiées)</option>
       </select>
       <label class="chk"><input type="checkbox" id="f-avec-offre"> Avec offre de renting</label>
+      <label class="chk" title="Marques dont le programme d'occasion officiel propose le renting financier aux professionnels (onglet Renting, section Occasion)"><input type="checkbox" id="f-occasion"> Occasion en renting possible</label>
     </div>
     <p class="small lien-modeles"><a href="modeles/">Tous les modèles : une page à partager par modèle (prix et offres)</a></p>
     <p class="hint">Coût société = prix HTVA + 50 % de TVA non récupérable (HTVA × 1,105). Cliquez sur un modèle pour voir toutes les finitions et en ajouter au comparateur (4 maximum).<br>Autonomie : valeur WLTP officielle (cycle mixte) relevée sur le site belge de la marque ; la fourchette dépend des jantes et options. Le filtre « Autonomie min » retient les versions dont l'autonomie maximale atteint la valeur et masque celles dont l'autonomie n'est pas encore relevée.</p>
@@ -90,6 +91,21 @@
     </div>
     <p class="hint">Coût net/mois : loyer, acompte étalé et services non compris (vos estimations), après TVA récupérée et impôts, selon votre profil (bouton en haut de page). Il permet de comparer renting financier et leasing opérationnel tout compris. Profil Société : il comprend aussi l'impôt du dirigeant et de la société sur l'avantage de toute nature (ATN), ce qui peut le rendre supérieur au loyer. L'option d'achat de fin de contrat n'est pas comprise.</p>
     <div class="table-wrap"><table id="t-offres" class="data"></table></div>
+
+    <h2 id="occasions">Voitures électriques d'occasion en renting financier</h2>
+    <p class="hint">Programmes d'occasion officiels des marques et des sociétés de leasing en Belgique : le renting financier y est-il proposé aux professionnels ? Chaque réponse s'appuie sur la page citée ; « non indiqué » signifie que la page officielle ne le dit pas (demandez un devis). Le stock change chaque jour : le lien ouvre la recherche officielle, filtrée sur l'électrique quand c'est possible.</p>
+    <div class="filters">
+      <label class="chk"><input type="checkbox" id="oc-oui"> Seulement là où le renting financier d'occasion est confirmé</label>
+    </div>
+    <div class="table-wrap"><table id="t-occasions" class="data"></table></div>
+    <details class="legende"><summary>Occasion en renting financier : ce qui change</summary>
+      <ul>
+        <li><b>Prix</b> : le loyer est calculé sur le prix de vente de l'occasion, pas sur le prix catalogue à neuf.</li>
+        <li><b>Avantage de toute nature</b> (voiture utilisée à titre privé) : il reste calculé sur la valeur catalogue <i>à neuf</i> de la voiture, diminuée du coefficient d'âge depuis la première immatriculation (voir le guide, section 5).</li>
+        <li><b>Durée et valeur résiduelle</b> : les organismes fixent souvent un âge maximal du véhicule en fin de contrat et une valeur résiduelle minimale (16 % chez plusieurs captives, pour respecter le régime du renting financier).</li>
+        <li><b>Garanties</b> : vérifiez la garantie du programme et le certificat de batterie (état de santé, capacité garantie).</li>
+      </ul>
+    </details>
 
     <h2 id="devis-demande">Demander un devis</h2>
     <p class="hint">Choisissez l'organisme, le véhicule et vos conditions : l'app rédige l'e-mail. Vous le copiez ou l'ouvrez dans votre messagerie, et vous l'envoyez vous-même : l'app n'envoie rien. Les coordonnées de votre société restent dans votre navigateur. La demande peut aussi être ajoutée au simulateur comme « devis en attente », à compléter quand la réponse arrive.</p>
@@ -636,6 +652,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=38"></script>
+<script src="app.js?v=39"></script>
 </body>
 </html>
