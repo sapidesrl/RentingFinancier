@@ -506,3 +506,10 @@ h2[id] { scroll-margin-top: calc(var(--hdr, 110px) + 56px); }
 main:focus { outline: none; }
 
 .card .badge.occ { align-self: flex-start; margin-top: 4px; }
+/* Onglet Occasions : sur mobile, chaque annonce devient une fiche compacte */
+@media (max-width: 700px) {
+  #t-occ-stock tr:first-child { display: none; }
+  #t-occ-stock tr { display: block; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  #t-occ-stock td { display: inline-block; border: 0; padding: 2px 10px 2px 0; text-align: left; vertical-align: top; }
+  #t-occ-stock td:first-child { display: block; }
+}

@@ -192,7 +192,7 @@ def lignes_bmw():
     L = []
     for v in brut:
         prix = v.get("prix_tvac")
-        L.append({"source": "bmw", "programme": "BMW Premium Selection", "marque": "BMW", "modele": v.get("modele", ""), "version": v.get("version", ""),
+        L.append({"source": "bmw", "programme": "BMW Premium Selection", "marque": "BMW", "modele": v.get("modele", ""), "version": v.get("version", "") + (" (véhicule de démonstration)" if v.get("demonstration") else ""),
                   "immatriculation": v.get("immatriculation", ""), "km": v.get("km"), "prix_tvac": prix,
                   "prix_htva": round(prix / 1.21, 2) if prix and v.get("tva") == "récupérable" else None, "tva": v.get("tva", ""),
                   "autonomie_km": v.get("autonomie_km"), "batterie_kwh": None, "kw": None, "garantie_mois": 24, "etat_batterie": "",

@@ -2210,12 +2210,16 @@
    "margeregeling"
   ],
   [
-   "^état de santé (\\d+%)$",
+   "certificat de batterie",
+   "batterijcertificaat"
+  ],
+  [
+   "état de santé (\\d+%)",
    "gezondheidstoestand $1"
   ],
   [
-   "certificat de batterie",
-   "batterijcertificaat"
+   "\\(véhicule de démonstration\\)",
+   "(demowagen)"
   ]
  ],
  "champs_donnees": {

@@ -679,7 +679,8 @@ Demande : vérifier si le programme d'occasion de BMW est compatible avec un ren
   - My Way (D'Ieteren, recherche GraphQL de la page, filtre électrique) : 803 voitures, dont les Audi Approved :plus ; renting « possible » si moins de 30 mois et 75 000 km (672 voitures) ;
   - Mercedes-Benz Certified (liste publique filtrée « Electrique ») : 242 voitures ; renting publié sans limite d'âge → « possible (à confirmer) » ;
   - Nissan Intelligent Choice : 4 voitures (utilitaire exclu) ; renting si moins de 5 ans ;
-  - BMW Premium Selection : relevé dans Chrome (la recherche bmw.be exige un navigateur), en cours.
+  - BMW Premium Selection : relevé dans Chrome modèle par modèle (filtre `MARKETING_MODEL_RANGE`, `scripts/occasions_bmw.js`) : 773 voitures sur 778 annoncées (5 hors des gammes i/iX relevées) ; renting financier BMW FS « pour les véhicules neufs et d'occasion », sans limite publiée → « possible (à confirmer) ». Les véhicules de démonstration n'affichent pas de kilométrage.
+  Total : 1 822 voitures, dont 674 dans les conditions publiées (My Way, Nissan) et 1 015 dans un programme sans limite publiée (BMW, Mercedes).
   La mensualité affichée par Mercedes est un crédit ballon pour particuliers : non reprise.
 - **Question : une occasion ancienne garde-t-elle les anciennes règles ?** Non. Art. 66, § 1er CIR 92 (Fisconetplus, version revenus 2027) : 100 % « s'il concerne un véhicule qui est acheté, pris en leasing ou en location avant le 1er janvier 2027 », 95 % en 2027 ; c'est la date d'acquisition par le contribuable qui compte, pas l'âge du véhicule. L'ATN reste calculé sur la valeur catalogue à neuf avec le coefficient d'âge. Régime de la marge : mention « Régime particulier – Biens d'occasion » (AR n° 53).
 - Refus : l'appel direct à l'API de audiapprovedplus.be (adresse déduite, non publiée par la page) a été bloqué par le mode automatique ; inutile, ces voitures sont dans My Way (label `audi_approved_plus`).
