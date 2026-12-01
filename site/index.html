@@ -22,6 +22,7 @@
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="guide" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-5A1.5 1.5 0 0 1 3 16z"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>Guide</button>
       <button role="tab" data-tab="voitures" aria-selected="true"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16.5H4a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .6-1.4L6 8.5l1.4-2.6A2 2 0 0 1 9.2 5h5.6a2 2 0 0 1 1.8 1.1L18 8.5l2.4 2.4a2 2 0 0 1 .6 1.4v3.2a1 1 0 0 1-1 1h-1"/><path d="M9 16.5h6M6 8.5h12"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></span>Voitures</button>
+      <button role="tab" data-tab="occasions" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16.5H4a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .6-1.4L6 8.5l1.4-2.6A2 2 0 0 1 9.2 5h5.6a2 2 0 0 1 1.8 1.1L18 8.5l2.4 2.4a2 2 0 0 1 .6 1.4v3.2a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M15 3.5l1.5 1.5L20 1.5"/></svg></span>Occasions</button>
       <button role="tab" data-tab="renting" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>Renting &amp; organismes</button>
       <button role="tab" data-tab="tco" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16V11" /></svg></span>TCO &amp; entretien</button>
       <button role="tab" data-tab="bornes" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></span>Bornes de recharge</button>
@@ -73,6 +74,33 @@
   </section>
 
   <!-- ========== RENTING ========== -->
+  <section id="tab-occasions" class="tab" hidden>
+    <h2>Voitures électriques d'occasion en renting financier</h2>
+    <p class="hint">Annonces des programmes d'occasion officiels où le renting financier est proposé aux professionnels : BMW Premium Selection, My Way (D'Ieteren : Volkswagen, Audi Approved :plus, Cupra, Škoda…), Mercedes-Benz Certified et Nissan Intelligent Choice. Chaque ligne renvoie vers l'annonce. « Possible » : la voiture respecte les conditions publiées par le programme (âge, kilométrage) ; « Possible (à confirmer) » : le programme propose le renting sans publier de limite. Le loyer se demande au vendeur. Le stock change chaque jour : relevé du <span id="oc-date">—</span>.</p>
+    <div class="filters">
+      <input type="search" id="oc-texte" placeholder="Rechercher un modèle, une version, un vendeur…" aria-label="Rechercher une occasion">
+      <select id="oc-marque" aria-label="Marque"><option value="">Toutes les marques</option></select>
+      <select id="oc-programme" aria-label="Programme"><option value="">Tous les programmes</option></select>
+      <label>Prix max TVAC <input type="number" id="oc-prix" step="1000" min="0" placeholder="ex. 40000"></label>
+      <label>Km max <input type="number" id="oc-km" step="5000" min="0" placeholder="ex. 50000"></label>
+      <label>Immatriculée depuis <input type="number" id="oc-annee" step="1" min="2010" max="2030" placeholder="ex. 2024"></label>
+      <select id="oc-tri" aria-label="Tri"><option value="prix">Tri : prix croissant</option><option value="prix-desc">Tri : prix décroissant</option><option value="km">Tri : kilométrage</option><option value="recent">Tri : plus récentes</option></select>
+      <label class="chk"><input type="checkbox" id="oc-renting" checked> Renting possible (conditions publiées)</label>
+      <label class="chk"><input type="checkbox" id="oc-tva"> TVA récupérable</label>
+    </div>
+    <p class="res" id="oc-res"></p>
+    <div class="table-wrap"><table id="t-occ-stock" class="data"></table></div>
+    <p><button class="btn ghost" id="oc-plus" hidden>Afficher plus</button></p>
+    <details class="legende" open><summary>Une occasion ancienne garde-t-elle les anciennes règles fiscales ?</summary>
+      <p><b>Non.</b> Ce qui compte, c'est la date à laquelle <i>votre société</i> achète la voiture ou signe le leasing ou la location, pas l'âge de la voiture. L'article 66, § 1<sup>er</sup> CIR 92 porte la déductibilité d'une voiture sans émission de CO2 à 100 % « s'il concerne un véhicule qui est acheté, pris en leasing ou en location avant le 1<sup>er</sup> janvier 2027 », et à 95 % en 2027 (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/01c1e19e-b79f-4a19-b79e-9d1b6a989c6f" target="_blank" rel="noopener">Fisconetplus, art. 66 CIR 92</a>). Une électrique de 2021 prise en renting en 2027 suit donc la règle de 2027.</p>
+      <ul>
+        <li><b>Avantage de toute nature</b> : il reste calculé sur la valeur catalogue <i>à neuf</i>, mais diminue avec l'âge de la voiture depuis sa première immatriculation (coefficient d'âge, voir le guide, section 5). C'est l'avantage fiscal propre à une occasion.</li>
+        <li><b>TVA</b> : une occasion vendue sous le régime de la marge porte la mention « Régime particulier – Biens d'occasion » sur la facture (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/3c0ed875-dfd9-4dce-81fc-2fcd616a8f36" target="_blank" rel="noopener">arrêté royal n° 53</a>). Les annonces indiquent si la TVA est récupérable ; en renting financier, demandez au loueur comment la TVA est facturée sur les loyers.</li>
+        <li><b>Conditions des programmes</b> : My Way limite le renting aux voitures de moins de 30 mois et 75 000 km ; Nissan aux voitures de moins de 5 ans. BMW et Mercedes-Benz ne publient pas de limite d'âge : le financier la fixe au cas par cas.</li>
+      </ul>
+    </details>
+  </section>
+
   <section id="tab-renting" class="tab" hidden>
     <h2>Offres de loyer publiées (marques et sociétés de leasing)</h2>
     <div class="filters">
@@ -652,6 +680,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>

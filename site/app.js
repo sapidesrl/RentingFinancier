@@ -67,7 +67,7 @@ async function initI18n() {
   document.addEventListener("click", e => {
     const a = e.target.closest?.('a[href^="#"]'); if (!a || e.defaultPrevented) return;
     e.preventDefault(); const id = a.getAttribute("href").slice(1);
-    if (["guide", "voitures", "renting", "tco", "bornes", "infos"].includes(id)) onglet(id); else document.getElementById(id)?.scrollIntoView();
+    if (["guide", "voitures", "occasions", "renting", "tco", "bornes", "infos"].includes(id)) onglet(id); else document.getElementById(id)?.scrollIntoView();
   });
 }
 document.addEventListener("click", e => { const a = e.target.closest?.("#lang-switch"); if (a && LANG === "fr") { e.preventDefault(); location.href = a.href + location.hash; } });
@@ -96,6 +96,7 @@ async function charger() {
 /* ---------------- Onglets ---------------- */
 const POS_ONGLET = {}; // position de lecture de chaque onglet
 function onglet(id) {
+  if (id === "occasions") chargerOccasionsStock();
   const avant = $(".tab:not([hidden])")?.id.slice(4);
   if (avant && avant !== id) POS_ONGLET[avant] = scrollY;
   $$(".tabs button").forEach(b => { const on = b.dataset.tab === id; b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1; });
@@ -341,6 +342,46 @@ function initOccasions() {
   if (!$("#t-occasions")) return;
   $("#oc-oui")?.addEventListener("input", rendreOccasions);
   rendreOccasions();
+}
+
+/* ---------------- Onglet Occasions : annonces des programmes officiels ---------------- */
+let OCC_STOCK = null, OCC_LIMITE = 150;
+async function chargerOccasionsStock() {
+  if (OCC_STOCK) return;
+  OCC_STOCK = [];
+  try { OCC_STOCK = await fetch("data/occasions_stock.json", { cache: "no-cache" }).then(r => r.json()); } catch { OCC_STOCK = []; }
+  const uniq = k => [...new Set(OCC_STOCK.map(v => v[k]).filter(Boolean))].sort((a, b) => String(a).localeCompare(String(b)));
+  $("#oc-marque").insertAdjacentHTML("beforeend", uniq("marque").map(m => `<option>${esc(m)}</option>`).join(""));
+  $("#oc-programme").insertAdjacentHTML("beforeend", uniq("programme").map(m => `<option>${esc(m)}</option>`).join(""));
+  const dates = uniq("date_releve");
+  $("#oc-date").textContent = dates.length ? dates.map(dateFr).join(", ") : "—";
+  $$("#tab-occasions .filters input, #tab-occasions .filters select").forEach(e => e.addEventListener("input", () => { OCC_LIMITE = 150; rendreOccasionsStock(); }));
+  $("#oc-plus").addEventListener("click", () => { OCC_LIMITE += 300; rendreOccasionsStock(); });
+  rendreOccasionsStock();
+}
+function rendreOccasionsStock() {
+  if (!OCC_STOCK) return;
+  const t = $("#oc-texte").value.trim().toLowerCase(), ma = $("#oc-marque").value, pr = $("#oc-programme").value;
+  const px = +$("#oc-prix").value || 0, km = +$("#oc-km").value || 0, an = +$("#oc-annee").value || 0;
+  const L = OCC_STOCK.filter(v => (!ma || v.marque === ma) && (!pr || v.programme === pr) && (!px || (v.prix_tvac || Infinity) <= px)
+    && (!km || (v.km ?? Infinity) <= km) && (!an || +String(v.immatriculation).slice(0, 4) >= an)
+    && (!$("#oc-renting").checked || v.renting === "oui" || v.renting === "programme") && (!$("#oc-tva").checked || v.tva === "récupérable")
+    && (!t || `${v.marque} ${v.modele} ${v.version} ${v.vendeur} ${v.ville}`.toLowerCase().includes(t)));
+  const tri = $("#oc-tri").value;
+  L.sort((a, b) => tri === "prix-desc" ? (b.prix_tvac || 0) - (a.prix_tvac || 0) : tri === "km" ? (a.km ?? Infinity) - (b.km ?? Infinity)
+    : tri === "recent" ? String(b.immatriculation).localeCompare(String(a.immatriculation)) : (a.prix_tvac || Infinity) - (b.prix_tvac || Infinity));
+  $("#oc-res").textContent = `${L.length} voiture(s) sur ${OCC_STOCK.length}`;
+  const immat = v => /^\d{4}-\d\d$/.test(v.immatriculation || "") ? `${v.immatriculation.slice(5)}/${v.immatriculation.slice(0, 4)}` : (v.immatriculation || "—");
+  $("#t-occ-stock").innerHTML = L.length ? `<tr><th>Voiture</th><th>Programme</th><th class="n">1re immat.</th><th class="n">Km</th><th class="n">Prix TVAC</th><th class="n">HTVA</th><th>TVA</th><th>Renting financier</th><th>Vendeur</th></tr>` +
+    L.slice(0, OCC_LIMITE).map(v => `<tr><td><a href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(v.marque)} ${esc(v.modele)}</b></a><br><span class="small">${esc(v.version)}${v.kw ? ` · ${nb(v.kw)} kW` : ""}${v.etat_batterie ? ` · ${esc(v.etat_batterie)}` : ""}</span></td>
+      <td class="small">${esc(v.programme)}${v.garantie_mois ? `<br>garantie ${nb(v.garantie_mois)} mois` : ""}</td>
+      <td class="n">${immat(v)}</td><td class="n">${v.km != null ? nb(v.km) : "—"}</td>
+      <td class="n"><b>${eur(v.prix_tvac)}</b></td><td class="n">${v.prix_htva ? eur(v.prix_htva) : "—"}</td>
+      <td class="small">${esc(v.tva || "—")}</td>
+      <td><span class="badge ${v.renting === "oui" ? "ok" : v.renting === "programme" ? "warn" : ""}" title="${esc(v.renting_motif || "")}">${v.renting === "oui" ? "Possible" : v.renting === "programme" ? "Possible (à confirmer)" : "Hors conditions"}</span></td>
+      <td class="small">${esc(v.vendeur || "")}${v.ville ? `, ${esc(v.ville)}` : ""}</td></tr>`).join("")
+    : `<tr><td>Aucune voiture ne correspond aux filtres.</td></tr>`;
+  $("#oc-plus").hidden = L.length <= OCC_LIMITE;
 }
 
 /* ---------------- Comparateur ---------------- */
@@ -1664,7 +1705,7 @@ function etiqueterTables() {
 /* ---------------- Démarrage ---------------- */
 const HASH_INITIAL = location.hash; // onglet() remplace l'ancre : on garde celle d'arrivée (#modele=…)
 const h = location.hash.slice(1);
-if (["guide", "voitures", "renting", "tco", "bornes", "infos"].includes(h)) onglet(h);
+if (["guide", "voitures", "occasions", "renting", "tco", "bornes", "infos"].includes(h)) onglet(h);
 else if (h.startsWith("modele=")) onglet("voitures");
 else if (!h && !localStorage.getItem("guide_vu")) onglet("guide");
 localStorage.setItem("guide_vu", "1");

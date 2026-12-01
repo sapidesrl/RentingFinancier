@@ -165,6 +165,11 @@ def main():
     regions = [{**r, "valeur": num(r["valeur"]) if num(r["valeur"]) is not None else r["valeur"]} for r in lire("data/regions_fiscalite.csv")]
     # Programmes d'occasion (renting financier sur véhicules d'occasion) : onglet Renting, cartes et fiches
     occasions = [{**r, "stock_ev": num(r.get("stock_ev"))} for r in lire("data/occasions.csv")] if (RACINE / "data" / "occasions.csv").exists() else []
+    # Annonces d'occasion (scripts/occasions_stock.py) : onglet « Occasions », chargé à la demande
+    occ_stock = []
+    if (RACINE / "data" / "occasions_stock.csv").exists():
+        for r in lire("data/occasions_stock.csv"):
+            occ_stock.append({**r, **{k: num(r[k]) for k in ("km", "prix_tvac", "prix_htva", "autonomie_km", "batterie_kwh", "kw", "garantie_mois")}})
 
     bornes = []
     for i, r in enumerate(lire("data/bornes.csv")):
@@ -219,7 +224,7 @@ def main():
     evolution.flux_atom(evol["changements"], RACINE / "site" / "flux.xml")
     for nom, data in (("versions", versions), ("offres", offres), ("bornes", bornes), ("evolution", evol),
                       ("historique", historique), ("meta", meta), ("entretien", entretien),
-                      ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco), ("regions", regions), ("occasions", occasions)):
+                      ("organismes", organismes), ("fiscalite", fiscalite), ("tco", tco), ("regions", regions), ("occasions", occasions), ("occasions_stock", occ_stock)):
         (SORTIE / f"{nom}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     import traduire_nl
     traduire_nl.main()

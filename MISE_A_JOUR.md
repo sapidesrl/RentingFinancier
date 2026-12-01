@@ -75,6 +75,20 @@ Le push déclenche le workflow GitHub Pages (`.github/workflows/pages.yml`), qui
 
 `data/occasions.csv` : un programme d'occasion par ligne (marque ou société de leasing). `renting_financier_occasion` = `oui` (la page officielle le dit), `leasing_financier` (option d'achat ≤ 15 % seulement), `non_indique` ou `non` ; `citation` = phrase exacte de la page `url_source`. À relire tous les trois mois, et dès qu'une marque lance un programme (Hyundai, MG, BYD n'en ont pas en Belgique au 01/12/2026). Les marques à `oui` reçoivent le badge « Occasion en renting possible » sur leurs cartes.
 
+## 6 ter. Annonces d'occasion (onglet « Occasions »)
+
+Liste des voitures électriques d'occasion des programmes où le renting financier est proposé (BMW Premium Selection, My Way, Mercedes-Benz Certified, Nissan Intelligent Choice), avec un lien vers chaque annonce. Le stock change chaque jour : rafraîchissez aussi souvent que vous le souhaitez.
+
+```bash
+python3 scripts/occasions_stock.py      # relève My Way, Mercedes-Benz Certified et Nissan (≈ 1 minute) -> data/occasions_stock.csv
+python3 scripts/build_site.py           # régénère site/data/occasions_stock.json
+git add -A && git commit -m "Occasions : relevé du $(date +%d/%m/%Y)" && git push
+```
+
+**BMW** : la recherche bmw.be ne se lit que dans un navigateur. Dans Claude Code avec Chrome : « @browser rafraîchis les occasions BMW (MISE_A_JOUR.md, section 6 ter) ». Ouvrir `https://www.bmw.be/fr-be/sl/vehiclefinder_uc/results?filters=%257B%2522ENGINE_VARIANT%2522%253A%255B%2522ELECTRIC%2522%255D%257D`, charger toutes les voitures avec « Montrer plus », exécuter `scripts/occasions_bmw.js` dans la page : il télécharge `bmw_<date>.json`, à placer dans `sources/occasions/`, puis relancer `python3 scripts/occasions_stock.py --sans-web` (ou sans option pour tout rafraîchir).
+
+Colonne `renting` : `oui` = la voiture respecte les conditions publiées (My Way : moins de 30 mois et 75 000 km ; Nissan : moins de 5 ans) ; `programme` = le programme propose le renting sans publier de limite (BMW, Mercedes-Benz) ; `non` = hors conditions.
+
 ## 7. Images et pages de référence
 
 `data/modeles_ref.csv` : une ligne par modèle (page officielle et image). Les images sont affichées depuis le site du constructeur, sans copie. Si une image casse, la carte affiche une silhouette : remplacez l'URL par l'`og:image` de la page modèle, ou par la plus grande image de la page.

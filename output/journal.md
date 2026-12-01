@@ -671,3 +671,15 @@ Demande : vérifier si le programme d'occasion de BMW est compatible avec un ren
 **Sociétés de leasing** : Ayvens (Re-lease) et Arval (Re-lease / AutoSelect) louent des occasions, mais en **leasing opérationnel** seulement ; Alphabet vend ; Athlon et Leasys : rien en Belgique. BNP Paribas Fortis : site en maintenance, mention « neufs et d'occasion » vue seulement dans un extrait de moteur de recherche, à relire.
 
 **Site** : section « Voitures électriques d'occasion en renting financier » (onglet Renting) ; badge « Occasion en renting possible » sur les cartes et filtre correspondant (onglet Voitures) ; bloc « Occasion » dans chaque fiche modèle, avec le lien vers le stock électrique officiel. Les loyers d'occasion ne sont pas repris un par un : le stock change chaque jour et aucun programme ne publie de loyer de renting financier par véhicule.
+
+## Occasions : marques complétées, liste des annonces, règle fiscale – 01/12/2026
+
+- **Marques complétées** (absentes du premier tableau) : Leapmotor (occasions via Spoticar, financement « indisponible » sur les annonces), Lotus, Lynk & Co, Xpeng, Zeekr (aucun programme d'occasion belge). Les 35 marques du site sont désormais couvertes dans `data/occasions.csv`.
+- **Onglet « Occasions »** : liste des annonces électriques des programmes où le renting financier est proposé, avec lien vers chaque annonce (`scripts/occasions_stock.py` → `data/occasions_stock.csv`) :
+  - My Way (D'Ieteren, recherche GraphQL de la page, filtre électrique) : 803 voitures, dont les Audi Approved :plus ; renting « possible » si moins de 30 mois et 75 000 km (672 voitures) ;
+  - Mercedes-Benz Certified (liste publique filtrée « Electrique ») : 242 voitures ; renting publié sans limite d'âge → « possible (à confirmer) » ;
+  - Nissan Intelligent Choice : 4 voitures (utilitaire exclu) ; renting si moins de 5 ans ;
+  - BMW Premium Selection : relevé dans Chrome (la recherche bmw.be exige un navigateur), en cours.
+  La mensualité affichée par Mercedes est un crédit ballon pour particuliers : non reprise.
+- **Question : une occasion ancienne garde-t-elle les anciennes règles ?** Non. Art. 66, § 1er CIR 92 (Fisconetplus, version revenus 2027) : 100 % « s'il concerne un véhicule qui est acheté, pris en leasing ou en location avant le 1er janvier 2027 », 95 % en 2027 ; c'est la date d'acquisition par le contribuable qui compte, pas l'âge du véhicule. L'ATN reste calculé sur la valeur catalogue à neuf avec le coefficient d'âge. Régime de la marge : mention « Régime particulier – Biens d'occasion » (AR n° 53).
+- Refus : l'appel direct à l'API de audiapprovedplus.be (adresse déduite, non publiée par la page) a été bloqué par le mode automatique ; inutile, ces voitures sont dans My Way (label `audi_approved_plus`).

@@ -23,6 +23,7 @@
     <nav class="tabs" role="tablist">
       <button role="tab" data-tab="guide" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 5.5A1.5 1.5 0 0 1 4.5 4H9a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5h-5A1.5 1.5 0 0 1 3 16z"/><path d="M21 5.5A1.5 1.5 0 0 0 19.5 4H15a3 3 0 0 0-3 3v13a2.5 2.5 0 0 1 2.5-2.5h5a1.5 1.5 0 0 0 1.5-1.5z"/></svg></span>Gids</button>
       <button role="tab" data-tab="voitures" aria-selected="true"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16.5H4a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .6-1.4L6 8.5l1.4-2.6A2 2 0 0 1 9.2 5h5.6a2 2 0 0 1 1.8 1.1L18 8.5l2.4 2.4a2 2 0 0 1 .6 1.4v3.2a1 1 0 0 1-1 1h-1"/><path d="M9 16.5h6M6 8.5h12"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/></svg></span>Wagens</button>
+      <button role="tab" data-tab="occasions" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 16.5H4a1 1 0 0 1-1-1v-3.2a2 2 0 0 1 .6-1.4L6 8.5l1.4-2.6A2 2 0 0 1 9.2 5h5.6a2 2 0 0 1 1.8 1.1L18 8.5l2.4 2.4a2 2 0 0 1 .6 1.4v3.2a1 1 0 0 1-1 1h-1"/><circle cx="7" cy="16.5" r="2"/><circle cx="17" cy="16.5" r="2"/><path d="M15 3.5l1.5 1.5L20 1.5"/></svg></span>Tweedehands</button>
       <button role="tab" data-tab="renting" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>Renting &amp; organismen</button>
       <button role="tab" data-tab="tco" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M6 16v-5M11 16V6M16 16v-8M21 16V11" /></svg></span>TCO &amp; onderhoud</button>
       <button role="tab" data-tab="bornes" aria-selected="false"><span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13 2 4.5 13.5H11L10 22l8.5-11.5H12z"/></svg></span>Laadpalen</button>
@@ -74,6 +75,33 @@
   </section>
 
   <!-- ========== RENTING ========== -->
+  <section id="tab-occasions" class="tab" hidden>
+    <h2>Elektrische tweedehandswagens in financiële renting</h2>
+    <p class="hint">Advertenties van de officiële tweedehandsprogramma's waar financiële renting aan professionals wordt aangeboden: BMW Premium Selection, My Way (D'Ieteren: Volkswagen, Audi Approved :plus, Cupra, Škoda…), Mercedes-Benz Certified en Nissan Intelligent Choice. Elke lijn verwijst naar de advertentie. « Mogelijk »: de wagen voldoet aan de door het programma gepubliceerde voorwaarden (leeftijd, kilometerstand); « Mogelijk (te bevestigen) »: het programma biedt renting aan zonder grenzen te publiceren. De huurprijs vraagt u aan de verkoper. De voorraad verandert dagelijks: opname van <span id="oc-date">—</span>.</p>
+    <div class="filters">
+      <input type="search" id="oc-texte" placeholder="Zoek een model, een versie, een verkoper…" aria-label="Zoek een tweedehandswagen">
+      <select id="oc-marque" aria-label="Merk"><option value="">Alle merken</option></select>
+      <select id="oc-programme" aria-label="Programma"><option value="">Alle programma's</option></select>
+      <label>Max. prijs incl. btw <input type="number" id="oc-prix" step="1000" min="0" placeholder="ex. 40000"></label>
+      <label>Max. km <input type="number" id="oc-km" step="5000" min="0" placeholder="ex. 50000"></label>
+      <label>Ingeschreven sinds <input type="number" id="oc-annee" step="1" min="2010" max="2030" placeholder="ex. 2024"></label>
+      <select id="oc-tri" aria-label="Sortering"><option value="prix">Sortering: prijs oplopend</option><option value="prix-desc">Sortering: prijs aflopend</option><option value="km">Sortering: kilometerstand</option><option value="recent">Sortering: meest recente</option></select>
+      <label class="chk"><input type="checkbox" id="oc-renting" checked> Renting mogelijk (gepubliceerde voorwaarden)</label>
+      <label class="chk"><input type="checkbox" id="oc-tva"> Recupereerbare btw</label>
+    </div>
+    <p class="res" id="oc-res"></p>
+    <div class="table-wrap"><table id="t-occ-stock" class="data"></table></div>
+    <p><button class="btn ghost" id="oc-plus" hidden>Meer tonen</button></p>
+    <details class="legende" open><summary>Behoudt een oudere tweedehandswagen de oude fiscale regels?</summary>
+      <p><b>Nee.</b> Wat telt, is de datum waarop <i>uw vennootschap</i> de wagen koopt of de leasing of huur ondertekent, niet de leeftijd van de wagen. Artikel 66, § 1<sup>e</sup> WIB 92 brengt de aftrekbaarheid van een wagen zonder CO2-uitstoot op 100 % « als het een voertuig betreft dat gekocht, geleased of gehuurd wordt vóór 1<sup>e</sup> januari 2027 », en op 95 % in 2027 (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/01c1e19e-b79f-4a19-b79e-9d1b6a989c6f" target="_blank" rel="noopener">Fisconetplus, art. 66 WIB 92</a>). Een elektrische wagen uit 2021 die in 2027 in renting wordt genomen, volgt dus de regel van 2027.</p>
+      <ul>
+        <li><b>Voordeel van alle aard</b> : het blijft berekend op de cataloguswaarde <i>als nieuw</i>, maar daalt met de leeftijd van de wagen sinds de eerste inschrijving (leeftijdscoëfficiënt, zie de gids, deel 5). Dat is het fiscale voordeel dat eigen is aan een tweedehandswagen.</li>
+        <li><b>Btw</b> : een tweedehandswagen verkocht onder de margeregeling draagt op de factuur de vermelding « Bijzondere regeling – Gebruikte goederen » (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/3c0ed875-dfd9-4dce-81fc-2fcd616a8f36" target="_blank" rel="noopener">koninklijk besluit nr. 53</a>). De advertenties vermelden of de btw recupereerbaar is; vraag bij financiële renting aan de verhuurder hoe de btw op de huurprijzen wordt gefactureerd.</li>
+        <li><b>Voorwaarden van de programma's</b> : My Way beperkt renting tot wagens jonger dan 30 maanden en met maximaal 75 000 km; Nissan tot wagens jonger dan 5 jaar. BMW en Mercedes-Benz publiceren geen leeftijdsgrens: de financier legt die geval per geval vast.</li>
+      </ul>
+    </details>
+  </section>
+
   <section id="tab-renting" class="tab" hidden>
     <h2>Gepubliceerde huuraanbiedingen (merken en leasingmaatschappijen)</h2>
     <div class="filters">
@@ -653,6 +681,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=39"></script>
+<script src="app.js?v=40"></script>
 </body>
 </html>

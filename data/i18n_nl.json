@@ -1095,7 +1095,46 @@
   "mensualités affichées sur le stock": "maandbedragen getoond bij de voorraad",
   "Aucun programme relevé.": "Geen programma opgenomen.",
   "Renting ou leasing financier sur occasion": "Financiële renting of leasing op tweedehands",
-  "Leasing financier seulement": "Enkel financiële leasing"
+  "Leasing financier seulement": "Enkel financiële leasing",
+  "Annonces des programmes d'occasion officiels où le renting financier est proposé aux professionnels : BMW Premium Selection, My Way (D'Ieteren : Volkswagen, Audi Approved :plus, Cupra, Škoda…), Mercedes-Benz Certified et Nissan Intelligent Choice. Chaque ligne renvoie vers l'annonce. « Possible » : la voiture respecte les conditions publiées par le programme (âge, kilométrage) ; « Possible (à confirmer) » : le programme propose le renting sans publier de limite. Le loyer se demande au vendeur. Le stock change chaque jour : relevé du": "Advertenties van de officiële tweedehandsprogramma's waar financiële renting aan professionals wordt aangeboden: BMW Premium Selection, My Way (D'Ieteren: Volkswagen, Audi Approved :plus, Cupra, Škoda…), Mercedes-Benz Certified en Nissan Intelligent Choice. Elke lijn verwijst naar de advertentie. « Mogelijk »: de wagen voldoet aan de door het programma gepubliceerde voorwaarden (leeftijd, kilometerstand); « Mogelijk (te bevestigen) »: het programma biedt renting aan zonder grenzen te publiceren. De huurprijs vraagt u aan de verkoper. De voorraad verandert dagelijks: opname van",
+  "). Les annonces indiquent si la TVA est récupérable ; en renting financier, demandez au loueur comment la TVA est facturée sur les loyers.": "). De advertenties vermelden of de btw recupereerbaar is; vraag bij financiële renting aan de verhuurder hoe de btw op de huurprijzen wordt gefactureerd.",
+  "). Une électrique de 2021 prise en renting en 2027 suit donc la règle de 2027.": "). Een elektrische wagen uit 2021 die in 2027 in renting wordt genomen, volgt dus de regel van 2027.",
+  ", mais diminue avec l'âge de la voiture depuis sa première immatriculation (coefficient d'âge, voir le guide, section 5). C'est l'avantage fiscal propre à une occasion.": ", maar daalt met de leeftijd van de wagen sinds de eerste inschrijving (leeftijdscoëfficiënt, zie de gids, deel 5). Dat is het fiscale voordeel dat eigen is aan een tweedehandswagen.",
+  ": My Way limite le renting aux voitures de moins de 30 mois et 75 000 km ; Nissan aux voitures de moins de 5 ans. BMW et Mercedes-Benz ne publient pas de limite d'âge : le financier la fixe au cas par cas.": ": My Way beperkt renting tot wagens jonger dan 30 maanden en met maximaal 75 000 km; Nissan tot wagens jonger dan 5 jaar. BMW en Mercedes-Benz publiceren geen leeftijdsgrens: de financier legt die geval per geval vast.",
+  ": il reste calculé sur la valeur catalogue": ": het blijft berekend op de cataloguswaarde",
+  ": une occasion vendue sous le régime de la marge porte la mention « Régime particulier – Biens d'occasion » sur la facture (": ": een tweedehandswagen verkocht onder de margeregeling draagt op de factuur de vermelding « Bijzondere regeling – Gebruikte goederen » (",
+  "Afficher plus": "Meer tonen",
+  "CIR 92 porte la déductibilité d'une voiture sans émission de CO2 à 100 % « s'il concerne un véhicule qui est acheté, pris en leasing ou en location avant le 1": "WIB 92 brengt de aftrekbaarheid van een wagen zonder CO2-uitstoot op 100 % « als het een voertuig betreft dat gekocht, geleased of gehuurd wordt vóór 1",
+  "Ce qui compte, c'est la date à laquelle": "Wat telt, is de datum waarop",
+  "Conditions des programmes": "Voorwaarden van de programma's",
+  "Fisconetplus, art. 66 CIR 92": "Fisconetplus, art. 66 WIB 92",
+  "Immatriculée depuis": "Ingeschreven sinds",
+  "Km max": "Max. km",
+  "Non.": "Nee.",
+  "Occasions": "Tweedehands",
+  "Programme": "Programma",
+  "Rechercher un modèle, une version, un vendeur…": "Zoek een model, een versie, een verkoper…",
+  "Rechercher une occasion": "Zoek een tweedehandswagen",
+  "Renting possible (conditions publiées)": "Renting mogelijk (gepubliceerde voorwaarden)",
+  "Tous les programmes": "Alle programma's",
+  "Tri": "Sortering",
+  "Tri : kilométrage": "Sortering: kilometerstand",
+  "Tri : plus récentes": "Sortering: meest recente",
+  "Tri : prix croissant": "Sortering: prijs oplopend",
+  "Tri : prix décroissant": "Sortering: prijs aflopend",
+  "Une occasion ancienne garde-t-elle les anciennes règles fiscales ?": "Behoudt een oudere tweedehandswagen de oude fiscale regels?",
+  "achète la voiture ou signe le leasing ou la location, pas l'âge de la voiture. L'article 66, § 1": "de wagen koopt of de leasing of huur ondertekent, niet de leeftijd van de wagen. Artikel 66, § 1",
+  "arrêté royal n° 53": "koninklijk besluit nr. 53",
+  "janvier 2027 », et à 95 % en 2027 (": "januari 2027 », en op 95 % in 2027 (",
+  "votre société": "uw vennootschap",
+  "Possible": "Mogelijk",
+  "Possible (à confirmer)": "Mogelijk (te bevestigen)",
+  "Hors conditions": "Buiten de voorwaarden",
+  "Voiture": "Wagen",
+  "1re immat.": "1e inschr.",
+  "Km": "Km",
+  "Vendeur": "Verkoper",
+  "Aucune voiture ne correspond aux filtres.": "Geen wagen voldoet aan de filters."
  },
  "regles": [
   [
@@ -2153,6 +2192,30 @@
   [
    "^Programme d'occasion$",
    "Tweedehandsprogramma"
+  ],
+  [
+   "^(\\d+) voiture\\(s\\) sur (\\d+)$",
+   "$1 wagen(s) van $2"
+  ],
+  [
+   "^garantie (\\d+) mois$",
+   "garantie $1 maanden"
+  ],
+  [
+   "^récupérable$",
+   "recupereerbaar"
+  ],
+  [
+   "^régime de la marge$",
+   "margeregeling"
+  ],
+  [
+   "^état de santé (\\d+%)$",
+   "gezondheidstoestand $1"
+  ],
+  [
+   "certificat de batterie",
+   "batterijcertificaat"
   ]
  ],
  "champs_donnees": {

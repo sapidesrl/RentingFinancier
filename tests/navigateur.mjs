@@ -83,7 +83,7 @@ async function ouvrir(nom, { largeur, hauteur, mobile }, url, profilFiscal, atte
 }
 
 const VUES = { mobile: { largeur: 390, hauteur: 844, mobile: true }, ordinateur: { largeur: 1366, hauteur: 900, mobile: false } };
-const ONGLETS = ["voitures", "renting", "tco", "bornes", "guide", "infos"];
+const ONGLETS = ["voitures", "occasions", "renting", "tco", "bornes", "guide", "infos"];
 
 for (const [vue, dim] of Object.entries(VUES)) for (const langue of ["fr", "nl"]) {
   const nom = `${vue}-${langue}`; log("scénario", nom);
@@ -103,6 +103,8 @@ for (const [vue, dim] of Object.entries(VUES)) for (const langue of ["fr", "nl"]
   verif(res.netOffres.every(x => /\d/.test(x)), `${nom} : coût net absent du tableau des offres`);
   res.occasions = await P.js(`[document.querySelectorAll("#t-occasions tr").length, document.querySelectorAll("#grid-modeles .badge.occ").length]`);
   verif(res.occasions[0] >= 20 && res.occasions[1] > 5, `${nom} : programmes d'occasion absents (${res.occasions})`);
+  res.annonces = await P.js(`(async () => { onglet("occasions"); for (let i = 0; i < 40 && document.querySelectorAll("#t-occ-stock tr").length < 2; i++) await new Promise(r => setTimeout(r, 150)); return [document.querySelectorAll("#t-occ-stock tr").length, document.querySelectorAll("#t-occ-stock a[href^='http']").length]; })()`);
+  verif(res.annonces[0] > 50 && res.annonces[1] > 50, `${nom} : liste des occasions vide (${res.annonces})`);
   res.profils = await P.js(`document.querySelectorAll("#t-profils tr").length`);
   verif(res.profils === 6, `${nom} : tableau société / indépendant incomplet (${res.profils} lignes)`);
   res.indep = await P.js(`document.querySelectorAll("#gi-table tr").length`);
