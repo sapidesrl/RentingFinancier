@@ -705,3 +705,8 @@ L'onglet « Occasions » liste maintenant 2 207 voitures électriques d'occasion
 - **Financement bancaire** pour un indépendant ou une société : encadré dans l'onglet (Crelan EB-Lease « neuf ou d'occasion », Beobank, KBC Lease, Belfius Lease ; sur devis).
 - **Non relevés** : Volvo Selekt (liste non chargée au-delà de 23 fiches), Tesla, Porsche, Polestar, Ford (sites qui bloquent les robots), Mini (redirige vers le neuf), Kia (recherche d'occasions retirée du site), Alphabet (vente par des partenaires tiers), Athlon et Leasys (rien en Belgique).
 - Modules : `scripts/occasions_sources/` (ayvens, arval, kbc, renew, toyota, kia, spoticar). Toyota : requête de l'API appelée par la page (adresse lue dans la page). Arval : adresse de l'API lue dans `window.APP_CONFIG` de la page.
+
+## Occasions : rafraîchissement BMW et Spoticar – 01/12/2026 (18 h 45)
+
+- **BMW Premium Selection** : 770 voitures (773 à 16 h) ; 3 annonces retirées, aucune nouvelle, aucun prix modifié.
+- **Spoticar** : le site renvoie 403 à toutes les requêtes du relevé (protection anti-robots déclenchée), y compris pour les filtres par catégorie ; relevé arrêté. Les 109 voitures relevées à 16 h restent affichées.
