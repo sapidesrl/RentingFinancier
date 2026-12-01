@@ -596,3 +596,21 @@ Demande : relever les offres publiées par les sociétés de leasing connues en 
 - **KBC Autolease, Belfius Car Lease/Auto Lease, ING Lease, Crelan, Beobank** : aucun loyer publié par modèle, seulement des formules sur devis.
 - **D'Ieteren Lease** : pas de site d'offres propre ; ses loyers (renting financier et « Location Long Terme ») sont publiés sur les pages Business de VW, Audi, Škoda et Cupra, déjà dans le fichier.
 - **Toyota FS** : la liste des offres professionnelles (bZ4X 359 €, Urban Cruiser 309 €, C-HR+ 329 €, bZ4X Touring 409 €, « valable du 01.11.2026 au 30.11.2026 ») contredit les fiches (319, 319, 399, 499 €) et les mentions légales (renting financier, offre valable jusqu'au 31/07/2026). Rien n'est repris à cause de ces contradictions ; à relire à la mise à jour de décembre.
+
+## Mise à jour du 01/12/2026 (partielle)
+
+Archivage : `output/historique/2026-12-01/` (état au 30/11/2026).
+
+**Fait**
+- **Ayvens** (Business Lease, leasing opérationnel) : catalogue repris par l'API publique de la page (`sources/ayvens_business_ev_2026-12-01.tsv`, 1 814 versions électriques). 417 lignes (186 motorisations du classeur, 231 groupes hors classeur) au lieu de 406 ; 292 loyers ont changé depuis le 30/11 (fin des promotions de novembre pour l'essentiel). Ayvens ne publie pas de date de fin : `validite` est désormais vide (avant : « relevé le … », lu à tort comme date de fin) ; la date du relevé reste dans `remarque`.
+- **Audi** (Corporate Editions, Location Long Terme) : loyers inchangés (Q4 539 €, Q6 609 €, A6 Avant 635 €, A6 Sportback 629 €, e-tron GT 1 215 €), toujours sans durée, km ni validité publiés.
+
+**Pas encore mis à jour le 01/12 au matin** (les offres de novembre sont toujours affichées) :
+- **Volkswagen** : mêmes loyers (ID. Polo 219 € renting, 319 € LLT), mentions légales « du 01/11/2026 au 30/11/2026 ».
+- **BMW** : « Action valable du 01/09/2026 jusqu'au 30/11/2026 inclus ».
+- **Mercedes-Benz** : page Star Days encore datée du 14/09 au 31/10/2026.
+Ces offres restent dans le fichier avec leur validité d'origine : le site les marque expirées et les masque par défaut.
+
+**Interrompu** : l'extension Claude in Chrome s'est déconnectée pendant le tour des pages d'offres. Le domaine `fr.skoda.be` est refusé par l'extension (autorisation de site à donner). Reste à faire, de préférence dans quelques jours, quand les marques auront publié leurs offres de décembre : toutes les pages d'offres des marques, Arval, Alphabet, Leasys, les offres pro Toyota (contradictions de novembre) et la relecture de la liste Peugeot 2008.
+
+**Version néerlandaise** : les textes libres des données (remarques, conditions, formules d'entretien, paramètres fiscaux, régions, définitions TCO) sont maintenant traduits via `data/traductions_nl.json` (759 textes) ; les noms de versions le sont à l'affichage par des règles. Les citations « … » des sources restent dans leur langue.

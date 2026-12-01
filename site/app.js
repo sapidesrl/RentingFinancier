@@ -27,10 +27,22 @@ const TYPES = { renting_financier: "Renting financier", leasing_operationnel: "L
 const SRC = { liste_pdf: "Liste de prix PDF", configurateur: "Configurateur", page_modele: "Page modèle", page_offre: "Page d'offre", classeur: "Classeur (liste de prix BE)" };
 
 /* ---------------- Traduction (page /nl/) ---------------- */
+// Textes libres des données (remarques, conditions…) : traduits par le dictionnaire data/traductions_nl.json.
+// Seuls les champs d'affichage sont traduits (champs_donnees) : les clés (modèle, fournisseur, produit…) restent intactes.
+let DON = null;
+function traduireDonnees() {
+  if (!DON) return;
+  const t = (x, champs) => { for (const c of champs) { const v = x?.[c]; if (typeof v === "string" && DON.textes[v.trim()] != null) x[c] = DON.textes[v.trim()]; } };
+  for (const [jeu, champs] of Object.entries(DON.champs)) {
+    const d = jeu === "fiscalite" ? Object.values(S.fiscalite || {}) : S[jeu];
+    (Array.isArray(d) ? d : []).forEach(x => t(x, champs));
+  }
+}
 async function initI18n() {
   if (LANG !== "nl") return;
   let D; try { D = await fetch("data/i18n_nl.json", { cache: "no-cache" }).then(r => r.json()); } catch { return; }
   const T = D.textes || {}, regles = (D.regles || []).map(([a, b]) => [new RegExp(a, "g"), b]);
+  DON = { textes: D.donnees || {}, champs: D.champs_donnees || {} };
   const tr = s => {
     const t = s.replace(/\s+/g, " ").trim(); if (!t || !/[A-Za-zÀ-ÿ]{2}/.test(t)) return s;
     if (T[t] != null) return s.replace(s.trim(), T[t]);
@@ -44,7 +56,12 @@ async function initI18n() {
     for (const c of [...root.childNodes]) walk(c);
   };
   walk(document.body);
-  new MutationObserver(ms => { for (const m of ms) m.addedNodes.forEach(walk); }).observe(document.body, { childList: true, subtree: true });
+  new MutationObserver(ms => {
+    for (const m of ms) {
+      if (m.type === "attributes") { const v = m.target.getAttribute(m.attributeName); if (v) { const w = tr(v); if (w !== v) m.target.setAttribute(m.attributeName, w); } }
+      else m.addedNodes.forEach(walk);
+    }
+  }).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ["title", "placeholder", "aria-label"] });
   const lien = $("#lang-switch"); if (lien) lien.addEventListener("click", e => { e.preventDefault(); location.href = lien.href + location.hash; });
   // <base href="../"> : les ancres internes restent sur la page néerlandaise
   document.addEventListener("click", e => {
@@ -61,6 +78,7 @@ async function charger() {
   const get = n => fetch(`data/${n}.json`, { cache: "no-cache" }).then(r => r.json());
   [S.versions, S.offres, S.bornes, S.historique, S.meta] = await Promise.all(["versions", "offres", "bornes", "historique", "meta"].map(get));
   [S.entretien, S.organismes, S.fiscalite, S.tco, S.regions] = await Promise.all(["entretien", "organismes", "fiscalite", "tco", "regions"].map(n => get(n).catch(() => n === "fiscalite" ? {} : [])));
+  if (LANG === "nl") traduireDonnees();
   S.evolution = await get("evolution").catch(() => ({ modeles: {}, changements: { liste: [] }, releves: [] }));
   try { S.suivis = JSON.parse(localStorage.getItem("suivis") || "{}"); } catch { S.suivis = {}; }
   const dates = S.meta.dates_tarif || [];

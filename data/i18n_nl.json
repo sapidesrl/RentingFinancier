@@ -631,7 +631,7 @@
   "Champ": "Veld",
   "Chargeur embarqué AC": "Ingebouwde AC-lader",
   "Choisissez une voiture dans le calculateur TCO.": "Kies een wagen in de TCO-calculator.",
-  "Classeur (liste de prix BE)": "Classeur (Belgische prijslijst)",
+  "Classeur (liste de prix BE)": "Werkmap (Belgische prijslijst)",
   "Comparaison": "Vergelijking",
   "Comparaison des durées": "Vergelijking van de looptijden",
   "Conditions publiées": "Gepubliceerde voorwaarden",
@@ -725,7 +725,7 @@
   "Remb. employeur": "Terugbet. werkgever",
   "Renseignez la déductibilité et le taux d'ISOC ci-dessus pour obtenir le coût après impôt.": "Vul hierboven de aftrekbaarheid en het VenB-tarief in om de kost na belasting te krijgen.",
   "Renseignez la déductibilité et le taux d'impôt.": "Vul de aftrekbaarheid en het belastingtarief in.",
-  "Renting financier publié (même version du classeur)": "Gepubliceerde financiële renting (zelfde versie van de classeur)",
+  "Renting financier publié (même version du classeur)": "Gepubliceerde financiële renting (zelfde versie van de werkmap)",
   "Retirer": "Verwijderen",
   "Rien n'a été reconnu : saisissez les valeurs à la main.": "Niets herkend: voer de waarden handmatig in.",
   "Saisissez une": "Voer een",
@@ -1893,6 +1893,260 @@
   [
    "\\bvaleur du kWh non injecté",
    "waarde van de niet-geïnjecteerde kWh"
+  ],
+  [
+   "Nieuw du relevé van",
+   "Nieuw in de opname van"
+  ],
+  [
+   "\\bClasse ([A-Z]) électrique",
+   "$1-Klasse elektrisch"
+  ],
+  [
+   "Électrique",
+   "Elektrisch"
+  ],
+  [
+   "électrique",
+   "elektrisch"
+  ],
+  [
+   "(\\d) ch\\b(?!\\/)",
+   "$1 pk"
+  ],
+  [
+   "\\(à partir de\\)",
+   "(vanaf)"
+  ],
+  [
+   "(?<!« ?)(^|[\\s(])à partir de\\b",
+   "$1vanaf"
+  ],
+  [
+   "Version de base",
+   "Basisversie"
+  ],
+  [
+   "configuration de base",
+   "basisconfiguratie"
+  ],
+  [
+   "sans nom de finition",
+   "zonder naam van uitvoering"
+  ],
+  [
+   "\\(traction avant\\)",
+   "(voorwielaandrijving)"
+  ],
+  [
+   "(\\d) kWh brut\\b",
+   "$1 kWh bruto"
+  ],
+  [
+   "Grande Autonomie",
+   "Grote Actieradius"
+  ],
+  [
+   "Transmission Intégrale",
+   "Vierwielaandrijving"
+  ],
+  [
+   "\\bPropulsion\\b",
+   "Achterwielaandrijving"
+  ],
+  [
+   "version non précisée",
+   "versie niet vermeld"
+  ],
+  [
+   "prix d['’]appel",
+   "instapprijs"
+  ],
+  [
+   "PME et indépendants",
+   "kmo's en zelfstandigen"
+  ],
+  [
+   "onderhoud périodique",
+   "periodiek onderhoud"
+  ],
+  [
+   "pièces d['’]usure",
+   "slijtonderdelen"
+  ],
+  [
+   "btw non récupérable",
+   "niet-recupereerbare btw"
+  ],
+  [
+   "amortissement (€ [\\d.]+)\\/jaar sur (\\d+) jaar",
+   "afschrijving $1/jaar over $2 jaar"
+  ],
+  [
+   "« 4 % par défaut »",
+   "« standaard 4 % »"
+  ],
+  [
+   "^Autres éléments régionaux$",
+   "Andere regionale elementen"
+  ],
+  [
+   "^Réforme annoncée$",
+   "Aangekondigde hervorming"
+  ],
+  [
+   "ATN = valeur catalogue \\(incl\\. btw, options comprises, remises non déduites\\)",
+   "VAA = cataloguswaarde (incl. btw, opties inbegrepen, kortingen niet afgetrokken)"
+  ],
+  [
+   "\\(leasing opérationnel professionnel\\)",
+   "(professionele operationele leasing)"
+  ],
+  [
+   "^Leasing opérationnel",
+   "Operationele leasing"
+  ],
+  [
+   "leasing opérationnel",
+   "operationele leasing"
+  ],
+  [
+   "Leasing financier",
+   "Financiële leasing"
+  ],
+  [
+   "\\brenting financier\\b",
+   "financiële renting"
+  ],
+  [
+   "location longue durée sans aankoopoptie",
+   "langetermijnhuur zonder aankoopoptie"
+  ],
+  [
+   "\\bprofessionnels\\)",
+   "professionelen)"
+  ],
+  [
+   "véhicules de stock",
+   "stockwagens"
+  ],
+  [
+   "Prêt véhicule \\(pas de renting\\)",
+   "Autolening (geen renting)"
+  ],
+  [
+   "Plateformes en ligne indépendantes",
+   "Onafhankelijke onlineplatformen"
+  ],
+  [
+   "Leasing véhicule professionnel",
+   "Leasing van een bedrijfsvoertuig"
+  ],
+  [
+   " et operationele leasing",
+   " en operationele leasing"
+  ],
+  [
+   "\\(limitée tot (\\d+) kW ici\\)",
+   "(hier beperkt tot $1 kW)"
+  ],
+  [
+   "Borné entre (€\\s[\\d.]+) et (€\\s[\\d.]+)",
+   "Begrensd tussen $1 en $2"
+  ],
+  [
+   "\\bRenting financier\\b",
+   "Financiële renting"
+  ],
+  [
+   "société (€\\s[\\d.]+) · conducteur (€\\s[\\d.]+)",
+   "vennootschap $1 · bestuurder $2"
+  ],
+  [
+   "^Version française$",
+   "Franstalige versie"
+  ],
+  [
+   "Achterwielaandrijving \\(roues arrière\\)",
+   "Achterwielaandrijving"
+  ],
+  [
+   "offre publiée : ",
+   "gepubliceerd aanbod: "
+  ],
+  [
+   "\\((\\d+) mois\\)",
+   "($1 maanden)"
+  ],
+  [
+   "^Page de référence :",
+   "Referentiepagina:"
+  ],
+  [
+   "^Prix d['’]entrée incl\\. btw :",
+   "Instapprijs incl. btw:"
+  ],
+  [
+   "^Rédiger une demande de devis$",
+   "Een offerteaanvraag opstellen"
+  ],
+  [
+   ", et au plus 1\\/5 de la rémunération brute annuelle\\. Part variable carburant\\/laden non incluse\\.",
+   ", en hoogstens 1/5 van de jaarlijkse brutobezoldiging. Variabel deel brandstof/laden niet inbegrepen."
+  ],
+  [
+   "Crédit, Achat comptant\\)",
+   "Krediet, Contante aankoop)"
   ]
- ]
+ ],
+ "champs_donnees": {
+  "versions": [
+   "remarque"
+  ],
+  "offres": [
+   "remarque",
+   "validite"
+  ],
+  "bornes": [
+   "borne",
+   "inclus",
+   "installation_incluse",
+   "offre",
+   "raccordements",
+   "remarque",
+   "remboursement_employeur"
+  ],
+  "entretien": [
+   "inclus",
+   "modeles",
+   "remarque"
+  ],
+  "organismes": [
+   "conditions",
+   "contenu_entretien",
+   "entretien_possible",
+   "exemple_offre",
+   "prix_entretien",
+   "remarque",
+   "validite"
+  ],
+  "regions": [
+   "periode",
+   "regime_societe_leasing",
+   "remarque",
+   "unite",
+   "valeur"
+  ],
+  "tco": [
+   "contenu",
+   "libelle",
+   "remarque"
+  ],
+  "fiscalite": [
+   "libelle",
+   "periode",
+   "remarque",
+   "unite"
+  ]
+ }
 }

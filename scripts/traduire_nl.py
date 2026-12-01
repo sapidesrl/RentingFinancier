@@ -7,7 +7,13 @@ Dictionnaire : data/i18n_nl.json
 Le dictionnaire est aussi copié dans site/data/i18n_nl.json : app.js l'utilise pour traduire
 les textes générés quand la page est en néerlandais. Les textes fixes sans traduction sont
 listés dans output/i18n_manquants.md.
+
+Données (remarques, conditions, contenu des formules…) : data/traductions_nl.json (français exact → néerlandais),
+pour les champs listés dans "champs_donnees" de data/i18n_nl.json. Seules les traductions utilisées par les
+données actuelles sont copiées dans site/data/i18n_nl.json. Les textes sans traduction sont écrits dans
+output/i18n_donnees_manquantes.json (à compléter puis à fusionner : python3 scripts/traduire_nl.py --fusionner).
 """
+import sys
 import html as htmlmod
 import json
 import re
@@ -15,6 +21,37 @@ from pathlib import Path
 
 RACINE = Path(__file__).resolve().parent.parent
 ATTRS = ("placeholder", "title", "aria-label")
+
+
+FICHIER_DONNEES = RACINE / "data" / "traductions_nl.json"
+
+
+def textes_donnees(champs):
+    """Textes libres des données publiées (site/data) : (traductions utilisées, textes sans traduction)."""
+    tr = json.loads(FICHIER_DONNEES.read_text(encoding="utf-8")) if FICHIER_DONNEES.exists() else {}
+    vus = []
+    for jeu, cs in champs.items():
+        f = RACINE / "site" / "data" / f"{jeu}.json"
+        if not f.exists():
+            continue
+        d = json.loads(f.read_text(encoding="utf-8"))
+        for x in (d.values() if isinstance(d, dict) else d):
+            for c in cs:
+                v = x.get(c) if isinstance(x, dict) else None
+                if isinstance(v, str) and re.search(r"[A-Za-zÀ-ÿ]{3}", v) and not v.startswith("http"):
+                    vus.append(v.strip())
+    vus = sorted(set(vus))
+    return {v: tr[v] for v in vus if tr.get(v)}, [v for v in vus if not tr.get(v)]
+
+
+def fusionner():
+    """Ajoute à data/traductions_nl.json les traductions complétées dans output/i18n_donnees_manquantes.json."""
+    tr = json.loads(FICHIER_DONNEES.read_text(encoding="utf-8")) if FICHIER_DONNEES.exists() else {}
+    nouv = json.loads((RACINE / "output" / "i18n_donnees_manquantes.json").read_text(encoding="utf-8"))
+    ajout = {k: v.strip() for k, v in nouv.items() if v and v.strip()}
+    tr.update(ajout)
+    FICHIER_DONNEES.write_text(json.dumps(dict(sorted(tr.items())), ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"{len(ajout)} traduction(s) ajoutée(s) à {FICHIER_DONNEES.relative_to(RACINE)} ({len(tr)} au total)")
 
 
 def main():
@@ -69,11 +106,16 @@ def main():
     out.mkdir(exist_ok=True)
     (out / "index.html").write_text(html, encoding="utf-8")
     (RACINE / "site" / "data").mkdir(exist_ok=True)
-    (RACINE / "site" / "data" / "i18n_nl.json").write_text(json.dumps({"textes": T, "regles": d["regles"]}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    donnees, manq_d = textes_donnees(d.get("champs_donnees", {}))
+    (RACINE / "site" / "data" / "i18n_nl.json").write_text(json.dumps({"textes": T, "regles": d["regles"], "champs_donnees": d.get("champs_donnees", {}), "donnees": donnees}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    (RACINE / "output" / "i18n_donnees_manquantes.json").write_text(json.dumps({x: "" for x in manq_d}, ensure_ascii=False, indent=1), encoding="utf-8")
+    print(f"données : {len(donnees)} texte(s) traduit(s), {len(manq_d)} sans traduction (output/i18n_donnees_manquantes.json)")
     m = sorted(set(manquants))
     (RACINE / "output" / "i18n_manquants.md").write_text("# Textes fixes sans traduction néerlandaise\n\n" + "\n".join(f"- {x}" for x in m) + "\n", encoding="utf-8")
     print(f"site/nl/index.html : {len(m)} texte(s) fixe(s) sans traduction (output/i18n_manquants.md)")
 
 
 if __name__ == "__main__":
+    if "--fusionner" in sys.argv:
+        fusionner()
     main()

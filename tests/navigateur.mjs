@@ -147,7 +147,7 @@ for (const [vue, dim] of Object.entries(VUES)) for (const langue of ["fr", "nl"]
     return { ko: Math.round((n.transferSize + r.reduce((a, x) => a + (x.transferSize || x.encodedBodySize || 0), 0)) / 1024), dcl: Math.round(n.domContentLoadedEventEnd), charge: Math.round(n.loadEventEnd) }; })()`);
   verif(res.perf.ko < 6000, `${nom} : page trop lourde (${res.perf.ko} ko)`);
   if (langue === "nl") {
-    const fr = await P.js(`(() => { const t = document.querySelector("main").innerText; return ["Rechercher un modèle", "Coût net/mois", "Masquer les offres expirées", "Votre profil fiscal", "Lieu de travail fixe"].filter(x => t.includes(x)); })()`);
+    const fr = await P.js(`(() => { const t = document.querySelector("main").innerText; return ["Rechercher un modèle", "Coût net/mois", "Masquer les offres expirées", "Votre profil fiscal", "Lieu de travail fixe", "Électrique", "Version de base", "(à partir de)", "Classe C électrique", "TVA non récupérable"].filter(x => t.includes(x)); })()`);
     verif(fr.length === 0, `${nom} : textes français restés sur la page néerlandaise : ${fr.join(" | ")}`);
   }
   res.erreurs = P.erreurs.filter(e => !/net::ERR_BLOCKED_BY_CLIENT|Failed to load resource/.test(e));

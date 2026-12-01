@@ -1,6 +1,6 @@
 // Service worker : le site reste consultable hors ligne (dernière version vue).
 // Stratégie « réseau d'abord » : en ligne, tout est rechargé normalement ; sans réseau, la copie en cache est servie.
-const CACHE = "renting-ve-v1";
+const CACHE = "renting-ve-v2";
 const BASE = [
   "./", "index.html", "nl/", "nl/index.html", "style.css", "app.js", "icon.svg", "manifest.webmanifest",
   ...["versions", "offres", "bornes", "historique", "meta", "entretien", "organismes", "fiscalite", "tco", "regions", "evolution", "i18n_nl"].map(n => `data/${n}.json`),

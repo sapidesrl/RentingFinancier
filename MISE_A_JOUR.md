@@ -120,7 +120,10 @@ Le site prend automatiquement, pour chaque paramètre annuel, la clé `…_AAAA`
 
 - `site/nl/index.html` est **généré** par `scripts/traduire_nl.py` (appelé par `build_site.py`) à partir de `site/index.html` et du dictionnaire `data/i18n_nl.json` : ne pas l'éditer à la main.
 - Après une modification de texte dans `site/index.html`, lancer `python3 scripts/build_site.py` : les textes fixes sans traduction sont listés dans `output/i18n_manquants.md`. Ajoutez-les dans `data/i18n_nl.json` → `textes`.
-- Les textes générés par `app.js` sont traduits à l'affichage : correspondance exacte dans `textes`, sinon les règles `regles` (expressions régulières JavaScript, appliquées dans l'ordre). Les données (noms de versions, remarques des sources) restent dans la langue de la source.
+- Les textes générés par `app.js` sont traduits à l'affichage : correspondance exacte dans `textes`, sinon les règles `regles` (expressions régulières JavaScript, appliquées dans l'ordre). Les noms de versions (« Électrique 136 ch », « Version de base »…) sont traduits par ces règles, à l'affichage seulement : ils servent de clés à l'historique des prix.
+- **Données** (remarques, conditions, contenu des formules, libellés fiscaux…) : dictionnaire `data/traductions_nl.json` (texte français exact → néerlandais), pour les champs listés dans `champs_donnees` de `data/i18n_nl.json`. Les citations entre « » restent dans la langue de la source.
+- **À chaque mise à jour**, après `maj_prix.py publier` : `output/i18n_donnees_manquantes.json` liste les nouveaux textes sans traduction (`{"texte": ""}`). Complétez les valeurs (en reprenant la terminologie du dictionnaire), puis `python3 scripts/traduire_nl.py --fusionner` et relancez `python3 scripts/build_site.py`. Un texte non traduit s'affiche en français sur la page néerlandaise.
+- Le test `node tests/navigateur.mjs` échoue si des textes français connus (« Électrique », « Version de base », « TVA non récupérable »…) restent sur la page néerlandaise.
 
 ## 14. Dossier de décision, calculateurs du guide
 
