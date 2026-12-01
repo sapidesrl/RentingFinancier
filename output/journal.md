@@ -723,3 +723,4 @@ Ces programmes ne publient pas de renting financier sur occasion : financement b
 Toujours non relevés : Ford (page vide), Mini (redirige vers le neuf), Kia (recherche retirée), Bravoauto (domaine non autorisé dans l'extension), Spoticar au-delà de 109 voitures (blocage « Access Denied »).
 
 Total de l'onglet Occasions : 2 701 voitures électriques.
+- **Bravoauto** (réseau d'occasions d'Inchcape, vers lequel renvoie bydauto.be ; domaine autorisé ensuite) : 31 électriques (16 BYD, 14 Lexus, 1 Toyota), filtre `fuel_type=ELECTRIQUE`. Mensualité affichée = crédit Alpha Credit pour particuliers, non reprise. Certaines Lexus RZ peuvent aussi figurer dans Lexus Select. Total : 2 732 voitures.
