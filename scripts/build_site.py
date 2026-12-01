@@ -40,8 +40,10 @@ def num(v, dec=2):
 
 
 def derniere_date(txt):
-    """Renvoie la dernière date jj/mm/aaaa d'un texte au format ISO, ou None."""
-    dates = re.findall(r"(\d{2})/(\d{2})/(\d{4})", txt or "")
+    """Renvoie la dernière date jj/mm/aaaa d'un texte au format ISO, ou None.
+    Une date de relevé (« relevé le … », « consultée le … ») n'est pas une date de fin : elle est ignorée."""
+    txt = re.sub(r"(relevée?|consultée?|lue?) le \d{2}/\d{2}/\d{4}", "", txt or "")
+    dates = re.findall(r"(\d{2})/(\d{2})/(\d{4})", txt)
     if not dates:
         return None
     j, m, a = dates[-1]

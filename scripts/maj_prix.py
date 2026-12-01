@@ -46,7 +46,8 @@ def num(v):
 
 
 def fin_validite(txt):
-    d = re.findall(r"(\d{2})/(\d{2})/(\d{4})", txt or "")
+    txt = re.sub(r"(relevée?|consultée?|lue?) le \d{2}/\d{2}/\d{4}", "", txt or "")  # date de relevé, pas de fin
+    d = re.findall(r"(\d{2})/(\d{2})/(\d{4})", txt)
     return date(int(d[-1][2]), int(d[-1][1]), int(d[-1][0])) if d else None
 
 

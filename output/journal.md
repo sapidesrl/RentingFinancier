@@ -614,3 +614,34 @@ Ces offres restent dans le fichier avec leur validité d'origine : le site les m
 **Interrompu** : l'extension Claude in Chrome s'est déconnectée pendant le tour des pages d'offres. Le domaine `fr.skoda.be` est refusé par l'extension (autorisation de site à donner). Reste à faire, de préférence dans quelques jours, quand les marques auront publié leurs offres de décembre : toutes les pages d'offres des marques, Arval, Alphabet, Leasys, les offres pro Toyota (contradictions de novembre) et la relecture de la liste Peugeot 2008.
 
 **Version néerlandaise** : les textes libres des données (remarques, conditions, formules d'entretien, paramètres fiscaux, régions, définitions TCO) sont maintenant traduits via `data/traductions_nl.json` (759 textes) ; les noms de versions le sont à l'affichage par des règles. Les citations « … » des sources restent dans leur langue.
+
+## Mise à jour du 01/12/2026 – suite (après-midi)
+
+Plusieurs marques ont ouvert leurs **conditions Salon** (Brussels Motor Show) dès le 1er décembre.
+
+| Marque | Résultat | Validité | Source |
+|---|---|---|---|
+| **BMW** | 22 offres de renting financier (i3, i5 Berline et Touring, i7, iX1, iX2, iX3, iX4, iX5), 60 mois, 75 000 km max, entretien et réparation inclus ; remplacent les 18 offres « Offres Exclusives » expirées le 30/11 | 01/12/2026 – 31/01/2027 | `bmw.be/fr/Shop-Online/conditions-salon-2027-professional.html` |
+| **Mercedes-Benz** | 9 offres de renting financier (GLA 339 €, C 200 359 €, GLC 449 €, CLA 349 €, CLA SB 359 €, GLB 369 €, EQS 729 €, AMG GT 53 4 portes 929 €, AMG GT 53 SUV 919 €), 60 mois, loyer prépayé 25 % + TVA, offre d'achat 35 % + TVA, loyer financier seul ; remplacent les offres Star Days (expirées le 31/10). Acompte = 25 % du prix action (calculé) ; km non précisé. La C 200 electric n'est pas dans le classeur | 01/12/2026 – 01/02/2027 | `mercedes-benz.be/fr/passengercars/campaigns/bms-2027/professional.html` |
+| **Mini** | 10 offres de renting financier (Cooper E/SE/JCW, Aceman E/SE/JCW, Countryman E/SE ALL4/Untamed), 60 mois, 75 000 km max, entretien et réparation inclus (mention vérifiée sur chaque offre) ; Cooper E 249 € au lieu de 260 € | 01/12/2026 – 28/02/2027 | pages « offers » de chaque modèle |
+| **Renault** | 9 offres reconduites à l'identique | 01/12/2026 – 31/12/2026 | `offres.renault.be/vehicules-de-societe/…` |
+| **Polestar** | Polestar Lease : loyers inchangés (2 : 469 €, 3 : 669 €, 4 SUV : 499 €, 4 Coupé : 535 €) | P2 jusqu'au 10/12/2026 ; P3 et P4 jusqu'au 31/12/2026 | pages Business |
+| **Nissan** | Leaf : 219 €, acompte 36 % (38 % en novembre) ; Micra : plus d'offre de renting (seulement une offre particuliers) | Leaf 01/12/2026 – 31/01/2027 | fiches modèle |
+| **Toyota** | 4 offres de renting financier ajoutées (bZ4X 359 €, Urban Cruiser 309 €, C-HR+ 329 €, bZ4X Touring 409 €) : la liste et les fiches concordent désormais. Réserve : les mentions légales des fiches indiquent toujours « valable jusqu'au 31/07/2026 » ; la validité retenue est celle de la liste (signalé dans `remarque`) | 01/12/2026 – 31/12/2026 | `fr.toyota.be/professionnels/vehicules/offres-pro` |
+| **Arval** | Liste inchangée (Autumn Deals Mercedes jusqu'au 18/12, véhicules de stock) | — | |
+| **Alphabet** | Black Friday inchangé (jusqu'au 06/12) | — | |
+| **Leasys** | Premiers loyers identiques (T03 259 €, B03X 388 €), validité toujours non affichée | — | |
+| **Peugeot (prix)** | Liste 2008 « Tarif applicable au 1/12/2026 » (`sources/peugeot_2008_2026-11-30.pdf`) : e-2008 Style 40 920 € (+170), Business 41 740 € (+190), Allure Plus 43 180 € (+330), GT Plus 45 280 € (+330) TVAC ; HTVA lus dans la liste. Les autres listes Peugeot n'ont pas changé (contrôle des en-têtes dans Chrome) | | |
+
+**Toujours aux conditions de novembre (relu le 01/12)** : Volkswagen (mentions « du 01/11/2026 au 30/11/2026 », y compris via `offers.volkswagen.be`), Peugeot (offres « du 01-11-2026 au 30-11-2026 »), BYD (« du 01/11/2026 au 31/11/2026 »), Ford (« jusqu'au 31/10/2026 »), Audi (sans date).
+
+**Non relus** :
+- Kia : la page des offres pro affiche « Nous mettons actuellement les prix promotionnels de nos modèles à jour ».
+- Fiat : page figée (rendu bloqué) ; Citroën, Jeep, Alfa Romeo, DS non ouverts (même financier que Peugeot, pas encore à jour chez Peugeot).
+- Domaines refusés par l'extension Chrome : `opel.be`, `offres.dacia.be`, `cross.skoda-auto.com` (redirection de `fr.skoda.be`).
+- Tesla : pas de date de validité ; le configurateur demanderait un reparamétrage par version.
+- Cupra (jusqu'au 07/12) et Leapmotor (jusqu'au 31/12) : encore valables.
+
+**Correction** : une date de relevé dans `validite` (« relevé le … », « liste consultée le … ») n'est plus lue comme une date de fin (`build_site.py`, `maj_prix.py`) ; les offres de stock Arval et les offres Leasys ne passent donc plus à tort en « expirées ».
+
+Listes de prix : `surveiller_listes.py --maj` exécuté ; aucune nouvelle liste Mercedes pour les électriques sur la page des tarifs.
