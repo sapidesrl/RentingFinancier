@@ -1140,7 +1140,6 @@
   ": leasing financier, ligne « véhicule d'occasion » incluse.": ": financiële leasing, lijn « véhicule d'occasion » inbegrepen.",
   ": renting financier pour du « matériel roulant avec plaque d'immatriculation, neuf ou d'occasion », valeur résiduelle supérieure à 16 %.": ": financiële renting voor « matériel roulant avec plaque d'immatriculation, neuf ou d'occasion », restwaarde hoger dan 16 %.",
   ": « le leasing sur du matériel d'occasion est possible », en général sur 2 à 3 ans.": ": « le leasing sur du matériel d'occasion est possible », doorgaans over 2 tot 3 jaar.",
-  "Annonces des programmes d'occasion officiels des marques (BMW Premium Selection, My Way, Mercedes-Benz Certified, Spoticar, Renew, Toyota, Kia, Nissan…) et des sociétés de leasing (Ayvens, Arval, KBC Autolease). Chaque ligne renvoie vers l'annonce. La colonne « Financement » indique ce que propose le vendeur : renting financier de son programme, location d'occasion (leasing opérationnel) ou vente seule. Une voiture vendue seule peut aussi être financée par une banque (voir l'encadré). Le stock change chaque jour : relevé du": "Advertenties van de officiële tweedehandsprogramma's van de merken (BMW Premium Selection, My Way, Mercedes-Benz Certified, Spoticar, Renew, Toyota, Kia, Nissan…) en van de leasingmaatschappijen (Ayvens, Arval, KBC Autolease). Elke lijn verwijst naar de advertentie. De kolom « Financiering » toont wat de verkoper aanbiedt: financiële renting van zijn programma, tweedehandshuur (operationele leasing) of enkel verkoop. Een wagen die enkel verkocht wordt, kan ook via een bank gefinancierd worden (zie het kader). De voorraad verandert dagelijks: opname van",
   "Belfius Lease": "Belfius Lease",
   "Beobank": "Beobank",
   "Crelan (EB-Lease)": "Crelan (EB-Lease)",
@@ -1162,7 +1161,8 @@
   "Renting financier (à confirmer)": "Financiële renting (te bevestigen)",
   "Hors conditions du renting du programme": "Buiten de rentingvoorwaarden van het programma",
   "Location (leasing opérationnel)": "Huur (operationele leasing)",
-  "Vente": "Verkoop"
+  "Vente": "Verkoop",
+  "Annonces des programmes d'occasion officiels des marques (BMW Premium Selection, My Way, Mercedes-Benz Certified, Volvo Selekt, Porsche, Polestar, Tesla, Spoticar, Renew, Toyota, Nissan…) et des sociétés de leasing (Ayvens, Arval, KBC Autolease). Chaque ligne renvoie vers l'annonce. La colonne « Financement » indique ce que propose le vendeur : renting financier de son programme, location d'occasion (leasing opérationnel) ou vente seule. Une voiture vendue seule peut aussi être financée par une banque (voir l'encadré). Le stock change chaque jour : relevé du": "Advertenties van de officiële tweedehandsprogramma's van de merken (BMW Premium Selection, My Way, Mercedes-Benz Certified, Volvo Selekt, Porsche, Polestar, Tesla, Spoticar, Renew, Toyota, Nissan…) en van de leasingmaatschappijen (Ayvens, Arval, KBC Autolease). Elke lijn verwijst naar de advertentie. De kolom « Financiering » toont wat de verkoper aanbiedt: financiële renting van zijn programma, tweedehandshuur (operationele leasing) of enkel verkoop. Een wagen die enkel verkocht wordt, kan ook via een bank gefinancierd worden (zie het kader). De voorraad verandert dagelijks: opname van"
  },
  "regles": [
   [

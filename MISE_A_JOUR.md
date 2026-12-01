@@ -79,7 +79,9 @@ Le push déclenche le workflow GitHub Pages (`.github/workflows/pages.yml`), qui
 
 Liste des voitures électriques d'occasion des programmes officiels des marques (BMW Premium Selection, My Way, Mercedes-Benz Certified, Nissan, Renew, Toyota / Lexus, Spoticar) et des sociétés de leasing (Ayvens 2life Lease, Arval AutoSelect Re-lease, KBC Autolease), avec un lien vers chaque annonce. Le stock change chaque jour : rafraîchissez aussi souvent que vous le souhaitez.
 
-Non relevés (le site bloque les robots ou ne charge pas la liste) : Volvo Selekt, Tesla, Porsche Approved, Polestar Pre-owned, Ford Approved, Mini (redirige vers le stock neuf), Kia (recherche retirée). Spoticar : le site ne sert que 10 pages par recherche et bloque après une trentaine de requêtes (109 voitures sur 405 le 01/12/2026) : relevé partiel dans Chrome.
+Relevés dans Chrome (sites qui bloquent les robots ; 10 à 20 s entre deux pages, voir l'en-tête de chaque module dans scripts/occasions_sources/) : BMW, Tesla (tesla.py), Polestar (polestar.py), Porsche Finder (porsche.py), Volvo Selekt (volvo.py), Spoticar (spoticar.py). Le fichier brut va dans sources/occasions/<source>_<AAAA-MM-JJ>.json, puis `python3 scripts/occasions_stock.py --sans-web`.
+
+Non relevés : Ford Approved (page vide), Mini (redirige vers le stock neuf), Kia (recherche retirée), Bravoauto (réseau Inchcape/BYD : domaine non autorisé dans l'extension). Spoticar : 10 pages maximum par recherche et blocage (« Access Denied ») après une trentaine de requêtes rapides : relevé partiel (109 voitures sur 405 le 01/12/2026) ; à refaire lentement, une page toutes les 20 à 30 s, découpé par catégorie.
 
 ```bash
 python3 scripts/occasions_stock.py      # relève My Way, Mercedes, Nissan, Ayvens, Arval, KBC, Renew, Toyota/Lexus (≈ 3 minutes) -> data/occasions_stock.csv

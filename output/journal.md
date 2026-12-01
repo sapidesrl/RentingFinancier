@@ -710,3 +710,16 @@ L'onglet « Occasions » liste maintenant 2 207 voitures électriques d'occasion
 
 - **BMW Premium Selection** : 770 voitures (773 à 16 h) ; 3 annonces retirées, aucune nouvelle, aucun prix modifié.
 - **Spoticar** : le site renvoie 403 à toutes les requêtes du relevé (protection anti-robots déclenchée), y compris pour les filtres par catégorie ; relevé arrêté. Les 109 voitures relevées à 16 h restent affichées.
+
+## Occasions : Volvo, Porsche, Polestar, Tesla ajoutés – 01/12/2026 (soir)
+
+Relevés dans Chrome, une page toutes les 10 à 20 s (sites qui bloquent les robots) :
+- **Volvo Selekt** : 248 électriques (filtre `fuel=Electric`, 11 pages) ; financement publié : crédit ballon ou classique seulement.
+- **Porsche Finder** : 164 électriques (84 Taycan, 69 Macan Electric, 11 Cayenne Electric), dont 110 Porsche Approved.
+- **Polestar Pre-owned** : 80 voitures (Polestar 2, 3, 4, 5) ; téléchargement bloqué par le site, lignes lues depuis la page.
+- **Tesla** (occasion certifiée) : 5 voitures ; prix comptant seulement.
+Ces programmes ne publient pas de renting financier sur occasion : financement bancaire possible (Crelan, Beobank, KBC Lease, Belfius Lease), sur devis.
+
+Toujours non relevés : Ford (page vide), Mini (redirige vers le neuf), Kia (recherche retirée), Bravoauto (domaine non autorisé dans l'extension), Spoticar au-delà de 109 voitures (blocage « Access Denied »).
+
+Total de l'onglet Occasions : 2 701 voitures électriques.
