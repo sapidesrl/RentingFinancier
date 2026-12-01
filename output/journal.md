@@ -684,3 +684,24 @@ Demande : vérifier si le programme d'occasion de BMW est compatible avec un ren
   La mensualité affichée par Mercedes est un crédit ballon pour particuliers : non reprise.
 - **Question : une occasion ancienne garde-t-elle les anciennes règles ?** Non. Art. 66, § 1er CIR 92 (Fisconetplus, version revenus 2027) : 100 % « s'il concerne un véhicule qui est acheté, pris en leasing ou en location avant le 1er janvier 2027 », 95 % en 2027 ; c'est la date d'acquisition par le contribuable qui compte, pas l'âge du véhicule. L'ATN reste calculé sur la valeur catalogue à neuf avec le coefficient d'âge. Régime de la marge : mention « Régime particulier – Biens d'occasion » (AR n° 53).
 - Refus : l'appel direct à l'API de audiapprovedplus.be (adresse déduite, non publiée par la page) a été bloqué par le mode automatique ; inutile, ces voitures sont dans My Way (label `audi_approved_plus`).
+
+## Occasions : toutes les électriques des programmes officiels et des sociétés de leasing – 01/12/2026
+
+L'onglet « Occasions » liste maintenant 2 207 voitures électriques d'occasion (lien vers chaque annonce) :
+
+| Source | Voitures | Financement proposé par le vendeur |
+|---|---|---|
+| My Way (D'Ieteren, dont Audi Approved :plus) | 803 | renting financier My Way (672 dans les conditions : < 30 mois, ≤ 75 000 km) |
+| BMW Premium Selection | 773 | renting financier BMW FS, sans limite publiée |
+| Mercedes-Benz Certified | 242 | renting pro, sans limite publiée |
+| Spoticar (Stellantis, Leapmotor…) | 109 sur 405 | vente (crédit) ; relevé partiel : 10 pages maximum par recherche, puis blocage |
+| Renew (Renault, Dacia, Alpine, multimarque) | 79 | vente |
+| Ayvens 2life Lease | 72 | location d'occasion, leasing opérationnel (loyer HTVA publié, 24 mois, 15 000 km/an) |
+| Arval AutoSelect Re-lease | 60 | location d'occasion, leasing opérationnel (36 mois, 10 000 km/an) |
+| Toyota Approved Used / Lexus Select | 39 / 7 | leasing financier Toyota FS (Toyota) / vente (Lexus) |
+| KBC Autolease | 19 | vente (crédit KBC) |
+| Nissan Intelligent Choice | 4 | renting si < 5 ans |
+
+- **Financement bancaire** pour un indépendant ou une société : encadré dans l'onglet (Crelan EB-Lease « neuf ou d'occasion », Beobank, KBC Lease, Belfius Lease ; sur devis).
+- **Non relevés** : Volvo Selekt (liste non chargée au-delà de 23 fiches), Tesla, Porsche, Polestar, Ford (sites qui bloquent les robots), Mini (redirige vers le neuf), Kia (recherche d'occasions retirée du site), Alphabet (vente par des partenaires tiers), Athlon et Leasys (rien en Belgique).
+- Modules : `scripts/occasions_sources/` (ayvens, arval, kbc, renew, toyota, kia, spoticar). Toyota : requête de l'API appelée par la page (adresse lue dans la page). Arval : adresse de l'API lue dans `window.APP_CONFIG` de la page.

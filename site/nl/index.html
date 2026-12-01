@@ -76,28 +76,39 @@
 
   <!-- ========== RENTING ========== -->
   <section id="tab-occasions" class="tab" hidden>
-    <h2>Elektrische tweedehandswagens in financiële renting</h2>
-    <p class="hint">Advertenties van de officiële tweedehandsprogramma's waar financiële renting aan professionals wordt aangeboden: BMW Premium Selection, My Way (D'Ieteren: Volkswagen, Audi Approved :plus, Cupra, Škoda…), Mercedes-Benz Certified en Nissan Intelligent Choice. Elke lijn verwijst naar de advertentie. « Mogelijk »: de wagen voldoet aan de door het programma gepubliceerde voorwaarden (leeftijd, kilometerstand); « Mogelijk (te bevestigen) »: het programma biedt renting aan zonder grenzen te publiceren. De huurprijs vraagt u aan de verkoper. De voorraad verandert dagelijks: opname van <span id="oc-date">—</span>.</p>
+    <h2>Elektrische tweedehandswagens</h2>
+    <p class="hint">Advertenties van de officiële tweedehandsprogramma's van de merken (BMW Premium Selection, My Way, Mercedes-Benz Certified, Spoticar, Renew, Toyota, Kia, Nissan…) en van de leasingmaatschappijen (Ayvens, Arval, KBC Autolease). Elke lijn verwijst naar de advertentie. De kolom « Financiering » toont wat de verkoper aanbiedt: financiële renting van zijn programma, tweedehandshuur (operationele leasing) of enkel verkoop. Een wagen die enkel verkocht wordt, kan ook via een bank gefinancierd worden (zie het kader). De voorraad verandert dagelijks: opname van <span id="oc-date">—</span>.</p>
     <div class="filters">
       <input type="search" id="oc-texte" placeholder="Zoek een model, een versie, een verkoper…" aria-label="Zoek een tweedehandswagen">
       <select id="oc-marque" aria-label="Merk"><option value="">Alle merken</option></select>
       <select id="oc-programme" aria-label="Programma"><option value="">Alle programma's</option></select>
+      <select id="oc-vendeur" aria-label="Type verkoper"><option value="">Merken en leasingmaatschappijen</option><option value="marque">Programma's van de merken</option><option value="leasing">Leasingmaatschappijen</option></select>
+      <select id="oc-fin" aria-label="Aangeboden financiering"><option value="">Alle financieringen</option><option value="renting">Financiële renting van het programma</option><option value="renting-ok">Financiële renting: gepubliceerde voorwaarden vervuld</option><option value="operationnel">Tweedehandshuur (operationele leasing)</option><option value="leasing_financier">Financiële leasing</option><option value="aucun">Enkel verkoop (bankfinanciering mogelijk)</option></select>
       <label>Max. prijs incl. btw <input type="number" id="oc-prix" step="1000" min="0" placeholder="ex. 40000"></label>
       <label>Max. km <input type="number" id="oc-km" step="5000" min="0" placeholder="ex. 50000"></label>
       <label>Ingeschreven sinds <input type="number" id="oc-annee" step="1" min="2010" max="2030" placeholder="ex. 2024"></label>
       <select id="oc-tri" aria-label="Sortering"><option value="prix">Sortering: prijs oplopend</option><option value="prix-desc">Sortering: prijs aflopend</option><option value="km">Sortering: kilometerstand</option><option value="recent">Sortering: meest recente</option></select>
-      <label class="chk"><input type="checkbox" id="oc-renting" checked> Renting mogelijk (gepubliceerde voorwaarden)</label>
       <label class="chk"><input type="checkbox" id="oc-tva"> Recupereerbare btw</label>
     </div>
     <p class="res" id="oc-res"></p>
     <div class="table-wrap"><table id="t-occ-stock" class="data"></table></div>
     <p><button class="btn ghost" id="oc-plus" hidden>Meer tonen</button></p>
+    <details class="legende" open><summary>Zelfstandige of vennootschap: een tweedehandswagen via een bank financieren</summary>
+      <p>Een tweedehandswagen gekocht bij een professional (concessiehouder, leasingmaatschappij) kan via een bank in financiële renting of leasing gefinancierd worden, op offerte, ook als de verkoper dat niet aanbiedt. De banken die dat publiceren:</p>
+      <ul>
+        <li><b>Crelan (EB-Lease)</b> : financiële renting voor « matériel roulant avec plaque d'immatriculation, neuf ou d'occasion », restwaarde hoger dan 16 %.</li>
+        <li><b>Beobank</b> : « le leasing sur du matériel d'occasion est possible », doorgaans over 2 tot 3 jaar.</li>
+        <li><b>KBC Lease</b> : financiële leasing van een wagen « zowel elektrisch, nieuw als tweedehands », vanaf 9 000 € excl. btw.</li>
+        <li><b>Belfius Lease</b> : financiële leasing, lijn « véhicule d'occasion » inbegrepen.</li>
+      </ul>
+      <p class="small">Bronnen en voorwaarden: tabblad Renting, deel « Elektrische tweedehandswagens in financiële renting ». Financiële renting veronderstelt een aankoopoptie hoger dan 15 %; daaronder is het financiële leasing (de wagen staat dan op de balans). Zelfstandige in eenmanszaak: enkel het beroepsmatige deel is aftrekbaar (gids, deel 13).</p>
+    </details>
     <details class="legende" open><summary>Behoudt een oudere tweedehandswagen de oude fiscale regels?</summary>
       <p><b>Nee.</b> Wat telt, is de datum waarop <i>uw vennootschap</i> de wagen koopt of de leasing of huur ondertekent, niet de leeftijd van de wagen. Artikel 66, § 1<sup>e</sup> WIB 92 brengt de aftrekbaarheid van een wagen zonder CO2-uitstoot op 100 % « als het een voertuig betreft dat gekocht, geleased of gehuurd wordt vóór 1<sup>e</sup> januari 2027 », en op 95 % in 2027 (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/01c1e19e-b79f-4a19-b79e-9d1b6a989c6f" target="_blank" rel="noopener">Fisconetplus, art. 66 WIB 92</a>). Een elektrische wagen uit 2021 die in 2027 in renting wordt genomen, volgt dus de regel van 2027.</p>
       <ul>
         <li><b>Voordeel van alle aard</b> : het blijft berekend op de cataloguswaarde <i>als nieuw</i>, maar daalt met de leeftijd van de wagen sinds de eerste inschrijving (leeftijdscoëfficiënt, zie de gids, deel 5). Dat is het fiscale voordeel dat eigen is aan een tweedehandswagen.</li>
         <li><b>Btw</b> : een tweedehandswagen verkocht onder de margeregeling draagt op de factuur de vermelding « Bijzondere regeling – Gebruikte goederen » (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/3c0ed875-dfd9-4dce-81fc-2fcd616a8f36" target="_blank" rel="noopener">koninklijk besluit nr. 53</a>). De advertenties vermelden of de btw recupereerbaar is; vraag bij financiële renting aan de verhuurder hoe de btw op de huurprijzen wordt gefactureerd.</li>
-        <li><b>Voorwaarden van de programma's</b> : My Way beperkt renting tot wagens jonger dan 30 maanden en met maximaal 75 000 km; Nissan tot wagens jonger dan 5 jaar. BMW en Mercedes-Benz publiceren geen leeftijdsgrens: de financier legt die geval per geval vast.</li>
+        <li><b>Voorwaarden van de programma's</b> : My Way beperkt renting tot wagens jonger dan 30 maanden en met maximaal 75 000 km; Nissan tot wagens jonger dan 5 jaar. BMW en Mercedes-Benz publiceren geen leeftijdsgrens: de financier legt die geval per geval vast. Ook banken leggen een maximumleeftijd op (BNP Paribas Fortis: 5 jaar op het einde van het contract, volgens een niet herlezen uittreksel).</li>
       </ul>
     </details>
   </section>
@@ -681,6 +692,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Gegevens: officiële Belgische websites van de constructeurs en leveranciers · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code en gegevens op GitHub</a>
 </footer>
-<script src="app.js?v=40"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>

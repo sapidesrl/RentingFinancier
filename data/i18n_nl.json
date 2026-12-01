@@ -1134,7 +1134,35 @@
   "1re immat.": "1e inschr.",
   "Km": "Km",
   "Vendeur": "Verkoper",
-  "Aucune voiture ne correspond aux filtres.": "Geen wagen voldoet aan de filters."
+  "Aucune voiture ne correspond aux filtres.": "Geen wagen voldoet aan de filters.",
+  ": My Way limite le renting aux voitures de moins de 30 mois et 75 000 km ; Nissan aux voitures de moins de 5 ans. BMW et Mercedes-Benz ne publient pas de limite d'âge : le financier la fixe au cas par cas. Les banques fixent aussi un âge maximal (BNP Paribas Fortis : 5 ans en fin de contrat, selon un extrait non relu).": ": My Way beperkt renting tot wagens jonger dan 30 maanden en met maximaal 75 000 km; Nissan tot wagens jonger dan 5 jaar. BMW en Mercedes-Benz publiceren geen leeftijdsgrens: de financier legt die geval per geval vast. Ook banken leggen een maximumleeftijd op (BNP Paribas Fortis: 5 jaar op het einde van het contract, volgens een niet herlezen uittreksel).",
+  ": leasing financier d'une voiture « zowel elektrisch, nieuw als tweedehands », à partir de 9 000 € HTVA.": ": financiële leasing van een wagen « zowel elektrisch, nieuw als tweedehands », vanaf 9 000 € excl. btw.",
+  ": leasing financier, ligne « véhicule d'occasion » incluse.": ": financiële leasing, lijn « véhicule d'occasion » inbegrepen.",
+  ": renting financier pour du « matériel roulant avec plaque d'immatriculation, neuf ou d'occasion », valeur résiduelle supérieure à 16 %.": ": financiële renting voor « matériel roulant avec plaque d'immatriculation, neuf ou d'occasion », restwaarde hoger dan 16 %.",
+  ": « le leasing sur du matériel d'occasion est possible », en général sur 2 à 3 ans.": ": « le leasing sur du matériel d'occasion est possible », doorgaans over 2 tot 3 jaar.",
+  "Annonces des programmes d'occasion officiels des marques (BMW Premium Selection, My Way, Mercedes-Benz Certified, Spoticar, Renew, Toyota, Kia, Nissan…) et des sociétés de leasing (Ayvens, Arval, KBC Autolease). Chaque ligne renvoie vers l'annonce. La colonne « Financement » indique ce que propose le vendeur : renting financier de son programme, location d'occasion (leasing opérationnel) ou vente seule. Une voiture vendue seule peut aussi être financée par une banque (voir l'encadré). Le stock change chaque jour : relevé du": "Advertenties van de officiële tweedehandsprogramma's van de merken (BMW Premium Selection, My Way, Mercedes-Benz Certified, Spoticar, Renew, Toyota, Kia, Nissan…) en van de leasingmaatschappijen (Ayvens, Arval, KBC Autolease). Elke lijn verwijst naar de advertentie. De kolom « Financiering » toont wat de verkoper aanbiedt: financiële renting van zijn programma, tweedehandshuur (operationele leasing) of enkel verkoop. Een wagen die enkel verkocht wordt, kan ook via een bank gefinancierd worden (zie het kader). De voorraad verandert dagelijks: opname van",
+  "Belfius Lease": "Belfius Lease",
+  "Beobank": "Beobank",
+  "Crelan (EB-Lease)": "Crelan (EB-Lease)",
+  "KBC Lease": "KBC Lease",
+  "Financement proposé": "Aangeboden financiering",
+  "Indépendant ou société : financer une occasion par une banque": "Zelfstandige of vennootschap: een tweedehandswagen via een bank financieren",
+  "Location d'occasion (leasing opérationnel)": "Tweedehandshuur (operationele leasing)",
+  "Marques et sociétés de leasing": "Merken en leasingmaatschappijen",
+  "Programmes des marques": "Programma's van de merken",
+  "Renting financier : conditions publiées respectées": "Financiële renting: gepubliceerde voorwaarden vervuld",
+  "Renting financier du programme": "Financiële renting van het programma",
+  "Sources et conditions : onglet Renting, section « Voitures électriques d'occasion en renting financier ». Le renting financier suppose une option d'achat supérieure à 15 % ; en dessous, c'est un leasing financier (la voiture est alors inscrite au bilan). Indépendant en personne physique : seule la part professionnelle est déductible (guide, section 13).": "Bronnen en voorwaarden: tabblad Renting, deel « Elektrische tweedehandswagens in financiële renting ». Financiële renting veronderstelt een aankoopoptie hoger dan 15 %; daaronder is het financiële leasing (de wagen staat dan op de balans). Zelfstandige in eenmanszaak: enkel het beroepsmatige deel is aftrekbaar (gids, deel 13).",
+  "Tout financement": "Alle financieringen",
+  "Type de vendeur": "Type verkoper",
+  "Une voiture d'occasion achetée chez un professionnel (concessionnaire, société de leasing) peut être financée en renting ou leasing financier par une banque, sur devis, même si le vendeur ne le propose pas. Les banques qui le publient :": "Een tweedehandswagen gekocht bij een professional (concessiehouder, leasingmaatschappij) kan via een bank in financiële renting of leasing gefinancierd worden, op offerte, ook als de verkoper dat niet aanbiedt. De banken die dat publiceren:",
+  "Vente seule (financement bancaire possible)": "Enkel verkoop (bankfinanciering mogelijk)",
+  "Voitures électriques d'occasion": "Elektrische tweedehandswagens",
+  "Renting financier possible": "Financiële renting mogelijk",
+  "Renting financier (à confirmer)": "Financiële renting (te bevestigen)",
+  "Hors conditions du renting du programme": "Buiten de rentingvoorwaarden van het programma",
+  "Location (leasing opérationnel)": "Huur (operationele leasing)",
+  "Vente": "Verkoop"
  },
  "regles": [
   [
@@ -2220,6 +2248,10 @@
   [
    "\\(véhicule de démonstration\\)",
    "(demowagen)"
+  ],
+  [
+   "€\\/mois HTVA$",
+   "€/maand excl. btw"
   ]
  ],
  "champs_donnees": {

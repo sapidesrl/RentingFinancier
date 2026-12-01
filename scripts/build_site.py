@@ -169,7 +169,7 @@ def main():
     occ_stock = []
     if (RACINE / "data" / "occasions_stock.csv").exists():
         for r in lire("data/occasions_stock.csv"):
-            occ_stock.append({**r, **{k: num(r[k]) for k in ("km", "prix_tvac", "prix_htva", "autonomie_km", "batterie_kwh", "kw", "garantie_mois")}})
+            occ_stock.append({**r, **{k: num(r[k]) for k in ("km", "prix_tvac", "prix_htva", "autonomie_km", "batterie_kwh", "kw", "garantie_mois", "loyer_mois")}})
 
     bornes = []
     for i, r in enumerate(lire("data/bornes.csv")):

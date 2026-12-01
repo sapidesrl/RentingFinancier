@@ -77,17 +77,19 @@ Le push déclenche le workflow GitHub Pages (`.github/workflows/pages.yml`), qui
 
 ## 6 ter. Annonces d'occasion (onglet « Occasions »)
 
-Liste des voitures électriques d'occasion des programmes où le renting financier est proposé (BMW Premium Selection, My Way, Mercedes-Benz Certified, Nissan Intelligent Choice), avec un lien vers chaque annonce. Le stock change chaque jour : rafraîchissez aussi souvent que vous le souhaitez.
+Liste des voitures électriques d'occasion des programmes officiels des marques (BMW Premium Selection, My Way, Mercedes-Benz Certified, Nissan, Renew, Toyota / Lexus, Spoticar) et des sociétés de leasing (Ayvens 2life Lease, Arval AutoSelect Re-lease, KBC Autolease), avec un lien vers chaque annonce. Le stock change chaque jour : rafraîchissez aussi souvent que vous le souhaitez.
+
+Non relevés (le site bloque les robots ou ne charge pas la liste) : Volvo Selekt, Tesla, Porsche Approved, Polestar Pre-owned, Ford Approved, Mini (redirige vers le stock neuf), Kia (recherche retirée). Spoticar : le site ne sert que 10 pages par recherche et bloque après une trentaine de requêtes (109 voitures sur 405 le 01/12/2026) : relevé partiel dans Chrome.
 
 ```bash
-python3 scripts/occasions_stock.py      # relève My Way, Mercedes-Benz Certified et Nissan (≈ 1 minute) -> data/occasions_stock.csv
+python3 scripts/occasions_stock.py      # relève My Way, Mercedes, Nissan, Ayvens, Arval, KBC, Renew, Toyota/Lexus (≈ 3 minutes) -> data/occasions_stock.csv
 python3 scripts/build_site.py           # régénère site/data/occasions_stock.json
 git add -A && git commit -m "Occasions : relevé du $(date +%d/%m/%Y)" && git push
 ```
 
 **BMW** : la recherche bmw.be ne se lit que dans un navigateur. Dans Claude Code avec Chrome : « @browser rafraîchis les occasions BMW (MISE_A_JOUR.md, section 6 ter) ». Ouvrir `https://www.bmw.be/fr-be/sl/vehiclefinder_uc/results?filters=%257B%2522ENGINE_VARIANT%2522%253A%255B%2522ELECTRIC%2522%255D%257D`, charger toutes les voitures avec « Montrer plus », exécuter `scripts/occasions_bmw.js` dans la page : il télécharge `bmw_<date>.json`, à placer dans `sources/occasions/`, puis relancer `python3 scripts/occasions_stock.py --sans-web` (ou sans option pour tout rafraîchir).
 
-Colonne `renting` : `oui` = la voiture respecte les conditions publiées (My Way : moins de 30 mois et 75 000 km ; Nissan : moins de 5 ans) ; `programme` = le programme propose le renting sans publier de limite (BMW, Mercedes-Benz) ; `non` = hors conditions.
+Colonne `renting` : `oui` = renting financier du programme, conditions publiées respectées (My Way : moins de 30 mois et 75 000 km ; Nissan : moins de 5 ans) ; `programme` = renting proposé sans limite publiée (BMW, Mercedes-Benz) ; `non` = hors conditions ; `leasing_financier` (Toyota) ; `operationnel` = location d'occasion tout compris (Ayvens, Arval) ; `aucun` = vente seule (financement bancaire possible sur devis : Crelan, Beobank, KBC Lease, Belfius Lease).
 
 ## 7. Images et pages de référence
 

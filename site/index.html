@@ -75,28 +75,39 @@
 
   <!-- ========== RENTING ========== -->
   <section id="tab-occasions" class="tab" hidden>
-    <h2>Voitures électriques d'occasion en renting financier</h2>
-    <p class="hint">Annonces des programmes d'occasion officiels où le renting financier est proposé aux professionnels : BMW Premium Selection, My Way (D'Ieteren : Volkswagen, Audi Approved :plus, Cupra, Škoda…), Mercedes-Benz Certified et Nissan Intelligent Choice. Chaque ligne renvoie vers l'annonce. « Possible » : la voiture respecte les conditions publiées par le programme (âge, kilométrage) ; « Possible (à confirmer) » : le programme propose le renting sans publier de limite. Le loyer se demande au vendeur. Le stock change chaque jour : relevé du <span id="oc-date">—</span>.</p>
+    <h2>Voitures électriques d'occasion</h2>
+    <p class="hint">Annonces des programmes d'occasion officiels des marques (BMW Premium Selection, My Way, Mercedes-Benz Certified, Spoticar, Renew, Toyota, Kia, Nissan…) et des sociétés de leasing (Ayvens, Arval, KBC Autolease). Chaque ligne renvoie vers l'annonce. La colonne « Financement » indique ce que propose le vendeur : renting financier de son programme, location d'occasion (leasing opérationnel) ou vente seule. Une voiture vendue seule peut aussi être financée par une banque (voir l'encadré). Le stock change chaque jour : relevé du <span id="oc-date">—</span>.</p>
     <div class="filters">
       <input type="search" id="oc-texte" placeholder="Rechercher un modèle, une version, un vendeur…" aria-label="Rechercher une occasion">
       <select id="oc-marque" aria-label="Marque"><option value="">Toutes les marques</option></select>
       <select id="oc-programme" aria-label="Programme"><option value="">Tous les programmes</option></select>
+      <select id="oc-vendeur" aria-label="Type de vendeur"><option value="">Marques et sociétés de leasing</option><option value="marque">Programmes des marques</option><option value="leasing">Sociétés de leasing</option></select>
+      <select id="oc-fin" aria-label="Financement proposé"><option value="">Tout financement</option><option value="renting">Renting financier du programme</option><option value="renting-ok">Renting financier : conditions publiées respectées</option><option value="operationnel">Location d'occasion (leasing opérationnel)</option><option value="leasing_financier">Leasing financier</option><option value="aucun">Vente seule (financement bancaire possible)</option></select>
       <label>Prix max TVAC <input type="number" id="oc-prix" step="1000" min="0" placeholder="ex. 40000"></label>
       <label>Km max <input type="number" id="oc-km" step="5000" min="0" placeholder="ex. 50000"></label>
       <label>Immatriculée depuis <input type="number" id="oc-annee" step="1" min="2010" max="2030" placeholder="ex. 2024"></label>
       <select id="oc-tri" aria-label="Tri"><option value="prix">Tri : prix croissant</option><option value="prix-desc">Tri : prix décroissant</option><option value="km">Tri : kilométrage</option><option value="recent">Tri : plus récentes</option></select>
-      <label class="chk"><input type="checkbox" id="oc-renting" checked> Renting possible (conditions publiées)</label>
       <label class="chk"><input type="checkbox" id="oc-tva"> TVA récupérable</label>
     </div>
     <p class="res" id="oc-res"></p>
     <div class="table-wrap"><table id="t-occ-stock" class="data"></table></div>
     <p><button class="btn ghost" id="oc-plus" hidden>Afficher plus</button></p>
+    <details class="legende" open><summary>Indépendant ou société : financer une occasion par une banque</summary>
+      <p>Une voiture d'occasion achetée chez un professionnel (concessionnaire, société de leasing) peut être financée en renting ou leasing financier par une banque, sur devis, même si le vendeur ne le propose pas. Les banques qui le publient :</p>
+      <ul>
+        <li><b>Crelan (EB-Lease)</b> : renting financier pour du « matériel roulant avec plaque d'immatriculation, neuf ou d'occasion », valeur résiduelle supérieure à 16 %.</li>
+        <li><b>Beobank</b> : « le leasing sur du matériel d'occasion est possible », en général sur 2 à 3 ans.</li>
+        <li><b>KBC Lease</b> : leasing financier d'une voiture « zowel elektrisch, nieuw als tweedehands », à partir de 9 000 € HTVA.</li>
+        <li><b>Belfius Lease</b> : leasing financier, ligne « véhicule d'occasion » incluse.</li>
+      </ul>
+      <p class="small">Sources et conditions : onglet Renting, section « Voitures électriques d'occasion en renting financier ». Le renting financier suppose une option d'achat supérieure à 15 % ; en dessous, c'est un leasing financier (la voiture est alors inscrite au bilan). Indépendant en personne physique : seule la part professionnelle est déductible (guide, section 13).</p>
+    </details>
     <details class="legende" open><summary>Une occasion ancienne garde-t-elle les anciennes règles fiscales ?</summary>
       <p><b>Non.</b> Ce qui compte, c'est la date à laquelle <i>votre société</i> achète la voiture ou signe le leasing ou la location, pas l'âge de la voiture. L'article 66, § 1<sup>er</sup> CIR 92 porte la déductibilité d'une voiture sans émission de CO2 à 100 % « s'il concerne un véhicule qui est acheté, pris en leasing ou en location avant le 1<sup>er</sup> janvier 2027 », et à 95 % en 2027 (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/01c1e19e-b79f-4a19-b79e-9d1b6a989c6f" target="_blank" rel="noopener">Fisconetplus, art. 66 CIR 92</a>). Une électrique de 2021 prise en renting en 2027 suit donc la règle de 2027.</p>
       <ul>
         <li><b>Avantage de toute nature</b> : il reste calculé sur la valeur catalogue <i>à neuf</i>, mais diminue avec l'âge de la voiture depuis sa première immatriculation (coefficient d'âge, voir le guide, section 5). C'est l'avantage fiscal propre à une occasion.</li>
         <li><b>TVA</b> : une occasion vendue sous le régime de la marge porte la mention « Régime particulier – Biens d'occasion » sur la facture (<a href="https://www.minfin.fgov.be/myminfin-web/pages/public/fisconet/document/3c0ed875-dfd9-4dce-81fc-2fcd616a8f36" target="_blank" rel="noopener">arrêté royal n° 53</a>). Les annonces indiquent si la TVA est récupérable ; en renting financier, demandez au loueur comment la TVA est facturée sur les loyers.</li>
-        <li><b>Conditions des programmes</b> : My Way limite le renting aux voitures de moins de 30 mois et 75 000 km ; Nissan aux voitures de moins de 5 ans. BMW et Mercedes-Benz ne publient pas de limite d'âge : le financier la fixe au cas par cas.</li>
+        <li><b>Conditions des programmes</b> : My Way limite le renting aux voitures de moins de 30 mois et 75 000 km ; Nissan aux voitures de moins de 5 ans. BMW et Mercedes-Benz ne publient pas de limite d'âge : le financier la fixe au cas par cas. Les banques fixent aussi un âge maximal (BNP Paribas Fortis : 5 ans en fin de contrat, selon un extrait non relu).</li>
       </ul>
     </details>
   </section>
@@ -680,6 +691,6 @@
 <footer class="wrap foot">
   <span id="meta-pied" class="notr"></span><br>Données : sites officiels belges des constructeurs et fournisseurs · <a href="https://github.com/sapidesrl/RentingFinancier" target="_blank" rel="noopener">Code et données sur GitHub</a>
 </footer>
-<script src="app.js?v=40"></script>
+<script src="app.js?v=41"></script>
 </body>
 </html>

@@ -1,4 +1,4 @@
-"""Voitures électriques d'occasion des programmes officiels où le renting financier est possible.
+"""Voitures électriques d'occasion : programmes officiels des marques et sociétés de leasing (onglet « Occasions »).
 
 Usage :
   python3 scripts/occasions_stock.py            # relève My Way, Mercedes-Benz Certified et Nissan, importe le dernier relevé BMW
@@ -14,6 +14,10 @@ Sources (pages publiques des programmes, mêmes requêtes que la page elle-même
 - Nissan Intelligent Choice : liste usedcars.nissan.be « voiture électrique » ; renting / leasing financier si véhicule de moins de 5 ans.
 - BMW Premium Selection : la recherche de bmw.be ne se lit que dans un navigateur ; le relevé est fait dans Chrome
   (MISE_A_JOUR.md, section 6 ter) et enregistré dans sources/occasions/bmw_<date>.json, importé ici.
+- Modules de scripts/occasions_sources/ : ayvens (2life Lease), arval (AutoSelect Re-lease), kbc (KBC Autolease, vente),
+  renew (Renault / Dacia / Alpine…), toyota (Toyota Approved Used, Lexus Select), kia (recherche retirée du site),
+  spoticar (Stellantis ; relevé dans Chrome, le site bloque les robots).
+Option : noms de sources après la commande pour ne relever qu'elles (ex. python3 scripts/occasions_stock.py ayvens arval).
 """
 import csv
 import html
@@ -30,10 +34,16 @@ BRUT = RACINE / "sources" / "occasions"
 SORTIE = RACINE / "data" / "occasions_stock.csv"
 UA = "Mozilla/5.0 (compatible; comparatif-ve-occasions/1.0)"
 AUJ = date.today()
-# renting : « oui » = conditions publiées respectées ; « programme » = le programme propose le renting sans publier de limite ; « non » = hors conditions
-COLS = ["source", "programme", "marque", "modele", "version", "immatriculation", "km", "prix_tvac", "prix_htva", "tva",
+# renting (financement proposé par le vendeur ou son programme) :
+#   « oui » = renting financier du programme, conditions publiées respectées ;
+#   « programme » = le programme propose le renting financier sans publier de limite (à confirmer) ;
+#   « non » = programme avec renting, mais voiture hors conditions publiées ;
+#   « operationnel » = location d'occasion en leasing opérationnel (Ayvens / Arval Re-lease…) ;
+#   « aucun » = vente seule (achat comptant, crédit, ou renting / leasing financier demandé à une banque, sur devis).
+# type_vendeur : « marque » (programme d'un constructeur ou de son importateur) ou « leasing » (société de leasing).
+COLS = ["source", "type_vendeur", "programme", "marque", "modele", "version", "immatriculation", "km", "prix_tvac", "prix_htva", "tva",
         "autonomie_km", "batterie_kwh", "kw", "garantie_mois", "etat_batterie", "vendeur", "ville", "renting", "renting_motif",
-        "url", "date_releve"]
+        "loyer_mois", "loyer_info", "url", "date_releve"]
 MARQUES = {"VOLKSWAGEN": "Volkswagen", "AUDI": "Audi", "CUPRA": "Cupra", "SKODA": "Škoda", "SEAT": "Seat", "CITROEN": "Citroën",
            "MERCEDES-BENZ": "Mercedes-Benz", "BMW": "BMW", "MINI": "Mini", "RENAULT": "Renault", "FORD": "Ford", "PORSCHE": "Porsche",
            "VOLVO": "Volvo", "KIA": "Kia", "HYUNDAI": "Hyundai", "PEUGEOT": "Peugeot", "OPEL": "Opel", "TESLA": "Tesla", "NISSAN": "Nissan"}
@@ -202,16 +212,36 @@ def lignes_bmw():
     return L
 
 
-SOURCES = {"myway": (releve_myway, lignes_myway), "mercedes": (releve_mercedes, lignes_mercedes), "nissan": (releve_nissan, lignes_nissan)}
+SOURCES = {"myway": (releve_myway, lignes_myway), "mercedes": (releve_mercedes, lignes_mercedes), "nissan": (releve_nissan, lignes_nissan),
+           "bmw": (None, None)}
+
+
+def charger_modules():
+    """Sources supplémentaires : scripts/occasions_sources/<nom>.py avec NOM, releve() (None si relevé dans Chrome) et lignes(brut)."""
+    import importlib.util
+    for f in sorted((RACINE / "scripts" / "occasions_sources").glob("*.py")):
+        if f.name.startswith("_"):
+            continue
+        spec = importlib.util.spec_from_file_location(f"occ_{f.stem}", f)
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        SOURCES[m.NOM] = (getattr(m, "releve", None), m.lignes)
 
 
 def main():
     BRUT.mkdir(parents=True, exist_ok=True)
     web = "--sans-web" not in sys.argv
     lignes = []
+    charger_modules()
+    seules = [a for a in sys.argv[1:] if not a.startswith("--")]  # ex. : python3 scripts/occasions_stock.py ayvens arval
     for nom, (releve, conv) in SOURCES.items():
+        if nom == "bmw":
+            L = lignes_bmw()
+            print(f"bmw : {len(L)} voiture(s)")
+            lignes += L
+            continue
         f = BRUT / f"{nom}_{AUJ.isoformat()}.json"
-        if web:
+        if web and releve and (not seules or nom in seules):
             try:
                 brut = releve()
                 f.write_text(json.dumps(brut, ensure_ascii=False), encoding="utf-8")
@@ -220,17 +250,24 @@ def main():
         dispo = sorted(BRUT.glob(f"{nom}_*.json"))
         if dispo:
             L = conv(json.loads(dispo[-1].read_text(encoding="utf-8")))
+            if releve is None:  # relevé fait dans Chrome : date du fichier
+                for r in L:
+                    r["date_releve"] = dispo[-1].stem.split("_", 1)[1]
             print(f"{nom} : {len(L)} voiture(s) ({dispo[-1].name})")
             lignes += L
-    L = lignes_bmw()
-    print(f"bmw : {len(L)} voiture(s)")
-    lignes += L
+    for r in lignes:
+        r.setdefault("type_vendeur", "marque")
+        if r.get("marque") in ("BMW", "Mini") and re.match(r"^I[X\d]", r.get("modele") or ""):  # « I4 », « IX1 » -> « i4 », « iX1 »
+            r["modele"] = "i" + r["modele"][1:].replace("X", "X", 1)
+            r["version"] = re.sub(r"^I([X\d])", r"i\1", r.get("version") or "")
     with SORTIE.open("w", encoding="utf-8", newline="") as fh:
         w = csv.DictWriter(fh, fieldnames=COLS)
         w.writeheader()
         for r in lignes:
             w.writerow({c: ("" if r.get(c) is None else r.get(c)) for c in COLS})
     print(f"{SORTIE.relative_to(RACINE)} : {len(lignes)} voiture(s), dont {sum(r['renting'] == 'oui' for r in lignes)} dans les conditions publiées et {sum(r['renting'] == 'programme' for r in lignes)} dans un programme sans limite publiée")
+    import collections
+    print("par source :", dict(collections.Counter(r["source"] for r in lignes)))
 
 
 if __name__ == "__main__":

@@ -359,26 +359,30 @@ async function chargerOccasionsStock() {
   $("#oc-plus").addEventListener("click", () => { OCC_LIMITE += 300; rendreOccasionsStock(); });
   rendreOccasionsStock();
 }
+const FIN_LIB = { oui: ["ok", "Renting financier possible"], programme: ["warn", "Renting financier (à confirmer)"], non: ["", "Hors conditions du renting du programme"],
+  leasing_financier: ["warn", "Leasing financier"], operationnel: ["", "Location (leasing opérationnel)"], aucun: ["", "Vente"] };
+const finOk = (v, f) => !f || (f === "renting" ? ["oui", "programme"].includes(v.renting) : f === "renting-ok" ? v.renting === "oui" : f === "aucun" ? ["aucun", "non"].includes(v.renting) : v.renting === f);
 function rendreOccasionsStock() {
   if (!OCC_STOCK) return;
   const t = $("#oc-texte").value.trim().toLowerCase(), ma = $("#oc-marque").value, pr = $("#oc-programme").value;
   const px = +$("#oc-prix").value || 0, km = +$("#oc-km").value || 0, an = +$("#oc-annee").value || 0;
   const L = OCC_STOCK.filter(v => (!ma || v.marque === ma) && (!pr || v.programme === pr) && (!px || (v.prix_tvac || Infinity) <= px)
     && (!km || (v.km ?? Infinity) <= km) && (!an || +String(v.immatriculation).slice(0, 4) >= an)
-    && (!$("#oc-renting").checked || v.renting === "oui" || v.renting === "programme") && (!$("#oc-tva").checked || v.tva === "récupérable")
+    && (!$("#oc-vendeur").value || (v.type_vendeur || "marque") === $("#oc-vendeur").value)
+    && finOk(v, $("#oc-fin").value) && (!$("#oc-tva").checked || v.tva === "récupérable")
     && (!t || `${v.marque} ${v.modele} ${v.version} ${v.vendeur} ${v.ville}`.toLowerCase().includes(t)));
   const tri = $("#oc-tri").value;
   L.sort((a, b) => tri === "prix-desc" ? (b.prix_tvac || 0) - (a.prix_tvac || 0) : tri === "km" ? (a.km ?? Infinity) - (b.km ?? Infinity)
     : tri === "recent" ? String(b.immatriculation).localeCompare(String(a.immatriculation)) : (a.prix_tvac || Infinity) - (b.prix_tvac || Infinity));
   $("#oc-res").textContent = `${L.length} voiture(s) sur ${OCC_STOCK.length}`;
   const immat = v => /^\d{4}-\d\d$/.test(v.immatriculation || "") ? `${v.immatriculation.slice(5)}/${v.immatriculation.slice(0, 4)}` : (v.immatriculation || "—");
-  $("#t-occ-stock").innerHTML = L.length ? `<tr><th>Voiture</th><th>Programme</th><th class="n">1re immat.</th><th class="n">Km</th><th class="n">Prix TVAC</th><th class="n">HTVA</th><th>TVA</th><th>Renting financier</th><th>Vendeur</th></tr>` +
+  $("#t-occ-stock").innerHTML = L.length ? `<tr><th>Voiture</th><th>Programme</th><th class="n">1re immat.</th><th class="n">Km</th><th class="n">Prix TVAC</th><th class="n">HTVA</th><th>TVA</th><th>Financement</th><th>Vendeur</th></tr>` +
     L.slice(0, OCC_LIMITE).map(v => `<tr><td><a href="${esc(v.url)}" target="_blank" rel="noopener"><b>${esc(v.marque)} ${esc(v.modele)}</b></a><br><span class="small">${esc(v.version)}${v.kw ? ` · ${nb(v.kw)} kW` : ""}${v.etat_batterie ? ` · ${esc(v.etat_batterie)}` : ""}</span></td>
       <td class="small">${esc(v.programme)}${v.garantie_mois ? `<br>garantie ${nb(v.garantie_mois)} mois` : ""}</td>
       <td class="n">${immat(v)}</td><td class="n">${v.km != null ? nb(v.km) : "—"}</td>
       <td class="n"><b>${eur(v.prix_tvac)}</b></td><td class="n">${v.prix_htva ? eur(v.prix_htva) : "—"}</td>
       <td class="small">${esc(v.tva || "—")}</td>
-      <td><span class="badge ${v.renting === "oui" ? "ok" : v.renting === "programme" ? "warn" : ""}" title="${esc(v.renting_motif || "")}">${v.renting === "oui" ? "Possible" : v.renting === "programme" ? "Possible (à confirmer)" : "Hors conditions"}</span></td>
+      <td><span class="badge ${(FIN_LIB[v.renting] || ["", ""])[0]}" title="${esc(v.renting_motif || "")}">${esc((FIN_LIB[v.renting] || ["", v.renting || "—"])[1])}</span>${v.loyer_mois ? `<br><b>${eur(v.loyer_mois)}</b>/mois HTVA${v.loyer_info ? `<br><span class="small">${esc(v.loyer_info)}</span>` : ""}` : ""}</td>
       <td class="small">${esc(v.vendeur || "")}${v.ville ? `, ${esc(v.ville)}` : ""}</td></tr>`).join("")
     : `<tr><td>Aucune voiture ne correspond aux filtres.</td></tr>`;
   $("#oc-plus").hidden = L.length <= OCC_LIMITE;
