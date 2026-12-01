@@ -724,3 +724,7 @@ Toujours non relevés : Ford (page vide), Mini (redirige vers le neuf), Kia (rec
 
 Total de l'onglet Occasions : 2 701 voitures électriques.
 - **Bravoauto** (réseau d'occasions d'Inchcape, vers lequel renvoie bydauto.be ; domaine autorisé ensuite) : 31 électriques (16 BYD, 14 Lexus, 1 Toyota), filtre `fuel_type=ELECTRIQUE`. Mensualité affichée = crédit Alpha Credit pour particuliers, non reprise. Certaines Lexus RZ peuvent aussi figurer dans Lexus Select. Total : 2 732 voitures.
+
+## Spoticar : nouvel essai lent – 01/12/2026 (nuit)
+
+Une page toutes les 30 s environ, en navigation normale, découpée par catégorie (SUV : 132 électriques). Après 4 pages (accueil électrique, SUV pages 1 à 3), le site a de nouveau répondu « Access Denied ». Les 31 fiches lues figuraient déjà dans le relevé : toujours 109 voitures Spoticar retenues (sur 405). Relevé arrêté, conformément à la consigne en cas de blocage.
