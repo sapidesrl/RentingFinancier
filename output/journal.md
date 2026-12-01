@@ -728,3 +728,7 @@ Total de l'onglet Occasions : 2 701 voitures électriques.
 ## Spoticar : nouvel essai lent – 01/12/2026 (nuit)
 
 Une page toutes les 30 s environ, en navigation normale, découpée par catégorie (SUV : 132 électriques). Après 4 pages (accueil électrique, SUV pages 1 à 3), le site a de nouveau répondu « Access Denied ». Les 31 fiches lues figuraient déjà dans le relevé : toujours 109 voitures Spoticar retenues (sur 405). Relevé arrêté, conformément à la consigne en cas de blocage.
+
+## Spoticar : abandonné – 01/12/2026
+
+Décision de l'utilisateur après trois essais bloqués (« Access Denied »). Les 109 annonces Spoticar sont retirées de l'onglet Occasions : sans rafraîchissement possible, elles seraient vite périmées. Le lien vers le stock électrique Spoticar reste dans le tableau des programmes (onglet Renting). Module conservé, désactivé, sous `scripts/occasions_sources/_spoticar.py` (renommer en `spoticar.py` pour le réactiver). Liste des occasions : 2 623 voitures, 14 sources.

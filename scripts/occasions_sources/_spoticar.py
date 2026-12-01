@@ -1,4 +1,6 @@
-"""Spoticar (label d'occasion Stellantis : Peugeot, Citroën, Opel, DS, Fiat, Jeep, Alfa Romeo, Leapmotor…).
+"""DÉSACTIVÉ le 01/12/2026 (le site bloque le relevé après quelques pages ; abandon décidé). Renommer en spoticar.py pour le réactiver.
+
+Spoticar (label d'occasion Stellantis : Peugeot, Citroën, Opel, DS, Fiat, Jeep, Alfa Romeo, Leapmotor…).
 
 Le site bloque les robots : le relevé se fait dans Chrome (MISE_A_JOUR.md, section 6 ter) depuis
 https://www.spoticar.be/fr/voitures-occasion/electrique : pour chaque page
