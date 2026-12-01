@@ -645,3 +645,10 @@ Plusieurs marques ont ouvert leurs **conditions Salon** (Brussels Motor Show) d�
 **Correction** : une date de relevé dans `validite` (« relevé le … », « liste consultée le … ») n'est plus lue comme une date de fin (`build_site.py`, `maj_prix.py`) ; les offres de stock Arval et les offres Leasys ne passent donc plus à tort en « expirées ».
 
 Listes de prix : `surveiller_listes.py --maj` exécuté ; aucune nouvelle liste Mercedes pour les électriques sur la page des tarifs.
+
+## Mise à jour du 01/12/2026 – suite (16 h)
+
+- **Kia** (site pro de nouveau en ligne) : les 27 offres de renting (Alpha Credit) sont identiques à novembre, désormais « valable jusqu'au 31/12/2026 ». Les loyers Kia Lease (leasing opérationnel) sont aussi inchangés.
+- **Dacia** (domaine désormais autorisé) : Spring Expression 129 € et Journey 149 €, inchangées, « du 01/12/2026 au 31/12/2026 » ; prêteur nommé dans la mention : Alpha Credit S.A. (ajouté).
+- **Toujours aux conditions de novembre** : Volkswagen, Škoda (D'Ieteren : « du 01/11/2026 au 30/11/2026 »), BYD (« du 01/11/2026 au 31/11/2026 »), Ford (« jusqu'au 31/10/2026 »).
+- **Stellantis** (Peugeot, Opel, Jeep) : pages des offres affichées vides dans Chrome cet après-midi, même après plusieurs chargements ; non relues.
