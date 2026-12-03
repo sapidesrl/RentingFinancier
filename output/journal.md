@@ -732,3 +732,25 @@ Une page toutes les 30 s environ, en navigation normale, découpée par catégor
 ## Spoticar : abandonné – 01/12/2026
 
 Décision de l'utilisateur après trois essais bloqués (« Access Denied »). Les 109 annonces Spoticar sont retirées de l'onglet Occasions : sans rafraîchissement possible, elles seraient vite périmées. Le lien vers le stock électrique Spoticar reste dans le tableau des programmes (onglet Renting). Module conservé, désactivé, sous `scripts/occasions_sources/_spoticar.py` (renommer en `spoticar.py` pour le réactiver). Liste des occasions : 2 623 voitures, 14 sources.
+
+## Mise à jour du 03/12/2026
+
+Archivage : `output/historique/2026-12-03/`. Relecture des marques restées aux conditions de novembre.
+
+| Marque | Résultat | Validité |
+|---|---|---|
+| **Opel** | 5 offres de renting financier : loyers inchangés (Corsa 279 €, Frontera 239 €, Astra 349 €, Astra ST 359 €, Grandland 399 €) ; prix de vente, 1er loyer majoré et option d'achat légèrement revus (Corsa 23 117 € HTVA, 1er loyer 4 825,07 € ; Frontera 22 046 € ; Astra 30 536 € ; Astra ST 30 956 € ; Grandland 35 237 €) | 01/12/2026 – 31/12/2026 |
+| **DS** | 5 offres électriques reconduites à l'identique ; **ajout DS N°8** : Pallas FWD 230 à 369 € (60 mois, 100 000 km, 1er loyer 8 516,40 €, OA 19 801,65 €, prix 42 582 € HTVA) et Etoile Long Range 245 « à partir de » 459 € (sa mention légale reprend celle de la Pallas : détails non publiés) | 01/12/2026 – 31/12/2026 |
+| **Alfa Romeo** | Junior Elettrica 309 € reconduite à l'identique | 01/12/2026 – 31/12/2026 |
+| **Škoda** | Peaq Corporate 60 à 395 € reconduite (offre en bas de la page d'accueil) | 01/12/2026 – 07/12/2026 |
+
+**Toujours aux conditions de novembre le 03/12** (laissées telles quelles, marquées expirées sur le site) :
+- Volkswagen : loyers et acomptes identiques ; la mention du renting financier dit toujours « du 01/11/2026 au 30/11/2026 », alors que l'offre d'achat pro de la même page est datée du 01/12 au 14/12.
+- Peugeot et Citroën : « du 01-11-2026 au 30-11-2026 ».
+- Jeep (Avenger) et Fiat (Grande Panda) : « du 01/11/2026 au 30/11/2026 ».
+- BYD : « au 31/11/2026 ».
+- Ford : « au 31/10/2026 », loyers inchangés.
+
+Note technique : pour Opel, le HTML récupéré par `fetch` renvoie encore la version de novembre ; seule la page affichée donne les conditions de décembre. Les pages ont donc été ouvertes une à une.
+
+Occasions (sources web) rafraîchies : 2 631 voitures (My Way 815, Mercedes 248, Arval 50, Ayvens 74, KBC 17…). Les sources relevées dans Chrome (BMW, Volvo, Porsche, Polestar, Tesla, Bravoauto) gardent le relevé du 01/12.
