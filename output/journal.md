@@ -754,3 +754,15 @@ Archivage : `output/historique/2026-12-03/`. Relecture des marques restées aux 
 Note technique : pour Opel, le HTML récupéré par `fetch` renvoie encore la version de novembre ; seule la page affichée donne les conditions de décembre. Les pages ont donc été ouvertes une à une.
 
 Occasions (sources web) rafraîchies : 2 631 voitures (My Way 815, Mercedes 248, Arval 50, Ayvens 74, KBC 17…). Les sources relevées dans Chrome (BMW, Volvo, Porsche, Polestar, Tesla, Bravoauto) gardent le relevé du 01/12.
+
+## Mise à jour du 04/12/2026
+
+Archivage : `output/historique/2026-12-04/`. Relecture des pages d'offres restées aux conditions de novembre : **aucun changement**.
+- Volkswagen : ID. Polo 219 €, acompte 5 260,36 €, mention du renting toujours « du 01/11/2026 au 30/11/2026 ».
+- Peugeot, Citroën : « du 01-11-2026 au 30-11-2026 ».
+- Jeep (Avenger 309 €), Fiat (Grande Panda 239 €) : « du 01/11/2026 au 30/11/2026 ».
+- BYD : « au 31/11/2026 », mêmes loyers « à partir de ».
+- Ford : « au 31/10/2026 », mêmes loyers (Puma Gen-E 239 €, Explorer 305 €, Capri 309 €, Mach-E 395 € et 439 €).
+Encore valables : Cupra et Škoda (07/12), Alphabet (06/12), Arval (18/12), les autres marques jusqu'à fin décembre ou au-delà.
+
+Occasions (sources web) rafraîchies : 2 646 voitures (My Way 814, Mercedes 252, Arval 60, Ayvens 76, KBC 17…). Les sources relevées dans Chrome gardent le relevé du 01/12.

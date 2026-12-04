@@ -3,14 +3,14 @@
 | Marque | Prix relevés | Plus vieux que 45 j | Dernier relevé | Offres valables | Expirées | Sans date |
 |---|---|---|---|---|---|---|
 | Abarth | 0 | 0 | — | 0 | 0 | 2 |
-| Alfa Romeo | 6 | 5 | 30/11/2026 | 0 | 1 | 3 |
+| Alfa Romeo | 6 | 5 | 30/11/2026 | 1 | 0 | 3 |
 | Alpine | 7 | 0 | 30/11/2026 | 0 | 0 | 5 |
 | Audi | 118 | 0 | 30/11/2026 | 0 | 0 | 35 |
 | BMW | 61 | 0 | 30/11/2026 | 22 | 0 | 22 |
 | BYD | 17 | 0 | 30/11/2026 | 0 | 6 | 11 |
 | Citroën | 32 | 9 | 30/11/2026 | 0 | 4 | 12 |
 | Cupra | 25 | 0 | 30/11/2026 | 3 | 0 | 10 |
-| DS | 13 | 0 | 30/11/2026 | 0 | 5 | 12 |
+| DS | 13 | 0 | 30/11/2026 | 7 | 0 | 12 |
 | Dacia | 2 | 0 | 30/11/2026 | 2 | 0 | 1 |
 | Fiat | 10 | 0 | 30/11/2026 | 0 | 2 | 5 |
 | Ford | 28 | 28 | 14/10/2026 | 0 | 5 | 15 |
@@ -28,7 +28,7 @@
 | Mercedes-Benz | 74 | 60 | 30/11/2026 | 21 | 0 | 38 |
 | Mini | 33 | 0 | 30/11/2026 | 11 | 0 | 3 |
 | Nissan | 19 | 11 | 01/11/2026 | 1 | 1 | 4 |
-| Opel | 22 | 0 | 30/11/2026 | 0 | 5 | 13 |
+| Opel | 22 | 0 | 30/11/2026 | 5 | 0 | 13 |
 | Peugeot | 36 | 0 | 01/12/2026 | 0 | 8 | 17 |
 | Polestar | 13 | 0 | 30/11/2026 | 5 | 0 | 14 |
 | Porsche | 33 | 0 | 30/11/2026 | 0 | 0 | 10 |
@@ -40,7 +40,7 @@
 | Volvo | 4 | 0 | 30/11/2026 | 0 | 0 | 28 |
 | Xpeng | 11 | 0 | 30/11/2026 | 0 | 0 | 14 |
 | Zeekr | 13 | 0 | 30/11/2026 | 0 | 0 | 12 |
-| Škoda | 57 | 0 | 30/11/2026 | 0 | 1 | 18 |
+| Škoda | 57 | 0 | 30/11/2026 | 1 | 0 | 18 |
 
 ## Marques à reprendre en priorité
 
@@ -50,7 +50,6 @@
 - Audi
 - BYD
 - Citroën
-- DS
 - Fiat
 - Ford
 - Hyundai
@@ -63,7 +62,6 @@
 - Maserati
 - Mercedes-Benz
 - Nissan
-- Opel
 - Peugeot
 - Porsche
 - Smart
@@ -72,7 +70,6 @@
 - Volvo
 - Xpeng
 - Zeekr
-- Škoda
 
 ## Offres expirées
 
@@ -114,7 +111,6 @@
 - Volkswagen ID.5 – Pro Business 79 kWh 286 ch (leasing_operationnel, 549.00 €) : fin 30/11/2026 – https://www.volkswagen.be/app/offers/fr/professional/id5-pro-business
 - Volkswagen ID.5 – Ultimate 79 kWh 286 ch (renting_financier, 465.00 €) : fin 30/11/2026 – https://www.volkswagen.be/app/offers/fr/professional/id5-ultimate
 - Volkswagen ID.5 – Ultimate 79 kWh 286 ch (leasing_operationnel, 575.00 €) : fin 30/11/2026 – https://www.volkswagen.be/app/offers/fr/professional/id5-ultimate
-- Škoda Peaq – New Peaq Corporate 60 (renting_financier, 395.00 €) : fin 30/11/2026 – https://fr.skoda.be/
 - Peugeot e-208 – e-208 136 Business (46 kWh) (renting_financier, 239.00 €) : fin 30/11/2026 – https://www.peugeot.be/fr/acheter/offres-vehicules-societe.html
 - Peugeot e-208 – e-208 GTi 281 (51 kWh) (renting_financier, 339.00 €) : fin 30/11/2026 – https://www.peugeot.be/fr/acheter/offres-vehicules-societe.html
 - Peugeot e-2008 – e-2008 115 kW Business (renting_financier, 259.00 €) : fin 30/11/2026 – https://www.peugeot.be/fr/acheter/offres-vehicules-societe.html
@@ -129,20 +125,9 @@
 - BYD Seal – BYD SEAL (2026) Comfort (renting_financier, 289.00 €) : fin 30/11/2026 – https://drive.bydauto.be/fr/professional/financial-renting
 - BYD Seal U – BYD SEAL U Comfort (renting_financier, 320.00 €) : fin 30/11/2026 – https://drive.bydauto.be/fr/professional/financial-renting
 - BYD Sealion 7 – BYD SEALION 7 Comfort (renting_financier, 339.00 €) : fin 30/11/2026 – https://drive.bydauto.be/fr/professional/financial-renting
-- Opel Corsa Electric – Corsa BEV 50 kWh Edition (renting_financier, 279.00 €) : fin 30/11/2026 – https://www.opel.be/fr/offers/offres-vehicules-societe/corsa-electrique.html
-- Opel Frontera Electric – Frontera BEV 44,2 kWh Edition (renting_financier, 239.00 €) : fin 30/11/2026 – https://www.opel.be/fr/offers/offres-vehicules-societe/frontera-electrique.html
-- Opel Astra Electric – Astra BEV 58 kWh Edition (renting_financier, 349.00 €) : fin 30/11/2026 – https://www.opel.be/fr/offers/offres-vehicules-societe/astra-electrique.html
-- Opel Astra Sports Tourer Electric – Astra Sports Tourer BEV 58 kWh Edition (renting_financier, 359.00 €) : fin 30/11/2026 – https://www.opel.be/fr/offers/offres-vehicules-societe/astra-sports-tourer-electrique.html
-- Opel Grandland Electric – Grandland BEV 73 kWh Edition (renting_financier, 399.00 €) : fin 30/11/2026 – https://www.opel.be/fr/offers/offres-vehicules-societe/grandland-electrique.html
 - Fiat Grande Panda Électrique – Grande Panda electric La Prima (renting_financier, 239.00 €) : fin 30/11/2026 – https://www.fiat.be/fr/offres-business/fiat-grande-panda-e-la-prima-offres-business
 - Fiat 500e – 500e La Prima (renting_financier, 299.00 €) : fin 30/11/2026 – https://www.fiat.be/fr/offres-business/nouvelle-fiat-500-electrique-business
-- DS DS 3 E-Tense – DS 3 E-Tense Pallas (renting_financier, 389.00 €) : fin 30/11/2026 – https://www.dsautomobiles.be/fr/acheter-louer/offres-pour-professionnels.html
-- DS DS N°4 E-Tense – DS N°4 Pallas E-Tense 215 (renting_financier, 369.00 €) : fin 30/11/2026 – https://www.dsautomobiles.be/fr/acheter-louer/offres-pour-professionnels.html
-- DS DS N°7 E-Tense – DS N°7 E-Tense FWD 230 (renting_financier, 339.00 €) : fin 30/11/2026 – https://www.dsautomobiles.be/fr/acheter-louer/offres-pour-professionnels.html
-- DS DS N°7 E-Tense – DS N°7 Pallas E-Tense FWD (renting_financier, 359.00 €) : fin 30/11/2026 – https://www.dsautomobiles.be/fr/acheter-louer/offres-pour-professionnels.html
-- DS DS N°7 E-Tense – DS N°7 La Première E-Tense FWD (renting_financier, 459.00 €) : fin 30/11/2026 – https://www.dsautomobiles.be/fr/acheter-louer/offres-pour-professionnels.html
 - Nissan Micra – Nissan MICRA Engage 40 kWh (renting_financier, 159.00 €) : fin 30/11/2026 – https://micra-fr.nissan.be/
-- Alfa Romeo Junior Elettrica – Junior BEV 156 ch 54 kWh Elettrica (renting_financier, 309.00 €) : fin 30/11/2026 – https://www.alfaromeo.be/fr/offres-business/promotions/elettrica-business
 - Ford Puma Gen-E – Puma Gen-E 46,8 kWh Standard Range 123 kW (renting_financier, 239.00 €) : fin 31/10/2026 – https://www.fr.ford.be/achat/poursuivre-experience/offres/professionnels
 - Ford Explorer – Explorer Collection RWD Extended Range 79 kWh 286 ch + options (stock) (renting_financier, 305.00 €) : fin 31/10/2026 – https://www.fr.ford.be/achat/poursuivre-experience/offres/professionnels
 - Ford Capri – Capri Premium 79 kWh Extended Range RWD 210 kW + options (stock) (renting_financier, 309.00 €) : fin 31/10/2026 – https://www.fr.ford.be/achat/poursuivre-experience/offres/professionnels
